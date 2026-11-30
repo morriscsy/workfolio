@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-11-30T08:33:52.590764+08:00",
+  "updatedAt": "2026-11-30T21:07:13.911931+08:00",
   "timezone": "Asia/Shanghai",
   "calendarUrl": "https://morriscsy.github.io/workfolio/EconPulse.html",
   "batches": [
@@ -173,16 +173,17 @@
       ],
       "scheduleLabel": "Weekdays ~20:45 HKT",
       "cron": "45 20 * * 1-5",
-      "lastRunAt": "2026-11-27T22:22:39.742431+08:00",
+      "lastRunAt": "2026-11-30T21:07:13.911931+08:00",
       "lastStatus": "succeeded",
-      "lastSummary": "Post-US Actuals Fri 27 Nov ~9:20am ET / ~10:20pm HKT: filled aei-oct (medium) from official Census Advance Economic Indicators Report, October 2026 (CB26-195, 8:30am ET / 9:30pm HKT). Goods trade deficit $149.5bn, up $14.4bn from revised September $135.1bn (CB26-177 had $134.9bn); exports $215.8bn; imports $365.3bn. Wholesale inventories $1,023.4bn +0.9% m/m (±0.4%) / +8.5% y/y; retail inventories $893.2bn +0.8% m/m (±0.2%) / +5.1% y/y. September wholesale and retail inventories revised to $1,014.3bn (Aug–Sep +0.8%) and $886.2bn (Aug–Sep +0.7%). Consensus n/a (no Reuters/Bloomberg poll cited). Inflation TE scrape failed (parsed 0 mapped rows); FALLBACK_2026_09_24 not applied — last live inflation tab retained (JP 2.3 / UK 3.6, Oct 2026; stamp Fri 27 Nov 08:37 HKT). TODAY already Fri 27 Nov. Print-watch unchanged (remains paused; aei-oct is medium; no upcoming high-impact exact-time weekday-HKT T-5/T-0). Desktop Hub skipped (LamboKiwi offline). Kill switch LIFTED.",
-      "nextRunAt": "2026-11-30T20:45:00+08:00",
+      "lastSummary": "Evening Actuals Mon 30 Nov ~8:05am ET / ~9:05pm HKT: filled de-cpi-flash-nov (high) from official Destatis press release No. 417 of 30 Nov 2026 (PE26_417_611 / PD26_417_611). Provisional Nov CPI +2.6% y/y / −0.5% m/m; HICP +2.7% y/y / −0.6% m/m; core ex food and energy +2.2% y/y (from +2.1%); energy +9.6% y/y (from Oct +12.7%; Sep +15.1%). Services +2.6%; goods +2.7%; food +0.8%. Final results due 10 Dec 2026. Official weekly preview listed the print as “im Laufe des Tages”; the release posted in the historical ~14:00 CET / 8:00am ET / 9:00pm HKT window. Consensus n/a (no Reuters/Bloomberg poll cited). Inflation TE scrape failed (parsed 0 mapped rows); FALLBACK_2026_09_24 not applied — last live inflation tab retained (JP 2.3 / UK 3.6, Oct 2026). TODAY already Mon 30 Nov. Print-watch unchanged (exact-time weekday-HKT T-5/T-0 already set for ez-hicp-flash-nov, ism-mfg-nov, jolts-oct, adp-nov, claims-dec3, ism-svc-nov, nfp-nov; de-cpi-flash-nov and umich-dec-prelim are not watched). Desktop Hub skipped (LamboKiwi offline). Kill switch LIFTED.",
+      "nextRunAt": "2026-12-01T20:45:00+08:00",
       "lastItems": [
         {
-          "id": "aei-oct",
-          "title": "Advance goods exports, imports and inventories (Oct)",
-          "actualShort": "Goods def $149.5bn · whsl +0.9% · ret +0.8%",
-          "status": "released"
+          "id": "de-cpi-flash-nov",
+          "title": "Germany CPI preliminary (Nov)",
+          "actualShort": "CPI +2.6% / HICP +2.7% y/y · CPI −0.5% m/m · core +2.2%",
+          "status": "released",
+          "when": "~8:00am ET / ~9:00pm HKT Mon 30 Nov"
         }
       ]
     }
