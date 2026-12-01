@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-11-30T21:07:13.911931+08:00",
+  "updatedAt": "2026-12-01T08:37:31.347208+08:00",
   "timezone": "Asia/Shanghai",
   "calendarUrl": "https://morriscsy.github.io/workfolio/EconPulse.html",
   "batches": [
@@ -153,11 +153,19 @@
       ],
       "scheduleLabel": "Weekdays ~08:40 HKT",
       "cron": "40 8 * * 1-5",
-      "lastRunAt": "2026-11-30T08:33:52.590764+08:00",
+      "lastRunAt": "2026-12-01T08:37:31.347208+08:00",
       "lastStatus": "succeeded",
-      "lastSummary": "Morning Actuals Mon 30 Nov ~08:40 HKT: quiet, no material Actuals fill. Past blank high/medium: 0 (aei-oct already filled Fri 27 Nov from official Census CB26-195). Official NBS English/Chinese latest-release lists still show October PMI only — do not fill cn-pmi-nov early (NBS 2026 schedule times PMI reports at 9:30 Beijing, after this window). Official Statistics Bureau What's New has no Mon 30 Nov Japan print (latest 27 Nov Tokyo ku-area CPI prelim, already filled). No HK C&SD CPI/labor today. Destatis provisional CPI and ISTAT preliminary CPI are later today (14:00 CET / 11:00 CET) — not filled early. Early UK/EZ PMI already printed 23 Nov; Eurostat flash HICP is Tue 1 Dec. Overnight US: no leftover high/medium after Friday aei-oct (Fed H.8/H.15/H.4.1 not added). ABS 11:30am AEDT Business Indicators (Sep) and Monthly Household Spending Indicator (Oct) printed but are not previously tracked series and sit outside this batch's Asia CPI/labor cover — not added. TODAY bump Fri 27 Nov → Mon 30 Nov. Inflation TE scrape failed (0 mapped rows); FALLBACK_2026_09_24 not applied — last live tab retained (JP 2.3 / UK 3.6, Oct 2026; stamp Fri 27 Nov 08:37 HKT). Print-watch remains paused. Desktop skipped (LamboKiwi offline). Kill switch LIFTED.",
+      "lastSummary": "Morning Actuals Tue 1 Dec ~08:32 HKT / Mon 30 Nov ~7:32pm ET: added and filled jp-lfs-oct (medium) from official Statistics Bureau / MIC Labour Force Survey (Basic Tabulation) October 2026, published 1 Dec 2026 08:30 JST (Mon 30 Nov 6:30pm ET / Tue 1 Dec 7:30am HKT). Official summary + PDF gaiyou.pdf: SA U-rate 2.4% (unchanged m/m; male 2.5% unchanged, female 2.3% +0.1pt); sa emp 68.79 million (+110k / +0.2% m/m); sa unemployed 1.70 million (+30k / +1.8%); sa not in labour force 38.94 million (−190k / −0.5%). NSA: emp 69.00 million (+350k y/y, third consecutive increase); unemployed 1.69 million (−140k y/y, third consecutive decrease); employees 62.69 million (+550k y/y); emp-rate 63.0% (+0.4pt y/y); 15–64 emp-rate 80.9% (+0.5pt y/y). Consensus n/a (no Reuters/Bloomberg poll cited). Inflation TE scrape failed (parsed 0 mapped rows); FALLBACK_2026_09_24 not applied — last live inflation tab retained (JP 2.3 / UK 3.6, Oct 2026). TODAY bump Mon 30 Nov → Tue 1 Dec. Left scheduled (do not fill early): ez-hicp-flash-nov (Tue 5:00am ET / 6:00pm HKT), ism-mfg-nov and jolts-oct (Tue 10:00am ET / 11:00pm HKT). Official ABS Building Approvals October 2026 printed 11:30am AEDT (sa dwellings −1.1% to 17,336) but was not added (outside this batch’s Asia CPI/labor cover). Print-watch unchanged (exact-time weekday-HKT T-5/T-0 already set for ez-hicp-flash-nov, ism-mfg-nov, jolts-oct, adp-nov, claims-dec3, ism-svc-nov, nfp-nov). Desktop Hub skipped (LamboKiwi offline). Kill switch LIFTED.",
       "nextRunAt": "2026-12-01T08:40:00+08:00",
-      "lastItems": []
+      "lastItems": [
+        {
+          "id": "jp-lfs-oct",
+          "title": "Japan unemployment / employment (Oct)",
+          "actualShort": "UE 2.4% · sa emp +110k",
+          "status": "released",
+          "when": "6:30pm ET Mon 30 Nov / 7:30am HKT Tue 1 Dec"
+        }
+      ]
     },
     {
       "id": "econpulse-actuals-evening-refresh",
@@ -173,19 +181,11 @@
       ],
       "scheduleLabel": "Weekdays ~20:45 HKT",
       "cron": "45 20 * * 1-5",
-      "lastRunAt": "2026-11-30T21:07:13.911931+08:00",
+      "lastRunAt": "2026-11-30T22:10:27.741329+08:00",
       "lastStatus": "succeeded",
-      "lastSummary": "Evening Actuals Mon 30 Nov ~8:05am ET / ~9:05pm HKT: filled de-cpi-flash-nov (high) from official Destatis press release No. 417 of 30 Nov 2026 (PE26_417_611 / PD26_417_611). Provisional Nov CPI +2.6% y/y / −0.5% m/m; HICP +2.7% y/y / −0.6% m/m; core ex food and energy +2.2% y/y (from +2.1%); energy +9.6% y/y (from Oct +12.7%; Sep +15.1%). Services +2.6%; goods +2.7%; food +0.8%. Final results due 10 Dec 2026. Official weekly preview listed the print as “im Laufe des Tages”; the release posted in the historical ~14:00 CET / 8:00am ET / 9:00pm HKT window. Consensus n/a (no Reuters/Bloomberg poll cited). Inflation TE scrape failed (parsed 0 mapped rows); FALLBACK_2026_09_24 not applied — last live inflation tab retained (JP 2.3 / UK 3.6, Oct 2026). TODAY already Mon 30 Nov. Print-watch unchanged (exact-time weekday-HKT T-5/T-0 already set for ez-hicp-flash-nov, ism-mfg-nov, jolts-oct, adp-nov, claims-dec3, ism-svc-nov, nfp-nov; de-cpi-flash-nov and umich-dec-prelim are not watched). Desktop Hub skipped (LamboKiwi offline). Kill switch LIFTED.",
+      "lastSummary": "Post-US Actuals Mon 30 Nov ~9:05am ET / ~10:08pm HKT: quiet (0 past high/medium blanks as of 2026-11-30). de-cpi-flash-nov already filled earlier this evening from official Destatis PE26_417 (CPI +2.6% y/y / −0.5% m/m; HICP +2.7% / −0.6%; core +2.2%). Inflation TE scrape failed (parsed 0 mapped rows); FALLBACK_2026_09_24 not applied — last live inflation tab retained (JP 2.3 / UK 3.6, Oct 2026). TODAY already Mon 30 Nov. Print-watch unchanged (exact-time weekday-HKT T-5/T-0 already set for ez-hicp-flash-nov, ism-mfg-nov, jolts-oct, adp-nov, claims-dec3, ism-svc-nov, nfp-nov). Desktop Hub skipped (no calendar HTML change; LamboKiwi not checked). Kill switch LIFTED.",
       "nextRunAt": "2026-12-01T20:45:00+08:00",
-      "lastItems": [
-        {
-          "id": "de-cpi-flash-nov",
-          "title": "Germany CPI preliminary (Nov)",
-          "actualShort": "CPI +2.6% / HICP +2.7% y/y · CPI −0.5% m/m · core +2.2%",
-          "status": "released",
-          "when": "~8:00am ET / ~9:00pm HKT Mon 30 Nov"
-        }
-      ]
+      "lastItems": []
     }
   ]
 }

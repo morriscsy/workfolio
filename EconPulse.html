@@ -865,7 +865,7 @@
   <div class="brand">
     <div class="eyebrow"><i class="mark"></i>Market news</div>
     <h1>EconPulse Calendar</h1>
-    <p>High-impact prints · clock = ET · title starts with HKT · as of Mon 30 Nov 2026 · US · China · Japan only · public macro</p>
+    <p>High-impact prints · clock = ET · title starts with HKT · as of Tue 1 Dec 2026 · US · China · Japan only · public macro</p>
     <a class="hub-link" href="EconPulse-Automations.html">Automations</a>
     <nav class="radio-row" id="radioRow" aria-label="EconPulse radio">
       <span class="rk">Radio</span>
@@ -944,7 +944,7 @@
 <div id="toasts"></div>
 <script>
 
-const TODAY = new Date(2026, 10, 30); // Mon 30 Nov 2026
+const TODAY = new Date(2026, 11, 1); // Tue 1 Dec 2026
 const EVENTS = [
   { id:"nfp-aug", date:"2026-09-04", time:"8:30am", tz:"ET", country:"US", inst:"BLS", title:"Employment situation / NFP (Aug)", impact:"high", status:"released",
     actual:"+162k payrolls, U-3 4.1%", actualShort:"NFP +162k · 4.1%", previous:"Jul +21k (rev from −23k); U-3 4.1%", consensus:"~56k (TE)", vs:"big beat vs ~56k",
@@ -1469,6 +1469,9 @@ const EVENTS = [
   { id:"de-cpi-flash-nov", date:"2026-11-30", time:"~8:00am", tz:"ET", country:"DE", inst:"Destatis", title:"Germany CPI preliminary (Nov)", impact:"high", status:"released",
     actual:"CPI +2.6% y/y / −0.5% m/m; HICP +2.7% y/y / −0.6% m/m; core +2.2% y/y; energy +9.6% y/y (Destatis PE26_417 provisional)", actualShort:"CPI +2.6% / HICP +2.7% y/y · CPI −0.5% m/m · core +2.2%", previous:"Oct final (Destatis PE26_392_611, 11 Nov, corrected 17 Nov): CPI +2.8% y/y / −0.1% m/m (provisional m/m was −0.2%); HICP +2.9% y/y (provisional was +2.8%) / −0.1% m/m; core ex food and energy +2.1%; energy +12.7% y/y", consensus:"n/a", vs:"CPI slowed 2.8%→2.6% y/y / −0.5% m/m; HICP flash +2.7% (Oct final +2.9%); core 2.1%→2.2%; energy slowed 12.7%→9.6%",
     note:"Destatis press release No. 417 of 30 Nov 2026 — Inflation rate of +2.6% expected in Nov (provisional). CPI +2.6% y/y / −0.5% m/m; HICP +2.7% y/y / −0.6% m/m; core ex food and energy +2.2%; energy +9.6% y/y (Oct +12.7%; Sep +15.1%). Services +2.6% (from +2.5%); goods +2.7% (from +3.2%); food +0.8% (from +0.4%). Final results due 10 Dec 2026. Official weekly preview listed the print as “im Laufe des Tages” (during the day); the release posted in the historical ~14:00 CET / 8:00am ET / 9:00pm HKT window. Consensus n/a (no Reuters/Bloomberg poll cited). Ahead of Eurozone HICP flash Tue 1 Dec.", source:"https://www.destatis.de/EN/Press/2026/11/PE26_417_611.html" },
+  { id:"jp-lfs-oct", date:"2026-11-30", time:"6:30pm", tz:"ET", country:"JP", inst:"Statistics Bureau", title:"Japan unemployment / employment (Oct)", impact:"medium", status:"released",
+    actual:"SA U-rate 2.4% (unchanged); sa emp 68.79 million (+110k / +0.2% m/m); sa unemployed 1.70 million (+30k); male 2.5% / female 2.3%; NSA emp 69.00 million (+350k y/y); NSA unemployed 1.69 million (−140k y/y); emp-rate 63.0% (Statistics Bureau LFS Oct)", actualShort:"UE 2.4% · sa emp +110k", previous:"Sep SA U-rate 2.4%; sa emp 68.68 million (implied by official Oct 68.79 million / +11万); sa unemployed 1.67 million (Statistics Bureau Oct release Table 6 / 第11表)", consensus:"n/a", vs:"U-rate held 2.4%; sa emp +110k (0.2%)",
+    note:"Statistics Bureau / MIC Labour Force Survey (Basic Tabulation) October 2026, published Tue 1 Dec 2026 08:30 JST (Mon 30 Nov 6:30pm ET / Tue 1 Dec 7:30am HKT). Official summary https://www.stat.go.jp/data/roudou/sokuhou/tsuki/ and PDF https://www.stat.go.jp/data/roudou/sokuhou/tsuki/pdf/gaiyou.pdf. Seasonally adjusted: U-rate 2.4% (unchanged m/m; male 2.5% unchanged, female 2.3% +0.1pt); employed 68.79 million (+110k / +0.2% m/m); unemployed 1.70 million (+30k / +1.8% m/m); not in labour force 38.94 million (−190k / −0.5% m/m). Original (NSA): employed 69.00 million (+350k y/y, third consecutive increase); unemployed 1.69 million (−140k y/y, third consecutive decrease); employees 62.69 million (+550k y/y); employment rate 63.0% (+0.4pt y/y); 15–64 emp-rate 80.9% (+0.5pt y/y). Consensus n/a (no Reuters/Bloomberg poll cited).", source:"https://www.stat.go.jp/data/roudou/sokuhou/tsuki/pdf/gaiyou.pdf" },
   { id:"ez-hicp-flash-nov", date:"2026-12-01", time:"5:00am", tz:"ET", country:"EU", inst:"Eurostat", title:"Eurozone HICP flash (Nov)", impact:"high", status:"scheduled",
     actual:"n/a", actualShort:"", previous:"Oct EA HICP final +4.0% y/y / +0.5% m/m; core (ex energy, food, alcohol & tobacco) +2.6% y/y / +0.3% m/m; energy +21.0% (Eurostat 18 Nov)", consensus:"n/a", vs:"",
     note:"Eurostat euro-indicators flash estimate of euro-area inflation, November 2026, scheduled Tue 1 Dec 2026 at the standard 11:00 Luxembourg / CET time (5:00am ET / 6:00pm HKT). Official calendar: https://ec.europa.eu/eurostat/news/euro-indicators/release-calendar. Do not fill early. Prior is the official Oct final (2-18112026-ap). Consensus n/a (no Reuters/Bloomberg poll cited).", source:"https://ec.europa.eu/eurostat/news/euro-indicators/release-calendar" },
@@ -2253,7 +2256,7 @@ const IANA = {
   TRT:"Europe/Istanbul", ART:"America/Argentina/Buenos_Aires", MSK:"Europe/Moscow",
   WIB:"Asia/Jakarta", AST:"Asia/Riyadh", CETCH:"Europe/Zurich", CT:"America/Mexico_City"
 };
-const INFLATION_UPDATED_AT = "2026-11-27T08:37:21.716836+08:00";
+const INFLATION_UPDATED_AT = "2026-12-01T08:36:19.553234+08:00";
 const INFLATION = [
   { code:"AR", name:"Argentina", last:33.1, prev:33.4, g20:true,
     refPeriod:"Oct 2026", refDate:"", refTime:"", refTz:"ART",
