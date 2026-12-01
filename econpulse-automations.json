@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-01T08:37:31.347208+08:00",
+  "updatedAt": "2026-12-01T20:51:57.529320+08:00",
   "timezone": "Asia/Shanghai",
   "calendarUrl": "https://morriscsy.github.io/workfolio/EconPulse.html",
   "batches": [
@@ -181,10 +181,10 @@
       ],
       "scheduleLabel": "Weekdays ~20:45 HKT",
       "cron": "45 20 * * 1-5",
-      "lastRunAt": "2026-11-30T22:10:27.741329+08:00",
+      "lastRunAt": "2026-12-01T20:47:50+08:00",
       "lastStatus": "succeeded",
-      "lastSummary": "Post-US Actuals Mon 30 Nov ~9:05am ET / ~10:08pm HKT: quiet (0 past high/medium blanks as of 2026-11-30). de-cpi-flash-nov already filled earlier this evening from official Destatis PE26_417 (CPI +2.6% y/y / −0.5% m/m; HICP +2.7% / −0.6%; core +2.2%). Inflation TE scrape failed (parsed 0 mapped rows); FALLBACK_2026_09_24 not applied — last live inflation tab retained (JP 2.3 / UK 3.6, Oct 2026). TODAY already Mon 30 Nov. Print-watch unchanged (exact-time weekday-HKT T-5/T-0 already set for ez-hicp-flash-nov, ism-mfg-nov, jolts-oct, adp-nov, claims-dec3, ism-svc-nov, nfp-nov). Desktop Hub skipped (no calendar HTML change; LamboKiwi not checked). Kill switch LIFTED.",
-      "nextRunAt": "2026-12-01T20:45:00+08:00",
+      "lastSummary": "Evening Actuals Tue 1 Dec ~20:48 HKT / 7:48am ET: quiet (no material Actuals). Checklist listed ism-mfg-nov and jolts-oct as past blanks on the date cutoff, but both remain scheduled for 10:00am ET / 11:00pm HKT — not filled early. ez-hicp-flash-nov already filled earlier today from official Eurostat 2-01122026-ap (HICP flash +3.7% y/y / −0.6% m/m; core +2.4%). Inflation TE scrape failed (parsed 0 mapped rows); FALLBACK_2026_09_24 not applied — last live inflation tab retained (JP 2.3 / UK 3.6, Oct 2026; HTML SHA256 4f20fc177a58e4aa7279f353412e07698c2b146f5555ac38aaae5be114d88b9e; INFLATION_UPDATED_AT 2026-12-01T08:36:19.553234+08:00). TODAY already Tue 1 Dec. Left scheduled: ism-mfg-nov and jolts-oct (today 10:00am ET / 11:00pm HKT), adp-nov (Wed 8:15am ET / 9:15pm HKT), claims-dec3 and ism-svc-nov (Thu), nfp-nov (Fri). Print-watch unchanged. Desktop Hub skipped (no calendar HTML change). Kill switch LIFTED.",
+      "nextRunAt": "2026-12-02T20:45:00+08:00",
       "lastItems": []
     }
   ]
