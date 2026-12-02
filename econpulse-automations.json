@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-02T08:35:15.472323+08:00",
+  "updatedAt": "2026-12-02T20:48:57.799181+08:00",
   "timezone": "Asia/Shanghai",
   "calendarUrl": "https://morriscsy.github.io/workfolio/EconPulse.html",
   "batches": [
@@ -173,10 +173,10 @@
       ],
       "scheduleLabel": "Weekdays ~20:45 HKT",
       "cron": "45 20 * * 1-5",
-      "lastRunAt": "2026-12-01T22:11:17+08:00",
+      "lastRunAt": "2026-12-02T20:48:57.799181+08:00",
       "lastStatus": "succeeded",
-      "lastSummary": "Post-US Actuals Tue 1 Dec ~9:11am ET / 10:11pm HKT: quiet (no material Actuals). Checklist listed ism-mfg-nov and jolts-oct as past blanks on the date cutoff, but both remain scheduled for 10:00am ET / 11:00pm HKT — do not fill early. ez-hicp-flash-nov already released. Inflation TE scrape failed (parsed 0 mapped rows); FALLBACK_2026_09_24 not applied — last inflation tab retained (JP 2.3 / UK 3.6, Oct 2026; stamp 2026-12-01T08:36:19+08:00). TODAY already Tue 1 Dec. Print-watch unchanged. Desktop skipped (LamboKiwi offline).",
-      "nextRunAt": "2026-12-02T20:45:00+08:00",
+      "lastSummary": "Evening Actuals Wed 2 Dec ~20:45 HKT / 7:45am ET: quiet (no material Actuals). Checklist listed adp-nov as a past blank on the date cutoff, but it remains scheduled for 8:15am ET / 9:15pm HKT — do not fill early. Official FSO Switzerland CPI Nov and official Eurostat EA unemployment Oct already filled (ch-cpi-nov, ez-ue-oct). No other due high/medium blanks. Inflation TE scrape failed (parsed 0 mapped rows); FALLBACK_2026_09_24 not applied — last live inflation tab retained (JP 2.3 / UK 3.6, Oct 2026; INFLATION_UPDATED_AT 2026-12-01T08:36:19.553234+08:00). TODAY already Wed 2 Dec. Print-watch unchanged. Desktop skipped (no HTML change). Kill switch LIFTED.",
+      "nextRunAt": "2026-12-03T20:45:00+08:00",
       "lastItems": []
     }
   ]
