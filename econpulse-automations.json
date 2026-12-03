@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-03T08:32:15.887640+08:00",
+  "updatedAt": "2026-12-03T20:51:28.394861+08:00",
   "timezone": "Asia/Shanghai",
   "calendarUrl": "https://morriscsy.github.io/workfolio/EconPulse.html",
   "batches": [
@@ -173,10 +173,10 @@
       ],
       "scheduleLabel": "Weekdays ~20:45 HKT",
       "cron": "45 20 * * 1-5",
-      "lastRunAt": "2026-12-02T22:11:35.717962+08:00",
+      "lastRunAt": "2026-12-03T20:51:28.394861+08:00",
       "lastStatus": "succeeded",
-      "lastSummary": "Post-US Actuals Wed 2 Dec ~22:08 HKT / 9:08am ET: quiet (0 fills). adp-nov already filled at official T-0 (private-sector +76,000; Oct revised +86,000→+67,000; slight miss vs ~80k). No other past high/medium blanks. Inflation TE scrape failed (parsed 0 mapped rows); FALLBACK_2026_09_24 not applied — last live inflation tab retained (JP 2.3 / UK 3.6, Oct 2026; INFLATION_UPDATED_AT 2026-12-01T08:36:19.553234+08:00). TODAY already Wed 2 Dec. Print-watch unchanged (claims-dec3 Thu 8:30am ET / 9:30pm HKT; ism-svc-nov Thu 10:00am ET / 11:00pm HKT; nfp-nov and ca-lfs-nov Fri 8:30am ET / 9:30pm HKT). Desktop skipped (no HTML change). Kill switch LIFTED.",
-      "nextRunAt": "2026-12-03T20:45:00+08:00",
+      "lastSummary": "Evening Actuals Thu 3 Dec ~20:50 HKT / 7:50am ET: quiet (0 fills). US morning prints still ahead (claims-dec3 8:30am ET / 9:30pm HKT, cons 193k; ism-svc-nov 10:00am ET / 11:00pm HKT, cons 54.5). ez-ppi-oct already filled pre-open (official Eurostat EA +1.7% m/m / +13.1% y/y). No other past high/medium blanks. nfp-nov and ca-lfs-nov remain Fri 8:30am ET / 9:30pm HKT. Inflation TE scrape failed; FALLBACK not applied; tab retained JP 2.3 / UK 3.6, Oct 2026. Desktop skipped (no HTML change). Kill switch LIFTED.",
+      "nextRunAt": "2026-12-04T20:45:00+08:00",
       "lastItems": []
     }
   ]
