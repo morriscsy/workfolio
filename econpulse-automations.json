@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-02T22:11:35.717962+08:00",
+  "updatedAt": "2026-12-03T08:32:15.887640+08:00",
   "timezone": "Asia/Shanghai",
   "calendarUrl": "https://morriscsy.github.io/workfolio/EconPulse.html",
   "batches": [
@@ -153,10 +153,10 @@
       ],
       "scheduleLabel": "Weekdays ~08:40 HKT",
       "cron": "40 8 * * 1-5",
-      "lastRunAt": "2026-12-02T08:35:15.472323+08:00",
+      "lastRunAt": "2026-12-03T08:32:15.887640+08:00",
       "lastStatus": "succeeded",
-      "lastSummary": "Morning Actuals Wed 2 Dec ~08:32 HKT / Tue 1 Dec ~7:32pm ET: quiet; no material Actuals fill. Do not fill adp-nov early (scheduled Wed 8:15am ET / 9:15pm HKT). Official Statistics Bureau What's New has no Wed 2 Dec Japan print (latest 1 Dec Labour Force Survey October, already filled). Official NBS November PMI already filled (cn-pmi-nov). No official NBS CPI or labor print in this window. No HK C&SD CPI/labor release today (Oct CPI 20 Nov; unemployment 17 Nov). Early UK/EZ: ez-hicp-flash-nov already filled; no new official ONS/Eurostat CPI or flash PMI in this window. Overnight US: ism-mfg-nov and jolts-oct already filled Tue 10:00am ET. Official ABS 11:30am AEDT / 8:30am HKT releases printed (National Accounts September 2026, Balance of Payments September 2026, Tourism Satellite Account 2025–26, Corrective Services September quarter 2026) but sit outside this batch's Asia CPI/labor cover — not added. Inflation TE scrape failed (parsed 0 mapped rows); FALLBACK_2026_09_24 not applied — last live inflation tab retained (JP 2.3 / UK 3.6, Oct 2026; INFLATION_UPDATED_AT 2026-12-01T08:36:19.553234+08:00). TODAY bump Tue 1 Dec → Wed 2 Dec. Print-watch unchanged. Desktop Hub skipped (LamboKiwi offline). Kill switch LIFTED.",
-      "nextRunAt": "2026-12-02T08:40:00+08:00",
+      "lastSummary": "Morning Actuals Thu 3 Dec ~08:35 HKT / Wed 2 Dec ~7:35pm ET: quiet; no material Actuals fill. Do not fill claims-dec3 or ism-svc-nov early (scheduled Thu 8:30am ET / 9:30pm HKT and 10:00am ET / 11:00pm HKT). Official Statistics Bureau What's New / News Bulletin has no Thu 3 Dec Japan CPI or labor print (latest News Bulletin 30 Nov; jp-lfs-oct already filled 1 Dec). Official NBS November PMI already filled (cn-pmi-nov). No official NBS CPI or labor print in this window. No HK C&SD CPI/labor release in this morning window (regular C&SD releases are 4:30pm HKT). Early UK/EZ official CPI already filled (ez-hicp-flash-nov Tue 1 Dec); S&P/HCOB services PMIs and Eurostat PPI are later today, not in this ~08:40 HKT window. Overnight US spillover: adp-nov already filled Wed 8:15am ET. Official ABS goods trade balance was scheduled 11:30am AEDT / 8:30am HKT but sits outside this batch's Asia CPI/labor cover — not added. Inflation TE scrape failed (parsed 0 mapped rows); FALLBACK_2026_09_24 not applied — last live inflation tab retained (JP 2.3 / UK 3.6, Oct 2026; INFLATION_UPDATED_AT 2026-12-01T08:36:19.553234+08:00). TODAY bump Wed 2 Dec → Thu 3 Dec. Print-watch unchanged (claims-dec3 Thu 8:30am ET / 9:30pm HKT; ism-svc-nov Thu 10:00am ET / 11:00pm HKT; nfp-nov and ca-lfs-nov Fri 8:30am ET / 9:30pm HKT). Desktop Hub skipped (LamboKiwi offline). Kill switch LIFTED.",
+      "nextRunAt": "2026-12-03T08:40:00+08:00",
       "lastItems": []
     },
     {
