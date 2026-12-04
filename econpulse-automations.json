@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-04T20:54:33.442057+08:00",
+  "updatedAt": "2026-12-04T22:12:57.684919+08:00",
   "timezone": "Asia/Shanghai",
   "calendarUrl": "https://morriscsy.github.io/workfolio/EconPulse.html",
   "batches": [
@@ -173,9 +173,9 @@
       ],
       "scheduleLabel": "Weekdays ~20:45 HKT",
       "cron": "45 20 * * 1-5",
-      "lastRunAt": "2026-12-04T20:54:33.442057+08:00",
+      "lastRunAt": "2026-12-04T22:09:58.067000+08:00",
       "lastStatus": "succeeded",
-      "lastSummary": "Evening Actuals Fri 4 Dec ~20:53 HKT / 7:53am ET: quiet (0 material fills). nfp-nov and ca-lfs-nov still scheduled 8:30am ET / 9:30pm HKT — not filled early (official BLS empsit.nr0.htm still Employment Situation October 2026 / USDL-26-1632; StatCan Daily dq261204a 404). umich-dec-prelim still scheduled 10:00am ET / 11:00pm HKT. No other past high/medium blanks. Inflation TE scrape failed (parsed 0 mapped rows); FALLBACK_2026_09_24 not applied — last live inflation tab retained (JP 2.3 / UK 3.6, Oct 2026; INFLATION_UPDATED_AT 2026-12-01T08:36:19+08:00). Print-watch unchanged (nfp-nov and ca-lfs-nov Fri T-5/T-0). Desktop skipped (LamboKiwi offline). Kill switch LIFTED.",
+      "lastSummary": "Post-US Actuals Fri 4 Dec ~9:09am ET / 10:09pm HKT: quiet (0 material fills). nfp-nov and ca-lfs-nov already filled at T-0 from official BLS USDL-26-1747 and StatCan The Daily, live on Pages at 35c8f14. umich-dec-prelim still scheduled 10:00am ET / 11:00pm HKT — not filled early. Inflation TE scrape failed (parsed 0 mapped rows); FALLBACK_2026_09_24 not applied — last live inflation tab retained (JP 2.3 / UK 3.6, Oct 2026; INFLATION_UPDATED_AT 2026-12-01T08:36:19+08:00). Print-watch unchanged (paused after NFP T-0; no new upcoming high-impact exact ET time). Desktop skipped (no HTML change; LamboKiwi offline). Kill switch LIFTED.",
       "nextRunAt": "2026-12-07T20:45:00+08:00",
       "lastItems": []
     }
