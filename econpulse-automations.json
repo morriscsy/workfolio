@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-04T22:12:57.684919+08:00",
+  "updatedAt": "2026-12-07T08:34:49.159945+08:00",
   "timezone": "Asia/Shanghai",
   "calendarUrl": "https://morriscsy.github.io/workfolio/EconPulse.html",
   "batches": [
@@ -153,11 +153,19 @@
       ],
       "scheduleLabel": "Weekdays ~08:40 HKT",
       "cron": "40 8 * * 1-5",
-      "lastRunAt": "2026-12-04T08:31:40.433380+08:00",
+      "lastRunAt": "2026-12-07T08:34:49.159945+08:00",
       "lastStatus": "succeeded",
-      "lastSummary": "Morning Actuals Fri 4 Dec ~08:40 HKT / Thu 3 Dec ~7:40pm ET: quiet; no material Actuals fill. Do not fill nfp-nov or ca-lfs-nov early (scheduled Fri 8:30am ET / 9:30pm HKT) or umich-dec-prelim (Fri 10:00am ET / 11:00pm HKT). Official Japan schedule has no Fri 4 Dec CPI or labor print. Official NBS November PMI already filled (cn-pmi-nov). No official NBS CPI or labor print in this window. No HK C&SD CPI/labor release in this morning window (regular C&SD releases are 4:30pm HKT). Early UK/EZ official CPI already filled (ez-hicp-flash-nov Tue 1 Dec); UK Construction PMI, Eurostat retail sales and France IP are later today, not in this ~08:40 HKT window. Overnight US spillover: claims-dec3 and ism-svc-nov already filled Thu and live on Pages at b898916. Official ABS Labour Account Australia September 2026 was scheduled 11:30am AEDT / 8:30am HKT but sits outside this batch's Asia CPI/labor cover — not added. Inflation TE scrape failed (parsed 0 mapped rows); FALLBACK_2026_09_24 not applied — last live inflation tab retained (JP 2.3 / UK 3.6, Oct 2026; INFLATION_UPDATED_AT 2026-12-01T08:36:19+08:00). TODAY bump Thu 3 Dec → Fri 4 Dec. Print-watch unchanged (nfp-nov and ca-lfs-nov Fri 8:30am ET / 9:30pm HKT). Desktop Hub skipped (LamboKiwi offline). Kill switch LIFTED.",
-      "nextRunAt": "2026-12-04T08:40:00+08:00",
-      "lastItems": []
+      "lastSummary": "Filled umich-dec-prelim from official UMich Surveys of Consumers preliminary December 2026: CSI 55.7 (Nov final 51.5; +8.2% m/m / +5.3% y/y); Current Conditions 50.8; Expectations 58.8; 1y inflation exp 3.5% (from 3.7%); long-run 3.2% (from 3.3%). Consensus n/a. TODAY→Mon 7 Dec. Inflation TE scrape failed; FALLBACK_2026_09_24 not applied (JP 2.3 / UK 3.6, Oct 2026 retained). Desktop skipped (LamboKiwi offline).",
+      "nextRunAt": "2026-12-07T08:40:00+08:00",
+      "lastItems": [
+        {
+          "id": "umich-dec-prelim",
+          "title": "UMich consumer sentiment preliminary (Dec)",
+          "actualShort": "UMich prelim 55.7 · 1y 3.5% · LR 3.2%",
+          "status": "released",
+          "when": "Fri 4 Dec 10:00am ET / 11:00pm HKT"
+        }
+      ]
     },
     {
       "id": "econpulse-actuals-evening-refresh",
