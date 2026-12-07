@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-07T08:34:49.159945+08:00",
+  "updatedAt": "2026-12-07T20:53:07.004239+08:00",
   "timezone": "Asia/Shanghai",
   "calendarUrl": "https://morriscsy.github.io/workfolio/EconPulse.html",
   "batches": [
@@ -181,10 +181,10 @@
       ],
       "scheduleLabel": "Weekdays ~20:45 HKT",
       "cron": "45 20 * * 1-5",
-      "lastRunAt": "2026-12-04T22:09:58.067000+08:00",
+      "lastRunAt": "2026-12-07T20:50:40.535000+08:00",
       "lastStatus": "succeeded",
-      "lastSummary": "Post-US Actuals Fri 4 Dec ~9:09am ET / 10:09pm HKT: quiet (0 material fills). nfp-nov and ca-lfs-nov already filled at T-0 from official BLS USDL-26-1747 and StatCan The Daily, live on Pages at 35c8f14. umich-dec-prelim still scheduled 10:00am ET / 11:00pm HKT — not filled early. Inflation TE scrape failed (parsed 0 mapped rows); FALLBACK_2026_09_24 not applied — last live inflation tab retained (JP 2.3 / UK 3.6, Oct 2026; INFLATION_UPDATED_AT 2026-12-01T08:36:19+08:00). Print-watch unchanged (paused after NFP T-0; no new upcoming high-impact exact ET time). Desktop skipped (no HTML change; LamboKiwi offline). Kill switch LIFTED.",
-      "nextRunAt": "2026-12-07T20:45:00+08:00",
+      "lastSummary": "Evening Actuals Mon 7 Dec ~7:51am ET / 20:51 HKT: quiet (0 material fills). ez-gdp-emp-q3-reg already live on Pages at 5343639 from official Eurostat (EA +0.4% q/q / +1.3% y/y; emp 0.0%). jp-gdp-q3-2nd, rba-dec, and rba-pc-dec still scheduled later today ET / Tue 8 Dec HKT — not filled early. No US morning prints in this window. Inflation TE scrape failed (parsed 0 mapped rows); FALLBACK_2026_09_24 not applied — last live inflation tab retained (JP 2.3 / UK 3.6, Oct 2026). Desktop skipped (no HTML change; LamboKiwi offline). Kill switch LIFTED.",
+      "nextRunAt": "2026-12-08T20:45:00+08:00",
       "lastItems": []
     }
   ]
