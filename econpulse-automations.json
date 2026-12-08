@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-08T20:52:52.478573+08:00",
+  "updatedAt": "2026-12-08T22:19:05.279988+08:00",
   "timezone": "Asia/Shanghai",
   "calendarUrl": "https://morriscsy.github.io/workfolio/EconPulse.html",
   "batches": [
@@ -173,9 +173,9 @@
       ],
       "scheduleLabel": "Weekdays ~20:45 HKT",
       "cron": "45 20 * * 1-5",
-      "lastRunAt": "2026-12-08T20:52:52.478573+08:00",
+      "lastRunAt": "2026-12-08T22:19:05.279988+08:00",
       "lastStatus": "succeeded",
-      "lastSummary": "Evening Actuals Tue 8 Dec ~7:50am ET / 20:50 HKT: quiet (0 material fills). Date-based checklist listed cn-cpi-nov, rbnz-dec, rbnz-pc-dec, and fomc-d1-dec as past blanks, but all remain ahead — not filled early. Official RBNZ OCR page still 2.75%, next update 2:00pm 09 Dec 2026 NZT (Tue 8 Dec 8:00pm ET / Wed 9 Dec 9:00am HKT). NBS English latest releases still show October CPI/PPI; Nov CPI+PPI due Wed 9 Dec 9:30am Beijing = Tue 8 Dec 8:30pm ET / Wed 9 Dec 9:30am HKT. fomc-d1-dec is meeting day 1 only (decision Wed 9 Dec 2:00pm ET). rba-pc-dec remains Underway · transcript pending: official RBA 8 Dec media-conference listing has Video only; transcript page still 404. No US morning prints due by ~20:45 HKT / ~7:45am ET (BEA trade Oct and BLS productivity revised Q3 are both Tue 8:30am ET / 9:30pm HKT, not calendar cards). Inflation TE scrape failed (parsed 0 mapped rows); FALLBACK not applied — last live inflation tab retained (JP 2.3 / UK 3.6, Oct 2026). TODAY Tue 8 Dec. Desktop skipped. Kill switch LIFTED.",
+      "lastSummary": "Post-US Actuals Tue 8 Dec ~9:15am ET / 10:15pm HKT: quiet (0 material fills). Date-based checklist listed cn-cpi-nov, rbnz-dec, rbnz-pc-dec, and fomc-d1-dec as past blanks, but all remain ahead — not filled early. RBNZ OCR + MPS Tue 8 Dec 8:00pm ET / Wed 9 Dec 9:00am HKT; China CPI+PPI Tue 8 Dec 8:30pm ET / Wed 9 Dec 9:30am HKT (official NBS latest CPI release still October 2026, 同比上涨0.7%); RBNZ media conference Tue 8 Dec 9:00pm ET / Wed 9 Dec 10:00am HKT. fomc-d1-dec is meeting day 1 only (decision Wed 9 Dec 2:00pm ET). US 8:30am ET Tue 8 Dec BEA trade Oct and BLS productivity revised Q3 are not calendar cards — not added. Inflation TE scrape failed (parsed 0 mapped rows); FALLBACK not applied — last live inflation tab retained (JP 2.3 / UK 3.6, Oct 2026; INFLATION_UPDATED_AT 2026-12-01T08:36:19+08:00). TODAY Tue 8 Dec. Desktop skipped. Kill switch LIFTED.",
       "nextRunAt": "2026-12-09T20:45:00+08:00",
       "lastItems": []
     }
