@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-07T22:12:58.694049+08:00",
+  "updatedAt": "2026-12-08T08:37:29.033036+08:00",
   "timezone": "Asia/Shanghai",
   "calendarUrl": "https://morriscsy.github.io/workfolio/EconPulse.html",
   "batches": [
@@ -153,19 +153,11 @@
       ],
       "scheduleLabel": "Weekdays ~08:40 HKT",
       "cron": "40 8 * * 1-5",
-      "lastRunAt": "2026-12-07T08:34:49.159945+08:00",
+      "lastRunAt": "2026-12-08T08:37:29.033036+08:00",
       "lastStatus": "succeeded",
-      "lastSummary": "Filled umich-dec-prelim from official UMich Surveys of Consumers preliminary December 2026: CSI 55.7 (Nov final 51.5; +8.2% m/m / +5.3% y/y); Current Conditions 50.8; Expectations 58.8; 1y inflation exp 3.5% (from 3.7%); long-run 3.2% (from 3.3%). Consensus n/a. TODAY→Mon 7 Dec. Inflation TE scrape failed; FALLBACK_2026_09_24 not applied (JP 2.3 / UK 3.6, Oct 2026 retained). Desktop skipped (LamboKiwi offline).",
-      "nextRunAt": "2026-12-07T08:40:00+08:00",
-      "lastItems": [
-        {
-          "id": "umich-dec-prelim",
-          "title": "UMich consumer sentiment preliminary (Dec)",
-          "actualShort": "UMich prelim 55.7 · 1y 3.5% · LR 3.2%",
-          "status": "released",
-          "when": "Fri 4 Dec 10:00am ET / 11:00pm HKT"
-        }
-      ]
+      "lastSummary": "Morning Actuals Tue 8 Dec ~08:40 HKT: quiet (0 material fills). jp-gdp-q3-2nd already live on Pages at 74ddb4d from official Cabinet Office Q3 2026 second preliminary (real SA GDP −0.2% q/q / −0.8% annualized / +1.1% y/y). Left scheduled ahead: rba-dec 10:30pm ET Mon 7 / 11:30am HKT Tue 8 and rba-pc-dec 11:30pm ET / 12:30pm HKT (official RBA media releases still latest monetary-policy decision 3 Nov 2026, mr-26-30); cn-cpi-nov 8:30pm ET Tue 8 / 9:30am HKT Wed 9; rbnz-dec 8:00pm ET Tue 8 / 9:00am HKT Wed 9. fomc-d1-dec is meeting day 1 only (decision Wed 9). Inflation TE scrape failed (0 mapped rows); FALLBACK not applied — tab retained (JP 2.3 / UK 3.6, Oct 2026). TODAY still Mon 7 Dec ET. Desktop skipped.",
+      "nextRunAt": "2026-12-08T08:40:00+08:00",
+      "lastItems": []
     },
     {
       "id": "econpulse-actuals-evening-refresh",
