@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-08T22:19:05.279988+08:00",
+  "updatedAt": "2026-12-09T08:30:37.337124+08:00",
   "timezone": "Asia/Shanghai",
   "calendarUrl": "https://morriscsy.github.io/workfolio/EconPulse.html",
   "batches": [
@@ -153,10 +153,10 @@
       ],
       "scheduleLabel": "Weekdays ~08:40 HKT",
       "cron": "40 8 * * 1-5",
-      "lastRunAt": "2026-12-08T08:37:29.033036+08:00",
+      "lastRunAt": "2026-12-09T08:30:37.337124+08:00",
       "lastStatus": "succeeded",
-      "lastSummary": "Morning Actuals Tue 8 Dec ~08:40 HKT: quiet (0 material fills). jp-gdp-q3-2nd already live on Pages at 74ddb4d from official Cabinet Office Q3 2026 second preliminary (real SA GDP −0.2% q/q / −0.8% annualized / +1.1% y/y). Left scheduled ahead: rba-dec 10:30pm ET Mon 7 / 11:30am HKT Tue 8 and rba-pc-dec 11:30pm ET / 12:30pm HKT (official RBA media releases still latest monetary-policy decision 3 Nov 2026, mr-26-30); cn-cpi-nov 8:30pm ET Tue 8 / 9:30am HKT Wed 9; rbnz-dec 8:00pm ET Tue 8 / 9:00am HKT Wed 9. fomc-d1-dec is meeting day 1 only (decision Wed 9). Inflation TE scrape failed (0 mapped rows); FALLBACK not applied — tab retained (JP 2.3 / UK 3.6, Oct 2026). TODAY still Mon 7 Dec ET. Desktop skipped.",
-      "nextRunAt": "2026-12-08T08:40:00+08:00",
+      "lastSummary": "Morning Actuals Wed 9 Dec ~08:30 HKT / Tue 8 Dec ~7:30pm ET: quiet (0 material fills). Date-based checklist listed cn-cpi-nov, rbnz-dec, rbnz-pc-dec, fomc-d1-dec, boc-dec, fomc-dec, warsh-dec as past blanks, but all remain ahead — not filled early. Official RBNZ OCR page still 2.75%, last updated 28 Oct 2026, next update 2:00pm 09 Dec 2026 NZT (Tue 8 Dec 8:00pm ET / Wed 9 Dec 9:00am HKT). NBS English latest releases still show October CPI/PPI; Nov CPI+PPI due Wed 9 Dec 9:30am Beijing = Tue 8 Dec 8:30pm ET / Wed 9 Dec 9:30am HKT. RBNZ media conference 3:00pm NZT / 9:00pm ET / 10:00am HKT. fomc-d1-dec is meeting day 1 only (decision Wed 9 Dec 2:00pm ET). rba-pc-dec remains Underway · transcript pending: official RBA 8 Dec media-conference listing has Video only; transcript page still 404. Inflation TE scrape failed (parsed 0 mapped rows); FALLBACK not applied — last live inflation tab retained (JP 2.3 / UK 3.6, Oct 2026). TODAY Tue 8 Dec. Desktop skipped. Kill switch LIFTED.",
+      "nextRunAt": "2026-12-09T08:40:00+08:00",
       "lastItems": []
     },
     {
