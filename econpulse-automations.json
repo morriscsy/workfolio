@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-10T20:54:21.840630+08:00",
+  "updatedAt": "2026-12-10T22:12:32.339830+08:00",
   "timezone": "Asia/Shanghai",
   "calendarUrl": "https://morriscsy.github.io/workfolio/EconPulse.html",
   "batches": [
@@ -188,9 +188,9 @@
       ],
       "scheduleLabel": "Weekdays ~20:45 HKT",
       "cron": "45 20 * * 1-5",
-      "lastRunAt": "2026-12-10T20:53:09+08:00",
+      "lastRunAt": "2026-12-10T22:10:07+08:00",
       "lastStatus": "succeeded",
-      "lastSummary": "Evening Actuals Thu 10 Dec ~7:49am ET / 8:49pm HKT: quiet (0 material fills). Checklist past blanks: cpi-nov and claims-dec10 Thu 10 Dec 8:30am ET / 9:30pm HKT still ahead (official BLS CPI summary still October 2026 / 2026 M10; DOL weekly claims PDF still the 3 Dec release, week ending 28 Nov, SA initial 181,000). fomc-d1-dec left scheduled (no public statement on day 1). Earlier local fills rbnz-pc-dec, snb-dec, and snb-pc-dec were included in the push of ccff58d to origin/main; live Pages EconPulse.html matches that commit (SHA256 44465724…, 445388 bytes), with those three released. No calendar edit this run. Desktop skipped.",
+      "lastSummary": "Post-US Actuals Thu 10 Dec ~9:10am ET / 10:10pm HKT: quiet (0 material fills). Checklist past blank: fomc-d1-dec left scheduled (no public statement on day 1). cpi-nov and claims-dec10 already filled at official T-0 — BLS Nov CPI headline −0.1% m/m SA / +3.7% y/y, core +0.2% m/m / +2.9% y/y; DOL claims week ended 5 Dec SA initial 193k. Local workfolio-pages a082acb still ahead of origin/main 75d1339; do not call a082acb live until push confirmed. Inflation TE scrape failed (parsed 0 mapped rows); FALLBACK_2026_09_24 not applied — live inflation tab retained (JP 2.3 / UK 3.6, Oct 2026; INFLATION_UPDATED_AT 2026-12-01T08:36:19.553234+08:00). Snapshot restored to html_retained. TODAY already Thu 10 Dec. Next: uk-gdp-oct Fri 11 Dec 2:00am ET / 3:00pm HKT. Print-watch unchanged (no new upcoming high-impact exact ET time). Desktop skipped (no HTML change). Stayed silent.",
       "nextRunAt": "2026-12-11T20:45:00+08:00",
       "lastItems": []
     }
