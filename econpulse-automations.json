@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-10T08:30:54.357274+08:00",
+  "updatedAt": "2026-12-10T20:53:09.231085+08:00",
   "timezone": "Asia/Shanghai",
   "calendarUrl": "https://morriscsy.github.io/workfolio/EconPulse.html",
   "batches": [
@@ -188,10 +188,10 @@
       ],
       "scheduleLabel": "Weekdays ~20:45 HKT",
       "cron": "45 20 * * 1-5",
-      "lastRunAt": "2026-12-09T22:13:45.643907+08:00",
+      "lastRunAt": "2026-12-10T20:53:09.231085+08:00",
       "lastStatus": "succeeded",
-      "lastSummary": "Post-US Actuals Wed 9 Dec ~9:13am ET / 10:13pm HKT: quiet (0 material fills). Checklist past blanks: rbnz-pc-dec (official RBNZ media-conferences page last updated 09 Dec 2026; posted introductory statements still start with the October review — no 9 Dec transcript; left scheduled); fomc-d1-dec (no public statement on day 1; left scheduled); boc-dec Wed 9 Dec 9:45am ET / 10:45pm HKT still ahead; fomc-dec 2:00pm ET / Thu 10 Dec 3:00am HKT and warsh-dec 2:30pm ET still ahead. Inflation TE scrape failed (parsed 0 mapped rows); FALLBACK_2026_09_24 briefly applied then reverted — live inflation tab retained (JP 2.3 / UK 3.6, Oct 2026; INFLATION_UPDATED_AT 2026-12-01T08:36:19.553234+08:00). Snapshot restored to html_retained. TODAY Wed 9 Dec. No upcoming exact-time change. Desktop skipped.",
-      "nextRunAt": "2026-12-10T20:45:00+08:00",
+      "lastSummary": "Evening Actuals Thu 10 Dec ~7:49am ET / 8:49pm HKT: quiet (0 material fills). Checklist past blanks: cpi-nov and claims-dec10 Thu 10 Dec 8:30am ET / 9:30pm HKT still ahead (official BLS CPI summary still October 2026 / 2026 M10; DOL weekly claims PDF still the 3 Dec release, week ending 28 Nov, SA initial 181,000). fomc-d1-dec left scheduled (no public statement on day 1). Earlier SNB decision and news conference already filled locally (snb-dec, snb-pc-dec hold 0%) but local 25e57c2 is not on origin/main e147bf8. No calendar edit. Desktop skipped.",
+      "nextRunAt": "2026-12-11T20:45:00+08:00",
       "lastItems": []
     }
   ]
