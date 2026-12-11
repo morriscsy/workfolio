@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-11T10:57:43.840092+08:00",
+  "updatedAt": "2026-12-11T20:56:30.975522+08:00",
   "timezone": "Asia/Shanghai",
   "calendarUrl": "https://morriscsy.github.io/workfolio/EconPulse.html",
   "batches": [
@@ -173,10 +173,10 @@
       ],
       "scheduleLabel": "Weekdays ~20:45 HKT",
       "cron": "45 20 * * 1-5",
-      "lastRunAt": "2026-12-10T22:10:07+08:00",
+      "lastRunAt": "2026-12-11T20:56:30.975522+08:00",
       "lastStatus": "succeeded",
-      "lastSummary": "Post-US Actuals Thu 10 Dec ~9:10am ET / 10:10pm HKT: quiet (0 material fills). Checklist past blank: fomc-d1-dec left scheduled (no public statement on day 1). cpi-nov and claims-dec10 already filled at official T-0 — BLS Nov CPI headline −0.1% m/m SA / +3.7% y/y, core +0.2% m/m / +2.9% y/y; DOL claims week ended 5 Dec SA initial 193k. Local workfolio-pages a082acb still ahead of origin/main 75d1339; do not call a082acb live until push confirmed. Inflation TE scrape failed (parsed 0 mapped rows); FALLBACK_2026_09_24 not applied — live inflation tab retained (JP 2.3 / UK 3.6, Oct 2026; INFLATION_UPDATED_AT 2026-12-01T08:36:19.553234+08:00). Snapshot restored to html_retained. TODAY already Thu 10 Dec. Next: uk-gdp-oct Fri 11 Dec 2:00am ET / 3:00pm HKT. Print-watch unchanged (no new upcoming high-impact exact ET time). Desktop skipped (no HTML change). Stayed silent.",
-      "nextRunAt": "2026-12-11T20:45:00+08:00",
+      "lastSummary": "Evening Actuals Fri 11 Dec ~7:55am ET / 8:55pm HKT: quiet (0 material fills). Checklist past blank high/medium: fomc-d1-dec left scheduled (no public day-1 statement; Fed statement came 2:00pm ET Wed 9 Dec on fomc-dec). uk-gdp-oct already filled at official T-0 (ONS Oct monthly GDP 0.0%; 3m to Oct +0.6%). No major US data release scheduled Fri 11 Dec (BLS December schedule shows none; Fed speakers only); Canada Oct building permits 8:30am ET / 9:30pm HKT not yet due. Inflation TE scrape failed (parsed 0 mapped rows); FALLBACK_2026_09_24 not applied — live tab retained (JP 2.3 / UK 3.6, Oct 2026; INFLATION_UPDATED_AT 2026-12-01T08:36:19.553234+08:00). TODAY already Fri 11 Dec. Local workfolio-pages 23abef5 still ahead of origin/main 9961a95 (push previously blocked); not live. Desktop skipped (no HTML change). Stayed silent.",
+      "nextRunAt": "2026-12-14T20:45:00+08:00",
       "lastItems": []
     }
   ]
