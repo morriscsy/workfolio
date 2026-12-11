@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-11T20:56:30.975522+08:00",
+  "updatedAt": "2026-12-11T22:15:36.926994+08:00",
   "timezone": "Asia/Shanghai",
   "calendarUrl": "https://morriscsy.github.io/workfolio/EconPulse.html",
   "batches": [
@@ -173,9 +173,9 @@
       ],
       "scheduleLabel": "Weekdays ~20:45 HKT",
       "cron": "45 20 * * 1-5",
-      "lastRunAt": "2026-12-11T20:56:30.975522+08:00",
+      "lastRunAt": "2026-12-11T22:15:36.926994+08:00",
       "lastStatus": "succeeded",
-      "lastSummary": "Evening Actuals Fri 11 Dec ~7:55am ET / 8:55pm HKT: quiet (0 material fills). Checklist past blank high/medium: fomc-d1-dec left scheduled (no public day-1 statement; Fed statement came 2:00pm ET Wed 9 Dec on fomc-dec). uk-gdp-oct already filled at official T-0 (ONS Oct monthly GDP 0.0%; 3m to Oct +0.6%). No major US data release scheduled Fri 11 Dec (BLS December schedule shows none; Fed speakers only); Canada Oct building permits 8:30am ET / 9:30pm HKT not yet due. Inflation TE scrape failed (parsed 0 mapped rows); FALLBACK_2026_09_24 not applied — live tab retained (JP 2.3 / UK 3.6, Oct 2026; INFLATION_UPDATED_AT 2026-12-01T08:36:19.553234+08:00). TODAY already Fri 11 Dec. Local workfolio-pages 23abef5 still ahead of origin/main 9961a95 (push previously blocked); not live. Desktop skipped (no HTML change). Stayed silent.",
+      "lastSummary": "Post-US Actuals Fri 11 Dec ~9:14am ET / 10:14pm HKT: quiet (0 material fills). Checklist past blank high/medium: fomc-d1-dec left scheduled (no public day-1 statement; Fed statement came 2:00pm ET Wed 9 Dec on fomc-dec). uk-gdp-oct already filled at official T-0 (ONS Oct monthly GDP 0.0%). No major US data release scheduled Fri 11 Dec; BLS PPI November is Tue 15 Dec 8:30am ET. Inflation TE scrape failed (parsed 0 mapped rows); FALLBACK_2026_09_24 was applied by the script and then reverted — live tab retained (JP 2.3 / UK 3.6, Oct 2026; INFLATION_UPDATED_AT 2026-12-01T08:36:19.553234+08:00). TODAY already Fri 11 Dec. Local workfolio-pages b2b976a matches origin/main; live Pages EconPulse.html matches local (SHA256 4b3b1c51…, 447982 bytes), uk-gdp-oct released. Print-watch unchanged. Desktop skipped (no HTML change). Stayed silent.",
       "nextRunAt": "2026-12-14T20:45:00+08:00",
       "lastItems": []
     }
