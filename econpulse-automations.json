@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-10T22:12:32.339830+08:00",
+  "updatedAt": "2026-12-11T08:37:18.968048+08:00",
   "timezone": "Asia/Shanghai",
   "calendarUrl": "https://morriscsy.github.io/workfolio/EconPulse.html",
   "batches": [
@@ -153,26 +153,11 @@
       ],
       "scheduleLabel": "Weekdays ~08:40 HKT",
       "cron": "40 8 * * 1-5",
-      "lastRunAt": "2026-12-10T08:30:54.357274+08:00",
+      "lastRunAt": "2026-12-11T08:37:18.968048+08:00",
       "lastStatus": "succeeded",
-      "lastSummary": "Morning Actuals Thu 10 Dec ~08:30 HKT / Wed 9 Dec ~7:30pm ET: 2 material fills. boc-dec filled from official BoC press release 9 Dec 2026: hike +25bp, overnight target 2.75%, Bank Rate 3%, deposit 2.70%; in line on a one-decimal basis vs consensus 2.8% (TD Economics / Bloomberg, 4 Dec). warsh-dec filled from official Fed preliminary transcript of Chairman Warsh’s press conference opening statement, 9 Dec 2026: unanimous +¼ pp to 4–4¼%; Q&A not in the PDF. Left scheduled: rbnz-pc-dec (RBNZ site 403; no official transcript verified); fomc-d1-dec (no public day-1 statement). Still ahead: snb-dec 3:30am ET / 4:30pm HKT; snb-pc-dec 4:00am ET / 5:00pm HKT; cpi-nov and claims-dec10 8:30am ET / 9:30pm HKT. Inflation TE scrape failed (0 mapped rows); FALLBACK not applied to the calendar. TODAY → Thu 10 Dec. Earlier local commits 6bb3c28 and e1503ba were still unpushed vs origin 506e41d before this run.",
-      "nextRunAt": "2026-12-10T08:40:00+08:00",
-      "lastItems": [
-        {
-          "id": "boc-dec",
-          "title": "BoC rate decision",
-          "actualShort": "Hike +25bp · 2.75% · Bank Rate 3%",
-          "status": "released",
-          "when": "Wed 9 Dec 9:45am ET / 10:45pm HKT"
-        },
-        {
-          "id": "warsh-dec",
-          "title": "Chair Warsh press conference (Dec FOMC)",
-          "actualShort": "Opening statement · +25bp to 4–4¼% · unanimous · preliminary transcript",
-          "status": "released",
-          "when": "Wed 9 Dec 2:30pm ET / Thu 10 Dec 3:30am HKT"
-        }
-      ]
+      "lastSummary": "Morning Actuals Fri 11 Dec ~08:40 HKT / Thu 10 Dec ~7:40pm ET: quiet (0 material fills). uk-gdp-oct left scheduled — ONS page still says upcoming, 11 Dec 7:00am UK / 2:00am ET / 3:00pm HKT, not yet published. fomc-d1-dec left scheduled (no public day-1 statement). No Asia CPI/labor print due in this window: Japan national CPI Nov is 18 Dec (Statistics Bureau); ABS Labour Force Nov is 17 Dec; HK C&SD Nov CPI is 21 Dec and unemployment 9–11/2026 is 17 Dec; China Nov CPI/PPI already filled. Overnight US spillover: cpi-nov and claims-dec10 already filled Thu. Inflation TE scrape failed (0 mapped rows); FALLBACK not applied; live tab retained (JP 2.3 / UK 3.6, Oct 2026). TODAY → Fri 11 Dec. Local workfolio-pages was already ahead of origin/main 75d1339 (unpushed a082acb, 5a61801) before this run.",
+      "nextRunAt": "2026-12-11T08:40:00+08:00",
+      "lastItems": []
     },
     {
       "id": "econpulse-actuals-evening-refresh",
