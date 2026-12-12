@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bitcoin 急跌與 AI + 量子恐慌｜密碼學到底有冇被破解？</title>
+  <style>
+    :root {
+      --navy: #0B1220;
+      --teal: #0D9488;
+      --teal-light: #CCFBF1;
+      --bg: #F3F6FB;
+      --text: #1E293B;
+      --muted: #475569;
+      --border: #E2E8F0;
+      --amber: #F59E0B;
+      --amber-bg: #FEF3C7;
+      --red: #DC2626;
+      --red-bg: #FEE2E2;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+    }
+    header {
+      background: var(--navy);
+      color: white;
+      padding: 1.25rem 1.5rem;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      border-bottom: 3px solid var(--teal);
+    }
+    header .inner {
+      max-width: 960px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 1rem;
+      justify-content: space-between;
+    }
+    header h1 { font-size: 1.05rem; font-weight: 700; }
+    nav { display: flex; flex-wrap: wrap; gap: 0.35rem; }
+    nav a {
+      color: #E2E8F0;
+      text-decoration: none;
+      font-size: 0.72rem;
+      padding: 0.25rem 0.45rem;
+      border-radius: 6px;
+    }
+    nav a:hover { background: rgba(13,148,136,0.3); }
+    main {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 1.5rem 1.25rem 4rem;
+    }
+    .hero {
+      background: white;
+      border-radius: 12px;
+      padding: 1.75rem;
+      margin-bottom: 1.5rem;
+      border: 1px solid var(--border);
+    }
+    .hero h2 { font-size: 1.3rem; color: var(--navy); margin-bottom: 0.4rem; }
+    .meta { font-size: 0.85rem; color: var(--muted); margin-bottom: 0.75rem; }
+    .badge {
+      display: inline-block;
+      background: var(--teal-light);
+      color: #0F766E;
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 0.2rem 0.55rem;
+      border-radius: 999px;
+      margin-right: 0.3rem;
+      margin-bottom: 0.3rem;
+    }
+    section {
+      background: white;
+      border-radius: 12px;
+      padding: 1.5rem 1.75rem;
+      margin-bottom: 1.25rem;
+      border: 1px solid var(--border);
+    }
+    section h2 {
+      font-size: 1.12rem;
+      color: var(--navy);
+      margin-bottom: 0.9rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 2px solid var(--teal);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    section h2 .num {
+      background: var(--teal);
+      color: white;
+      width: 1.45rem;
+      height: 1.45rem;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.78rem;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+    section h3 {
+      font-size: 1rem;
+      color: var(--navy);
+      margin: 1.1rem 0 0.5rem;
+    }
+    .quote {
+      border-left: 4px solid var(--teal);
+      padding: 0.75rem 1rem;
+      background: #F0FDFA;
+      margin: 0.9rem 0;
+      font-size: 0.95rem;
+      color: #134E4A;
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1rem;
+    }
+    @media (max-width: 640px) {
+      .grid-2, .grid-3 { grid-template-columns: 1fr; }
+    }
+    .card {
+      background: #F8FAFC;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1rem 1.15rem;
+    }
+    .card h4 {
+      font-size: 0.95rem;
+      color: var(--navy);
+      margin-bottom: 0.4rem;
+    }
+    .card p, .card li { font-size: 0.9rem; color: var(--muted); }
+    ul, ol { padding-left: 1.25rem; margin: 0.5rem 0; }
+    li { margin-bottom: 0.4rem; font-size: 0.95rem; }
+    .callout {
+      background: var(--amber-bg);
+      border: 1px solid var(--amber);
+      border-radius: 8px;
+      padding: 0.9rem 1.1rem;
+      margin: 1rem 0;
+      font-size: 0.92rem;
+    }
+    .callout strong { color: #92400E; }
+    .callout-red {
+      background: var(--red-bg);
+      border: 1px solid var(--red);
+      border-radius: 8px;
+      padding: 0.9rem 1.1rem;
+      margin: 1rem 0;
+      font-size: 0.92rem;
+    }
+    .callout-red strong { color: #991B1B; }
+    .metric-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 0.75rem;
+      margin: 1rem 0;
+    }
+    .metric {
+      background: var(--navy);
+      color: white;
+      border-radius: 10px;
+      padding: 1rem;
+      text-align: center;
+    }
+    .metric .val {
+      font-size: 1.45rem;
+      font-weight: 800;
+      color: #5EEAD4;
+      line-height: 1.2;
+    }
+    .metric .label {
+      font-size: 0.75rem;
+      color: #94A3B8;
+      margin-top: 0.25rem;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+      margin: 1rem 0;
+    }
+    th, td {
+      border: 1px solid var(--border);
+      padding: 0.55rem 0.7rem;
+      text-align: left;
+    }
+    th { background: #F1F5F9; color: var(--navy); font-weight: 600; }
+    .source-btn {
+      display: inline-block;
+      background: var(--teal);
+      color: white;
+      text-decoration: none;
+      padding: 0.45rem 0.9rem;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-top: 0.75rem;
+      margin-right: 0.5rem;
+    }
+    .source-btn:hover { background: #0F766E; }
+    footer {
+      text-align: center;
+      padding: 1.5rem;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+    .highlight {
+      background: #ECFDF5;
+      border-left: 4px solid var(--teal);
+      padding: 0.7rem 1rem;
+      margin: 0.8rem 0;
+      border-radius: 0 6px 6px 0;
+    }
+    .timeline {
+      position: relative;
+      padding-left: 1.5rem;
+      margin: 1rem 0;
+    }
+    .timeline::before {
+      content: "";
+      position: absolute;
+      left: 0.35rem;
+      top: 0.3rem;
+      bottom: 0.3rem;
+      width: 2px;
+      background: var(--teal);
+    }
+    .timeline-item {
+      position: relative;
+      margin-bottom: 1rem;
+      padding-left: 0.5rem;
+    }
+    .timeline-item::before {
+      content: "";
+      position: absolute;
+      left: -1.35rem;
+      top: 0.45rem;
+      width: 0.65rem;
+      height: 0.65rem;
+      border-radius: 50%;
+      background: var(--teal);
+      border: 2px solid white;
+    }
+    .timeline-item strong { color: var(--navy); }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="inner">
+      <h1>Bitcoin × AI × 量子</h1>
+      <nav>
+        <a href="#overview">總覽</a>
+        <a href="#what-happened">發生什麼</a>
+        <a href="#timeline">時間線</a>
+        <a href="#crypto">密碼學基礎</a>
+        <a href="#threats">兩大威脅</a>
+        <a href="#reality">實際情況</a>
+        <a href="#exposed">暴露匙</a>
+        <a href="#takeaways">啟示</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="hero" id="overview">
+      <h2>Bitcoin 急跌與 AI + 量子恐慌｜密碼學到底有冇被破解？</h2>
+      <div class="meta">0xmd · Tech Special Report · 2026 年 12 月</div>
+      <span class="badge">Bitcoin</span>
+      <span class="badge">後量子密碼</span>
+      <span class="badge">NSA 警告</span>
+      <span class="badge">AI 密碼分析</span>
+      <span class="badge">ECDSA</span>
+      <p style="margin-top:1rem;">
+        2026 年 12 月初，Bitcoin 在短短幾天內大幅回調，市場恐慌的核心敘事是「AI + 量子電腦即將破解加密」。這份學習頁會層層拆解：事件經過、Bitcoin 真正依賴的密碼學、量子與 AI 各自的威脅程度、目前公開證據實際說了什麼，以及為什麼市場會反應過度。
+      </p>
+      <a class="source-btn" href="https://youtu.be/KGx1YsIim68" target="_blank">觀看原片 →</a>
+    </div>
+
+    <!-- 1 What happened -->
+    <section id="what-happened">
+      <h2><span class="num">1</span> 發生了什麼事？</h2>
+      <div class="metric-row">
+        <div class="metric">
+          <div class="val">~14%</div>
+          <div class="label">單日級急挫<br>（峰值落差）</div>
+        </div>
+        <div class="metric">
+          <div class="val">$50k↓</div>
+          <div class="label">一度跌穿<br>兩年低位區</div>
+        </div>
+        <div class="metric">
+          <div class="val">恐慌</div>
+          <div class="label">槓桿清算<br>放大波動</div>
+        </div>
+      </div>
+      <p>觸發點並非單一黑客事件或交易所倒閉，而是一連串「官方 + AI 實驗室」訊息疊加後，市場自行解讀成「加密可能被破解」：</p>
+      <ul>
+        <li>美國國家安全局（NSA）等機構呼籲<strong>立即加速</strong>轉向後量子密碼（Post-Quantum Cryptography, PQC）</li>
+        <li>訊息提到前沿 AI 公司向政府披露了影響「部分現有密碼系統」的發現</li>
+        <li>社群與部分媒體快速把敘事連結到 Bitcoin / 橢圓曲線密碼</li>
+        <li>槓桿多頭被強制平倉，進一步放大跌幅</li>
+      </ul>
+      <div class="callout">
+        <strong>關鍵分界：</strong>「政府叫人加快遷移後量子密碼」≠「Bitcoin 已被破解」。兩者之間隔著很大的技術與時間距離。
+      </div>
+    </section>
+
+    <!-- 2 Timeline -->
+    <section id="timeline">
+      <h2><span class="num">2</span> 事件時間線（簡化）</h2>
+      <div class="timeline">
+        <div class="timeline-item">
+          <strong>11 月底</strong> — Anthropic 等放出與 lattice（格）密碼相關的理論研究，針對的是部分後量子候選方案，而非 Bitcoin 現行簽名算法。
+        </div>
+        <div class="timeline-item">
+          <strong>12 月 2 日前後</strong> — NSA / CISA 等聯合呼籲國家安全系統「立即加速」遷移到後量子密碼，並提到 AI 公司披露的發現。
+        </div>
+        <div class="timeline-item">
+          <strong>隨後數日</strong> — 市場把訊息解讀為「橢圓曲線 / Bitcoin 可能受影響」，價格快速下挫，槓桿清算加劇波動。
+        </div>
+        <div class="timeline-item">
+          <strong>澄清階段</strong> — 多個密碼學與產業聲音指出：公開研究並未展示對 Bitcoin 現行 ECDSA / secp256k1 的實用攻擊；機構也強調「非即時廣泛威脅」。
+        </div>
+      </div>
+    </section>
+
+    <!-- 3 Crypto basics -->
+    <section id="crypto">
+      <h2><span class="num">3</span> Bitcoin 真正依賴什麼密碼學？</h2>
+      <p>要判斷威脅，先要搞清楚 Bitcoin 在用什麼：</p>
+      <div class="grid-2">
+        <div class="card">
+          <h4>簽名（誰有權花這筆錢）</h4>
+          <ul>
+            <li>主要使用 <strong>ECDSA</strong>（以及後來支援的 Schnorr）</li>
+            <li>基於橢圓曲線 <strong>secp256k1</strong></li>
+            <li>私鑰簽名 → 公鑰驗證</li>
+            <li>這是「所有權」的核心</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h4>雜湊（挖礦與資料完整性）</h4>
+          <ul>
+            <li>主要使用 <strong>SHA-256</strong></li>
+            <li>工作量證明、Merkle 樹、地址衍生等</li>
+            <li>量子對雜湊的影響（Grover）遠小於對簽名的影響（Shor）</li>
+          </ul>
+        </div>
+      </div>
+      <div class="highlight">
+        真正令人擔心的長期威脅是：有人能從<strong>已公開的公鑰</strong>反推出私鑰，從而花掉別人的幣。這需要破解橢圓曲線離散對數問題。
+      </div>
+    </section>
+
+    <!-- 4 Two threats -->
+    <section id="threats">
+      <h2><span class="num">4</span> 兩大威脅：量子 vs AI</h2>
+      <div class="grid-2">
+        <div class="card">
+          <h4>① 量子電腦（Shor 算法）</h4>
+          <p>理論上，足夠大的容錯量子電腦可以高效解決橢圓曲線離散對數，從而從公鑰算出私鑰。</p>
+          <ul>
+            <li>需要大量<strong>邏輯量子位元</strong>（估計約 1,000+ 量級）</li>
+            <li>對應的物理量子位元需求更高（數十萬級常見估計）</li>
+            <li>目前公開機器距離這個規模仍有明顯距離</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h4>② AI 加速密碼分析</h4>
+          <p>AI 可以幫助人類更快找到數學弱點、優化攻擊電路、或發現傳統方法沒注意到的結構。</p>
+          <ul>
+            <li>已在部分「後量子候選」方案上展示理論進展</li>
+            <li>尚未有公開、可驗證的「已破解 Bitcoin 簽名」結果</li>
+            <li>威脅更偏向「縮短研究時間線」，而非即時炸毀現網</li>
+          </ul>
+        </div>
+      </div>
+      <div class="callout">
+        <strong>容易混淆的一點：</strong>針對「後量子候選方案」（例如某些 lattice 結構）的理論攻擊，與「破解 Bitcoin 現在正在用的 secp256k1」是兩件不同的事。前者甚至可能是在幫未來遷移做壓力測試。
+      </div>
+    </section>
+
+    <!-- 5 Reality check -->
+    <section id="reality">
+      <h2><span class="num">5</span> 實際情況：公開證據說了什麼？</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>說法</th>
+            <th>目前公開證據</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>AI 已破解 Bitcoin 加密</td>
+            <td><strong>未成立</strong>。沒有公開可驗證的攻擊展示。</td>
+          </tr>
+          <tr>
+            <td>NSA 說 Bitcoin 已不安全</td>
+            <td><strong>過度解讀</strong>。官方呼籲加速 PQC 遷移，並未點名 Bitcoin 已被破。</td>
+          </tr>
+          <tr>
+            <td>量子電腦今天就能偷幣</td>
+            <td><strong>不成立</strong>。所需資源遠超現有公開量子硬體。</td>
+          </tr>
+          <tr>
+            <td>後量子遷移需要加快</td>
+            <td><strong>合理</strong>。這是長期風險管理，不是承認現網已崩。</td>
+          </tr>
+          <tr>
+            <td>部分 BTC 更早暴露風險</td>
+            <td><strong>成立</strong>。公鑰已上鏈的地址，理論上會是攻擊優先目標。</td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="quote">
+        市場交易的是「敘事與槓桿」，不一定交易的是「已驗證的技術事實」。這次急跌同時反映了兩者。
+      </div>
+    </section>
+
+    <!-- 6 Exposed keys -->
+    <section id="exposed">
+      <h2><span class="num">6</span> 為什麼「公鑰已暴露」的幣特別重要？</h2>
+      <p>Bitcoin 地址有不同使用方式：</p>
+      <ul>
+        <li>有些地址只公開雜湊後的形式，公鑰尚未直接暴露</li>
+        <li>一旦該地址發起過交易（簽名被廣播），公鑰就會上鏈，變成公開資訊</li>
+      </ul>
+      <div class="metric-row">
+        <div class="metric">
+          <div class="val">~30%+</div>
+          <div class="label">估計已暴露公鑰<br>的 BTC 比例區間</div>
+        </div>
+        <div class="metric">
+          <div class="val">優先</div>
+          <div class="label">若攻擊成真<br>最先受影響</div>
+        </div>
+      </div>
+      <p>若未來真的出現實用攻擊（無論來自大型量子電腦或意外的經典捷徑），這些「公鑰已在鏈上」的幣會是最早被嘗試花費的目標。早期礦工幣、長期未動的老地址，往往屬於這類。</p>
+      <div class="callout-red">
+        <strong>實務含義：</strong>即使今天沒有即時威脅，長期持有者仍應關注錢包軟體與協議層的後量子遷移進度，以及自己地址的使用習慣（避免不必要地暴露公鑰）。
+      </div>
+    </section>
+
+    <!-- 7 Takeaways -->
+    <section id="takeaways">
+      <h2><span class="num">7</span> 內部學習啟示</h2>
+      <div class="grid-2">
+        <div class="card">
+          <h4>1. 分清「遷移呼籲」與「已被破解」</h4>
+          <p>政府與大廠加速 PQC，是風險管理動作，不自動等於現網密碼已經失效。</p>
+        </div>
+        <div class="card">
+          <h4>2. 敘事傳播速度遠快於驗證</h4>
+          <p>複雜密碼學結果很容易在社群被簡化成「加密完了」。先查原始文件與獨立密碼學家評論。</p>
+        </div>
+        <div class="card">
+          <h4>3. 量子是長期已知風險，AI 改變的是節奏</h4>
+          <p>Shor 威脅本身不是新聞；AI 可能縮短發現弱點與優化攻擊的時間，這才是新增變數。</p>
+        </div>
+        <div class="card">
+          <h4>4. 槓桿會把技術不確定性變成價格確定性</h4>
+          <p>即使技術上「非即時威脅」，高槓桿市場仍可能因恐慌出現劇烈清算與超調。</p>
+        </div>
+        <div class="card">
+          <h4>5. 協議升級能力是真正護城河</h4>
+          <p>長期看，Bitcoin / Ethereum 等能否協調完成簽名算法遷移，比單一研究論文更關鍵。</p>
+        </div>
+        <div class="card">
+          <h4>6. 與前幾份學習材料連起來</h4>
+          <p>這與稍早 P vs NP 討論、量子演算法、以及「計算困難假設」主題一脈相承：密碼學建立在「某些問題夠難」之上，而 AI 與量子都在挑戰這個假設的壽命。</p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>來源與延伸</h2>
+      <ul>
+        <li>原片：<a href="https://youtu.be/KGx1YsIim68" target="_blank">[Tech Special Report] Bitcoin Plunge / AI + Quantum Computers Crack Bitcoin?（0xmd）</a></li>
+        <li>相關背景：NSA / CISA 後量子遷移呼籲、Anthropic lattice 相關研究、secp256k1 / ECDSA、Shor 算法資源估計</li>
+        <li>可對照前作：P vs NP 與密碼學、QRAM 與量子計算基礎設施</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer>
+    內部學習用途 · 根據 0xmd 影片與 2026 年 12 月公開事件整理 · 2026-12-11
+  </footer>
+</body>
+</html>

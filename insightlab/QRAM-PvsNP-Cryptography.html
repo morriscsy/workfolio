@@ -1,0 +1,690 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>從計算困難度到量子記憶體｜P vs NP、密碼學與 QRAM 層層拆解</title>
+  <style>
+    :root {
+      --navy: #0B1220;
+      --teal: #0D9488;
+      --teal-light: #CCFBF1;
+      --bg: #F3F6FB;
+      --text: #1E293B;
+      --muted: #475569;
+      --border: #E2E8F0;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+    }
+    header {
+      background: var(--navy);
+      color: white;
+      padding: 1.25rem 1.5rem;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      border-bottom: 3px solid var(--teal);
+    }
+    header .inner {
+      max-width: 960px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 1rem;
+      justify-content: space-between;
+    }
+    header h1 { font-size: 1.05rem; font-weight: 700; }
+    nav { display: flex; flex-wrap: wrap; gap: 0.35rem; }
+    nav a {
+      color: #E2E8F0;
+      text-decoration: none;
+      font-size: 0.72rem;
+      padding: 0.25rem 0.45rem;
+      border-radius: 6px;
+    }
+    nav a:hover { background: rgba(13,148,136,0.3); }
+    main {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 1.5rem 1.25rem 4rem;
+    }
+    .hero {
+      background: white;
+      border-radius: 12px;
+      padding: 1.75rem;
+      margin-bottom: 1.5rem;
+      border: 1px solid var(--border);
+    }
+    .hero h2 { font-size: 1.3rem; color: var(--navy); margin-bottom: 0.4rem; }
+    .meta { font-size: 0.85rem; color: var(--muted); margin-bottom: 0.75rem; }
+    .badge {
+      display: inline-block;
+      background: var(--teal-light);
+      color: #0F766E;
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 0.2rem 0.55rem;
+      border-radius: 999px;
+      margin-right: 0.3rem;
+      margin-bottom: 0.3rem;
+    }
+    section {
+      background: white;
+      border-radius: 12px;
+      padding: 1.5rem 1.75rem;
+      margin-bottom: 1.25rem;
+      border: 1px solid var(--border);
+    }
+    section h2 {
+      font-size: 1.12rem;
+      color: var(--navy);
+      margin-bottom: 0.9rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 2px solid var(--teal);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    section h2 .num {
+      background: var(--teal);
+      color: white;
+      width: 1.45rem;
+      height: 1.45rem;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.78rem;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+    section h3 {
+      font-size: 1rem;
+      color: var(--navy);
+      margin: 1.1rem 0 0.5rem;
+    }
+    .quote {
+      border-left: 4px solid var(--teal);
+      padding: 0.75rem 1rem;
+      background: #F0FDFA;
+      margin: 0.9rem 0;
+      font-size: 0.95rem;
+      color: #134E4A;
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1rem;
+    }
+    @media (max-width: 640px) {
+      .grid-2, .grid-3 { grid-template-columns: 1fr; }
+    }
+    .card {
+      background: #F8FAFC;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1rem 1.15rem;
+    }
+    .card h4 {
+      font-size: 0.95rem;
+      color: var(--navy);
+      margin-bottom: 0.4rem;
+    }
+    .card p, .card li { font-size: 0.9rem; color: var(--muted); }
+    ul, ol { padding-left: 1.25rem; margin: 0.5rem 0; }
+    li { margin-bottom: 0.4rem; font-size: 0.95rem; }
+    .callout {
+      background: #FEF3C7;
+      border: 1px solid #F59E0B;
+      border-radius: 8px;
+      padding: 0.9rem 1.1rem;
+      margin: 1rem 0;
+      font-size: 0.92rem;
+    }
+    .callout-info {
+      background: #EFF6FF;
+      border: 1px solid #3B82F6;
+      border-radius: 8px;
+      padding: 0.9rem 1.1rem;
+      margin: 1rem 0;
+      font-size: 0.92rem;
+    }
+    .callout-danger {
+      background: #FEF2F2;
+      border: 1px solid #EF4444;
+      border-radius: 8px;
+      padding: 0.9rem 1.1rem;
+      margin: 1rem 0;
+      font-size: 0.92rem;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 1rem 0;
+      font-size: 0.9rem;
+    }
+    th, td {
+      border: 1px solid var(--border);
+      padding: 0.55rem 0.75rem;
+      text-align: left;
+    }
+    th { background: #F1F5F9; color: var(--navy); }
+    .metric-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin: 1rem 0;
+    }
+    .metric {
+      background: var(--navy);
+      color: white;
+      border-radius: 8px;
+      padding: 0.85rem 1.1rem;
+      min-width: 120px;
+      text-align: center;
+    }
+    .metric .val { font-size: 1.25rem; font-weight: 700; }
+    .metric .lab { font-size: 0.75rem; opacity: 0.85; margin-top: 0.2rem; }
+    .source-btn {
+      display: inline-block;
+      margin-top: 0.75rem;
+      background: var(--teal);
+      color: white;
+      padding: 0.45rem 0.9rem;
+      border-radius: 6px;
+      text-decoration: none;
+      font-size: 0.88rem;
+      font-weight: 600;
+    }
+    .source-btn:hover { opacity: 0.9; }
+    .fig { margin: 1rem 0; text-align: center; }
+    .fig img { max-width: 100%; border-radius: 8px; border: 1px solid var(--border); }
+    .cap { font-size: 0.8rem; color: var(--muted); margin-top: 0.4rem; }
+    .timeline { position: relative; padding-left: 1.5rem; margin: 1rem 0; }
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 0.35rem;
+      top: 0.3rem;
+      bottom: 0.3rem;
+      width: 2px;
+      background: var(--teal);
+    }
+    .timeline-item {
+      position: relative;
+      margin-bottom: 0.9rem;
+      padding-left: 0.5rem;
+    }
+    .timeline-item::before {
+      content: '';
+      position: absolute;
+      left: -1.55rem;
+      top: 0.4rem;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--teal);
+    }
+    .timeline-item strong { color: var(--navy); }
+    footer {
+      text-align: center;
+      padding: 1.5rem;
+      color: var(--muted);
+      font-size: 0.82rem;
+    }
+    .layer-note {
+      background: linear-gradient(90deg, #F0FDFA 0%, #EFF6FF 100%);
+      border: 1px solid #99F6E4;
+      border-radius: 8px;
+      padding: 0.75rem 1rem;
+      margin: 1rem 0 0.5rem;
+      font-size: 0.88rem;
+      color: #134E4A;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="inner">
+      <h1>計算困難度 → 量子記憶體</h1>
+      <nav>
+        <a href="#overview">總覽</a>
+        <a href="#complexity">P vs NP</a>
+        <a href="#crypto">密碼學</a>
+        <a href="#quantum-threat">量子威脅</a>
+        <a href="#problem">資料瓶頸</a>
+        <a href="#what">QRAM</a>
+        <a href="#bucket">桶旅原理</a>
+        <a href="#hard">為何難</a>
+        <a href="#solution">解法</a>
+        <a href="#results">結果</a>
+        <a href="#bridge">橋接</a>
+        <a href="#apps">應用</a>
+        <a href="#limit">局限</a>
+        <a href="#takeaways">啟示</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="hero" id="overview">
+      <h2>從「為什麼密碼還安全」到「量子記憶體為什麼重要」</h2>
+      <div class="meta">整合兩部大刘科普影片 · 層層遞進學習頁 · 2026年12月</div>
+      <span class="badge">P vs NP</span>
+      <span class="badge">密碼學地基</span>
+      <span class="badge">量子威脅</span>
+      <span class="badge">QRAM</span>
+      <span class="badge">Bucket-Brigade</span>
+      <span class="badge">天目2號</span>
+      <p style="margin-top:1rem;">
+        這頁把兩條看似不同的線串在一起：<strong>計算複雜度與密碼學安全</strong>，以及<strong>量子隨機存取記憶體（QRAM）</strong>。
+        先理解「為什麼我們今天還敢用網銀與 HTTPS」，再看量子計算如何已經開始挑戰部分假設，最後進入資料載入瓶頸與 QRAM 真機突破。
+        讀完後你會清楚：P=NP 傳聞為什麼引發恐慌、為什麼現在還沒崩、量子才是更具體的近中期變數，以及 QRAM 為什麼是讓量子演算法真正「吃得進資料」的關鍵基礎設施。
+      </p>
+      <div style="margin-top:0.75rem; display:flex; flex-wrap:wrap; gap:0.5rem;">
+        <a class="source-btn" href="https://youtu.be/sNdtYsggVf4" target="_blank">P=NP / 密碼學原片 →</a>
+        <a class="source-btn" href="https://youtu.be/H9MqHiaeSks" target="_blank">QRAM 原片 →</a>
+      </div>
+    </div>
+
+    <!-- Layer 1: Complexity -->
+    <section id="complexity">
+      <h2><span class="num">1</span> 第一層：P 與 NP —— 計算世界的地基</h2>
+      <div class="layer-note">層次說明：先建立「什麼問題容易驗證、什麼問題容易求解」的基本語言，後面所有密碼學與量子討論都建立在這個地基上。</div>
+
+      <p><strong>P</strong>：可以用確定性演算法在多項式時間內「解決」的問題集合（輸入規模變大時，時間成長不會爆炸成指數）。</p>
+      <p><strong>NP</strong>：給你一個答案後，可以在多項式時間內「驗證」對不對的問題集合。很多實務上重要的問題（排程、路由、數獨、某些搜尋與優化）都落在這裡。</p>
+
+      <div class="quote">
+        核心問題只有一句話：<strong>「容易驗證」是否等於「容易求解」？</strong> 也就是 P 是否等於 NP。
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h4>如果 P = NP</h4>
+          <ul>
+            <li>只要答案能快速檢查，就一定有快速找答案的演算法</li>
+            <li>許多組合優化、搜尋、甚至部分數學證明問題 theoretically 變得「容易」</li>
+            <li>現代密碼學大量依賴的「單向困難」假設會受到根本衝擊</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h4>如果 P ≠ NP（主流信念）</h4>
+          <ul>
+            <li>存在「驗證容易、求解本質上困難」的問題</li>
+            <li>這正是當前公鑰密碼學的重要理論支撐之一</li>
+            <li>至今沒有人給出完整證明，仍是千禧年大獎難題</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="callout-info">
+        <strong>2026 年最新背景（影片重點）：</strong>
+        AI 實驗室（OpenAI、Anthropic）在代數複雜度方向取得進展，證明了 <strong>VP ≠ VNP</strong>（Valiant 提出的代數版「P vs NP」）。
+        這是往「分離」方向的重要一步，反而強化「P 很可能不等於 NP」的直覺，而不是證明 P=NP。
+        同時也有關於指數時間假設（ETH）的挑戰結果，但「次指數」仍遠非實用多項式。P vs NP 本身至今仍未解決。
+      </div>
+    </section>
+
+    <!-- Layer 2: Crypto -->
+    <section id="crypto">
+      <h2><span class="num">2</span> 第二層：為什麼密碼學會跟 P vs NP 綁在一起？</h2>
+      <div class="layer-note">層次說明：把抽象的複雜度類，接到你每天用的 HTTPS、網銀、數位簽章。</div>
+
+      <p>現代公鑰密碼（RSA、橢圓曲線等）建立在「正著做很容易、反著推很難」的數學問題上：</p>
+      <ul>
+        <li>兩個大質數相乘 → 很快</li>
+        <li>從乘積反推原來的質數（大數分解）→ 經典電腦上極慢</li>
+        <li>橢圓曲線離散對數問題 → 同樣被認為困難</li>
+      </ul>
+
+      <div class="callout-danger">
+        <strong>若 P = NP 且存在實用演算法：</strong>
+        「容易驗證」變成「容易求解」。許多依賴計算困難性的公鑰系統，理論上會失去根基。
+        銀行交易、網站憑證、數位簽章、部分區塊鏈底層，都可能需要全面遷移。
+      </div>
+
+      <h3>但影片反覆強調的「但書」非常重要</h3>
+      <div class="grid-2">
+        <div class="card">
+          <h4>1. 理論 ≠ 立刻能攻擊</h4>
+          <p>即使證明了 P=NP，若演算法是 n<sup>1000</sup> 或常數天文數字，現實中仍然用不了。密碼學需要的是「實際可攻擊」的演算法，不是紙上的存在性。</p>
+        </div>
+        <div class="card">
+          <h4>2. 最壞情況 vs 平均情況</h4>
+          <p>P ≠ NP 只談最壞情況。密碼學需要的是「典型實例也困難」。即使 P ≠ NP，仍可能存在針對特定分佈的實用攻擊。</p>
+        </div>
+        <div class="card">
+          <h4>3. 非構造性證明</h4>
+          <p>有些證明只告訴你「演算法存在」，卻不告訴你演算法長什麼樣子。這種結果無法直接拿來寫攻擊程式。</p>
+        </div>
+        <div class="card">
+          <h4>4. 不是所有加密都靠 NP 完全</h4>
+          <p>分解與離散對數本身甚至未被證明是 NP 完全。P ≠ NP 是必要但遠非充分的安全條件。</p>
+        </div>
+      </div>
+
+      <p style="margin-top:1rem;">因此，影片的結論很清醒：<strong>目前沒有證據顯示 P=NP 已被證明，更沒有證據顯示現行加密已可被即時破解。</strong> 恐慌多半來自把「代數版進展 + 傳聞」過度解讀成「加密歸零」。</p>
+    </section>
+
+    <!-- Layer 3: Quantum threat -->
+    <section id="quantum-threat">
+      <h2><span class="num">3</span> 第三層：量子計算 —— 比 P=NP 更具體的近中期威脅</h2>
+      <div class="layer-note">層次說明：即使 P ≠ NP 成立，量子演算法已經能在「多項式時間」解決某些經典上被認為困難的問題。</div>
+
+      <p>Shor 演算法可以在量子電腦上高效分解大整數、求解離散對數。這直接威脅 RSA 與橢圓曲線簽章（ECDSA 等），而且<strong>不需要 P=NP</strong>。</p>
+
+      <div class="grid-2">
+        <div class="card">
+          <h4>經典困難（假設）</h4>
+          <ul>
+            <li>大數分解：經典上指數級困難</li>
+            <li>橢圓曲線離散對數：同樣被認為難</li>
+            <li>密碼學依賴這些「正易反難」</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h4>量子後的變化</h4>
+          <ul>
+            <li>Shor：量子多項式時間可解</li>
+            <li>硬體規模仍是瓶頸，但估算在下降</li>
+            <li>後量子密碼（格、雜湊等）成為遷移方向</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="callout">
+        <strong>影片與專家共識：</strong>對現行公鑰系統來說，真正值得持續追蹤的是量子硬體進度與後量子遷移，而不是「AI 明天證明 P=NP」的傳聞。P vs NP 的風險被嚴重誇大；量子才是有具體演算法路徑的威脅。
+      </div>
+    </section>
+
+    <!-- Layer 4: Data bottleneck = original problem -->
+    <section id="problem">
+      <h2><span class="num">4</span> 第四層：量子演算法的另一道牆 —— 資料載入瓶頸</h2>
+      <div class="layer-note">層次說明：量子在某些問題上「算得快」，但要把經典世界的資料「餵進去」卻很慢。這就是 QRAM 登場的原因。</div>
+
+      <div class="quote">
+        「量子計算機雖身懷絕技，可它找地圖時只能像普通人一樣一頁頁翻書。再快的計算速度也會被拖垮。」— 沈凡晧（論文共同第一作者）
+      </div>
+
+      <p>經典電腦有 RAM，CPU 可以隨機跳到任意位址讀資料。量子電腦過去卻沒有對應的東西：計算本身可以靠疊加並行，但要把經典資料「載入」進去，往往只能一筆一筆順序處理。許多理論上很漂亮的量子演算法（量子機器學習、Grover 搜尋、某些量子模擬、量子線性代數），實作時都被這道資料瓶頸卡住。</p>
+
+      <div class="grid-2" style="margin-top:1rem;">
+        <div class="card">
+          <h4>經典 RAM</h4>
+          <ul>
+            <li>給一個位址，直接讀取該位置資料</li>
+            <li>隨機存取，時間幾乎固定</li>
+            <li>CPU 與記憶體之間有成熟通道</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h4>過去量子系統的困境</h4>
+          <ul>
+            <li>計算可並行，資料載入卻很慢</li>
+            <li>沒有高效「量子位址 → 資料」介面</li>
+            <li>演算法再好，也被讀取拖垮</li>
+          </ul>
+        </div>
+      </div>
+
+      <p style="margin-top:1rem;">換句話說：即使量子硬體進步到能跑 Shor 或更大規模的優化演算法，若資料進不來，優勢仍然難以發揮。這就是為什麼「量子記憶體」會成為關鍵基礎設施問題。</p>
+    </section>
+
+    <!-- 5 What is QRAM -->
+    <section id="what">
+      <h2><span class="num">5</span> QRAM 是什麼？</h2>
+      <p>QRAM（Quantum Random Access Memory，量子隨機存取記憶體）的目標，是讓量子電腦能用<strong>量子疊加態作為位址</strong>，一次同時指向並讀取多個記憶體位置的資料。</p>
+      <p>理想情況下，輸入是位址的疊加態：</p>
+      <div class="callout">
+        |ψ<sub>in</sub>⟩ = Σ α<sub>i</sub> |i⟩<sub>A</sub> |0⟩<sub>D</sub>  →  QRAM  →  |ψ<sub>out</sub>⟩ = Σ α<sub>i</sub> |i⟩<sub>A</sub> |x<sub>i</sub>⟩<sub>D</sub>
+      </div>
+      <p>也就是：位址寄存器保持疊加，資料寄存器同時得到對應的經典資料 x<sub>i</sub>。這樣一次查詢就能處理「很多頁」，而不是一頁一頁翻。</p>
+      <p>這對量子機器學習、非結構化搜尋、量子線性代數等應用是關鍵基礎設施。理論構想早在 <strong>2008 年</strong>就由 Giovannetti、Lloyd、Maccone 等人提出，但真正跑通真機一直等到近年。</p>
+    </section>
+
+    <!-- 6 Bucket -->
+    <section id="bucket">
+      <h2><span class="num">6</span> 桶旅式（Bucket-Brigade）架構怎麼運作？</h2>
+      <p>目前最主流、也是這次真機採用的架構，叫做<strong>桶旅式 QRAM</strong>。想像一棵二進位樹：</p>
+      <ul>
+        <li><strong>葉節點</strong>：存放經典資料的記憶體單元</li>
+        <li><strong>內部節點</strong>：量子路由器（Router）</li>
+      </ul>
+
+      <h3>路由器有三種狀態</h3>
+      <div class="grid-2">
+        <div class="card">
+          <h4>|W⟩ 等待（Wait）</h4>
+          <p>初始狀態。還沒被任何位址位元「設定」過。</p>
+        </div>
+        <div class="card">
+          <h4>|L⟩ / |R⟩ 左 / 右</h4>
+          <p>被位址位元設定後，固定把後續訊號導向左或右子樹。</p>
+        </div>
+      </div>
+
+      <h3>運作步驟（簡化）</h3>
+      <ol>
+        <li>位址位元依序進入樹，逐步「設定」路徑上的路由器。</li>
+        <li>路徑被固定後，資料從葉節點沿著同一條路徑傳回。</li>
+        <li>查詢結束後，路由器被重置，準備下一次查詢。</li>
+      </ol>
+      <p>關鍵優點：只有被使用的路徑上的路由器會被激活，理論上能降低活躍元件數量與錯誤傳播範圍。實作挑戰則在於路由器本身的保真度、控制複雜度與可擴展性。</p>
+    </section>
+
+    <!-- 7 Why hard -->
+    <section id="hard">
+      <h2><span class="num">7</span> 為什麼過去十八年一直跑不通？</h2>
+      <div class="grid-2">
+        <div class="card">
+          <h4>錯誤累積快</h4>
+          <p>樹上的每一層路由器都可能引入錯誤。位址越長（資料量越大），路徑越深，錯誤越容易把有用訊號淹沒。</p>
+        </div>
+        <div class="card">
+          <h4>線路深度太高</h4>
+          <p>早期設計需要大量連續量子閘。深度一高，相干時間不夠用，訊號還沒傳完就已經 decohere。</p>
+        </div>
+        <div class="card">
+          <h4>主動控制成本高</h4>
+          <p>每個路由器都需要精密的時序與微波控制。硬體與控制系統的複雜度隨規模快速上升。</p>
+        </div>
+        <div class="card">
+          <h4>缺乏有效錯誤監測</h4>
+          <p>過去難以在不破壞量子態的前提下，知道「這次查詢有沒有走錯路」。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8 Solution -->
+    <section id="solution">
+      <h2><span class="num">8</span> 浙大三招：把「鄉間小路」改成「高速公路」</h2>
+      <p>2025–2026 年，浙江大學團隊在超導平台上實現了可運作的桶旅式 QRAM 原型（天目-2 相關工作），核心工程突破大致可歸納為三點：</p>
+      <div class="grid-3">
+        <div class="card">
+          <h4>1. 大幅壓縮線路深度</h4>
+          <p>重新設計路由器閘分解與整體電路，把關鍵路徑深度降低約 30%，讓有限的相干時間夠用。</p>
+        </div>
+        <div class="card">
+          <h4>2. 路由器兼做監視器</h4>
+          <p>讓路由器本身能提供「這次路由是否有效」的訊息，結合後選擇剔除明顯錯誤的查詢，提高有效保真度。</p>
+        </div>
+        <div class="card">
+          <h4>3. 邏輯隧道與工程優化</h4>
+          <p>在超導硬體上針對串擾、校準、時序做系統性優化，讓多層路由器能穩定協同工作。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9 Results -->
+    <section id="results">
+      <h2><span class="num">9</span> 真機結果與定位</h2>
+      <div class="metric-row">
+        <div class="metric">
+          <div class="val">4-bit</div>
+          <div class="lab">原型位址寬度</div>
+        </div>
+        <div class="metric">
+          <div class="val">80.9%</div>
+          <div class="lab">查詢保真度</div>
+        </div>
+        <div class="metric">
+          <div class="val">8-bit</div>
+          <div class="lab">擴展實驗</div>
+        </div>
+        <div class="metric">
+          <div class="val">60.4%</div>
+          <div class="lab">8-bit 保真度</div>
+        </div>
+      </div>
+      <p>這是「全球首個」在超導路線上較完整展示桶旅式 QRAM 真機運作的工作之一。它證明了這條路在真實嘈雜硬體上走得通，而不是永遠停在理論紙上。同時也清楚顯示：規模一上去，保真度明顯下降，距離實用資料庫規模仍有很長的路。</p>
+    </section>
+
+    <!-- Bridge section -->
+    <section id="bridge">
+      <h2><span class="num">10</span> 橋接：這一切跟 P=NP / 密碼學有什麼關係？</h2>
+      <div class="layer-note">層次說明：把前面的複雜度、密碼學、量子威脅，與 QRAM 串成一條完整因果鏈。</div>
+
+      <div class="timeline">
+        <div class="timeline-item">
+          <strong>古典地基</strong>：P vs NP 與「單向困難問題」支撐了當代公鑰密碼學。大多數專家相信 P ≠ NP，但尚未證明。
+        </div>
+        <div class="timeline-item">
+          <strong>量子已改變部分規則</strong>：Shor 演算法不需要 P=NP，就能威脅 RSA / ECDSA。後量子遷移因此成為現實議題。
+        </div>
+        <div class="timeline-item">
+          <strong>量子優勢還有另一道牆</strong>：許多量子演算法（搜尋、ML、線性代數、優化）的理論加速，高度依賴高效資料載入。沒有 QRAM 類基礎設施，加速往往只存在於紙上。
+        </div>
+        <div class="timeline-item">
+          <strong>QRAM 進展的意義</strong>：小規模真機證明「這條路硬體上可行」。未來若能擴容並與量子處理器整合，將讓更多量子演算法有機會處理真實經典資料。
+        </div>
+        <div class="timeline-item">
+          <strong>對安全格局的啟示</strong>：真正需要持續關注的是「量子硬體進度 + 後量子密碼遷移 + 實際攻擊成本」，而不是把每一次 AI 數學進展都解讀成「加密即將歸零」。VP≠VNP 這類結果反而在理論上強化了「困難性可能存在」的方向。
+        </div>
+      </div>
+
+      <div class="callout-info">
+        <strong>一句話總結這條鏈：</strong>
+        密碼學依賴計算困難 → 量子已能繞過部分經典困難 → 但量子要發揮更廣的優勢，需要解決資料載入 → QRAM 是這道介面問題的關鍵嘗試 → 因此它既是量子計算的基礎設施進展，也間接影響我們對「未來計算能力邊界」與安全假設的想像。
+      </div>
+    </section>
+
+    <!-- Apps -->
+    <section id="apps">
+      <h2><span class="num">11</span> 潛在應用：QRAM 能打開哪些門？</h2>
+      <p>QRAM 本身不是終端應用，而是「資料載入基礎設施」。一旦能穩定、大規模運作，許多過去只能紙上談兵的量子演算法才有機會真正用上大規模經典資料。</p>
+
+      <div class="grid-3">
+        <div class="card">
+          <h4>量子機器學習</h4>
+          <p>訓練或推論時需要反覆讀取大量經典特徵與標籤。QRAM 可讓量子演算法以疊加方式同時查詢多筆資料。</p>
+        </div>
+        <div class="card">
+          <h4>非結構化搜尋（Grover 類）</h4>
+          <p>Grover 理論上能加速資料庫搜尋，但前提是能高效把經典資料庫「接」進量子系統。</p>
+        </div>
+        <div class="card">
+          <h4>量子模擬與化學</h4>
+          <p>分子模擬、材料設計常需讀取大量參數或歷史結果。高效 QRAM 有助於銜接經典資料庫與量子模擬器。</p>
+        </div>
+        <div class="card">
+          <h4>金融與風險計算</h4>
+          <p>投資組合優化、風險情景、詐欺偵測等高度依賴對大規模市場與交易資料的反覆查詢。</p>
+        </div>
+        <div class="card">
+          <h4>藥物研發</h4>
+          <p>化合物庫篩選、分子性質查詢，若能以量子方式並行讀取與處理，有機會加速早期發現階段。</p>
+        </div>
+        <div class="card">
+          <h4>量子線性代數</h4>
+          <p>HHL 等演算法處理線性系統時，常假設能高效載入矩陣與向量。QRAM 是這類假設的硬體支撐之一。</p>
+        </div>
+      </div>
+
+      <div class="callout" style="margin-top:1rem;">
+        <strong>重要提醒：</strong>目前仍是小規模原型（4-bit / 8-bit）。上述應用要真正落地，還需要保真度、可擴展性、錯誤校正與系統整合大幅進步。現階段的價值是「證明這條路在真實硬體上走得通」。
+      </div>
+    </section>
+
+    <!-- Limits -->
+    <section id="limit">
+      <h2><span class="num">12</span> 目前局限與下一步挑戰</h2>
+      <div class="grid-2">
+        <div class="card">
+          <h4>規模仍然很小</h4>
+          <p>4-bit 對應 16 個單元、8-bit 對應 256 個單元，距離實用資料庫規模還差很遠。保真度也從 80.9% 掉到 60.4%。</p>
+        </div>
+        <div class="card">
+          <h4>仍依賴後選擇與誤差緩解</h4>
+          <p>路由器兼任監視器、剔除無效查詢，本質上是後選擇。實用系統需要更系統性的錯誤校正。</p>
+        </div>
+        <div class="card">
+          <h4>主動式 vs 被動式爭議</h4>
+          <p>學術界對「主動控制的電路式 QRAM」是否能帶來真正的漸進優勢仍有討論。大規模被動式 QRAM 仍被認為困難。</p>
+        </div>
+        <div class="card">
+          <h4>系統整合尚未完成</h4>
+          <p>真正有用的是「QRAM + 量子處理器 + 經典控制」的完整堆疊。目前只是驗證了 QRAM 原型本身。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Takeaways -->
+    <section id="takeaways">
+      <h2><span class="num">13</span> 內部學習啟示（層層對應）</h2>
+      <div class="grid-2">
+        <div class="card">
+          <h4>1. 先分清「理論存在」與「實用可攻擊」</h4>
+          <p>P=NP 若被證明，也不等於明天密碼全破。次數、常數、構造性、平均情況都決定現實影響。別被標題黨帶節奏。</p>
+        </div>
+        <div class="card">
+          <h4>2. 量子是更具體的近中期變數</h4>
+          <p>Shor 有明確演算法路徑。持續追蹤硬體規模與後量子遷移進度，比追「AI 證明了 P=NP」的傳聞更有實務價值。</p>
+        </div>
+        <div class="card">
+          <h4>3. 瓶頸往往在「介面」而非算力本身</h4>
+          <p>算力再強，資料進不來、出不去，系統仍會被拖垮。QRAM 解決的正是量子與經典世界之間的介面問題。</p>
+        </div>
+        <div class="card">
+          <h4>4. 工程細節決定理論能否落地</h4>
+          <p>優雅的理論等了十八年。真正突破來自線路深度壓縮、錯誤監測、邏輯隧道等工程優化。</p>
+        </div>
+        <div class="card">
+          <h4>5. 在不完美硬體上先驗證路徑</h4>
+          <p>不必等完美容錯量子電腦。先在現有嘈雜硬體上跑通原型、證明局部抗噪，是務實的技術路線。</p>
+        </div>
+        <div class="card">
+          <h4>6. 對金融與安全保持雙重務實</h4>
+          <p>一方面不必因 P=NP 傳聞恐慌；另一方面要認真看待量子對現行公鑰的長期風險，並理解 QRAM 這類基礎設施如何影響未來計算能力邊界。</p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>來源與延伸</h2>
+      <ul>
+        <li>P=NP / 密碼學原片：<a href="https://youtu.be/sNdtYsggVf4" target="_blank">如果AI真的证明了P=NP，全球互联网和密码学会瞬间崩塌吗？（大刘科普）</a></li>
+        <li>QRAM 原片：<a href="https://youtu.be/H9MqHiaeSks" target="_blank">深度拆解QRAM（大刘科普）</a></li>
+        <li>論文：A bucket-brigade quantum random access memory（《Nature Physics》相關工作）</li>
+        <li>原始理論：Giovannetti, Lloyd, Maccone (2008) Bucket-brigade QRAM</li>
+        <li>背景補充：VP ≠ VNP 代數複雜度進展、ETH 相關討論、Scott Aaronson 等對傳聞的澄清（2026 年 11 月）</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer>
+    內部學習用途 · 整合大刘科普兩部影片與公開技術討論 · 層層遞進結構 · 2026-12-04
+  </footer>
+</body>
+</html>

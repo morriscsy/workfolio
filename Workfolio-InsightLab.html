@@ -387,6 +387,18 @@ img, svg { max-width: 100%; height: auto; }
   .nav-links a, .btn { -webkit-tap-highlight-color: transparent; }
 }
 
+
+.insight-cat { margin-top: 28px; }
+.insight-cat:first-of-type { margin-top: 8px; }
+.insight-cat-head {
+  margin: 0 0 12px;
+  padding: 10px 14px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: linear-gradient(135deg, rgba(124,92,255,.16), rgba(34,211,238,.06));
+}
+.insight-cat-head h3 { margin: 0; font-size: 1.02rem; letter-spacing: -.01em; }
+.insight-cat-head p { margin: 3px 0 0; color: var(--muted); font-size: .82rem; }
 </style>
 </head>
 <body>
@@ -406,7 +418,7 @@ img, svg { max-width: 100%; height: auto; }
   <div class="hero-copy">
 <div class="eyebrow">InsightLab</div>
   <h1>Research Reports &amp; Study Notes</h1>
-  <p class="sub">Deep-dive briefs and learning notes — starting with HKMA Quantum Preparedness.</p>
+  <p class="sub">Deep-dive briefs and learning notes, grouped by topic.</p>
   <div class="meta">
     <span class="chip cyan">Research</span>
     <span class="chip">Banking</span>
@@ -427,8 +439,14 @@ img, svg { max-width: 100%; height: auto; }
 </header>
 
 <section class="section">
-  <div class="section-head"><div><h2>Research Reports</h2><p class="section-blurb">Study summaries and knowledge briefs.</p></div></div>
-  <div class="grid-2">
+  <div class="section-head"><div><h2>Research Reports</h2><p class="section-blurb">Study summaries and knowledge briefs, grouped by topic.</p></div></div>
+
+  <div class="insight-cat" id="quantum">
+    <div class="insight-cat-head">
+      <h3>量子計算 × 密碼學 × 複雜度</h3>
+      <p>Quantum computing, cryptography, and complexity.</p>
+    </div>
+    <div class="grid-2">
     <article class="card">
       <div class="shot"><img alt="HKMA Quantum Preparedness" src="assets/shots/hkma-quantum.png" loading="lazy" decoding="async"/></div>
       <div class="card-body">
@@ -438,6 +456,88 @@ img, svg { max-width: 100%; height: auto; }
         <div class="row"><span class="src">Morris · 2026-07</span><a class="btn btn-primary btn-open" href="HKMA-Quantum-Preparedness-Notes.html" target="_blank" rel="noopener">Open Notes</a></div>
       </div>
     </article>
+    <article class="card">
+      <div class="shot"><img alt="QRAM, P vs NP, and cryptography" src="assets/shots/qram-pvsnp-cryptography.png" loading="lazy" decoding="async"/></div>
+      <div class="card-body">
+        <div class="kind">Learning page</div>
+        <h3>QRAM + P vs NP + 密碼學層層拆解</h3>
+        <p>從「為什麼密碼還安全」到「量子記憶體為什麼重要」：P vs NP、密碼學地基、量子威脅，以及 QRAM 真機突破。</p>
+        <div class="row"><span class="src">Report Craft · 2026-12</span><a class="btn btn-primary btn-open" href="insightlab/QRAM-PvsNP-Cryptography.html" target="_blank" rel="noopener">Open Notes</a></div>
+      </div>
+    </article>
+    <article class="card">
+      <div class="shot"><img alt="Bitcoin drop and AI plus quantum panic" src="assets/shots/bitcoin-ai-quantum.png" loading="lazy" decoding="async"/></div>
+      <div class="card-body">
+        <div class="kind">Learning page</div>
+        <h3>Bitcoin 急跌 × AI + 量子恐慌</h3>
+        <p>2026 年 12 月初 Bitcoin 急跌背後的「AI + 量子電腦即將破解加密」敘事：事件經過、Bitcoin 依賴的密碼學，以及量子與 AI 各自的威脅程度。</p>
+        <div class="row"><span class="src">0xmd · 2026-12</span><a class="btn btn-primary btn-open" href="insightlab/Bitcoin-AI-Quantum.html" target="_blank" rel="noopener">Open Notes</a></div>
+      </div>
+    </article>
+    </div>
+  </div>
+
+  <div class="insight-cat" id="ai-systems">
+    <div class="insight-cat-head">
+      <h3>AI 系統 / Agent / 軟體棧</h3>
+      <p>AI systems, agents, and the software stack.</p>
+    </div>
+    <div class="grid-2">
+    <article class="card">
+      <div class="shot"><img alt="Harness-Zero agent rule distillation" src="assets/shots/harness-zero-agent-rules.png" loading="lazy" decoding="async"/></div>
+      <div class="card-body">
+        <div class="kind">Learning page</div>
+        <h3>Harness-Zero（AI Agent 規則蒸餾）</h3>
+        <p>把專用 Agent 外掛規則蒸餾進模型權重，部署時只用最小 harness，仍能保持甚至超越原有表現。</p>
+        <div class="row"><span class="src">Report Craft</span><a class="btn btn-primary btn-open" href="insightlab/Harness-Zero-Agent-Rules.html" target="_blank" rel="noopener">Open Notes</a></div>
+      </div>
+    </article>
+    <article class="card">
+      <div class="shot"><img alt="Hong Kong stock control map and AI agent" src="assets/shots/hk-stock-control-map.png" loading="lazy" decoding="async"/></div>
+      <div class="card-body">
+        <div class="kind">Learning page</div>
+        <h3>香港股票控制圖譜 × AI Agent</h3>
+        <p>webbsite.0xmd.com 的控制圖譜，以及用 AI Agent 讀懂複雜股權結構。</p>
+        <div class="row"><span class="src">0xmd · Allen · 2026-08</span><a class="btn btn-primary btn-open" href="insightlab/HK-Stock-Control-Map.html" target="_blank" rel="noopener">Open Notes</a></div>
+      </div>
+    </article>
+    <article class="card">
+      <div class="shot"><img alt="Grok 4.8 pretraining stack in C/C++" src="assets/shots/grok48-cpp-stack.png" loading="lazy" decoding="async"/></div>
+      <div class="card-body">
+        <div class="kind">Learning page</div>
+        <h3>Grok 4.8 預訓練軟體棧改用 C/C++</h3>
+        <p>為何 xAI 以 C/C++ 重寫 Grok 4.8 預訓練程式，以及由人類工程師而非 AI 編寫這件事背後的工程判斷。</p>
+        <div class="row"><span class="src">Report Craft</span><a class="btn btn-primary btn-open" href="insightlab/Grok48-CPP-Stack.html" target="_blank" rel="noopener">Open Notes</a></div>
+      </div>
+    </article>
+    </div>
+  </div>
+
+  <div class="insight-cat" id="hardware">
+    <div class="insight-cat-head">
+      <h3>硬體 / 數值計算 / 視覺</h3>
+      <p>Hardware, numerical computing, and vision.</p>
+    </div>
+    <div class="grid-2">
+    <article class="card">
+      <div class="shot"><img alt="FP64 emulation with Ozaki and Chinese Remainder Theorem" src="assets/shots/fp64-emulation.png" loading="lazy" decoding="async"/></div>
+      <div class="card-body">
+        <div class="kind">Learning page</div>
+        <h3>FP64 模擬（Ozaki + 中國剩餘定理）</h3>
+        <p>現代 AI GPU 大幅削減原生 FP64。用低精度 Tensor Core 加上 Ozaki Scheme II 與中國剩餘定理模擬 FP64，B300 上最高約 83 倍加速。</p>
+        <div class="row"><span class="src">Report Craft</span><a class="btn btn-primary btn-open" href="insightlab/FP64-Emulation.html" target="_blank" rel="noopener">Open Notes</a></div>
+      </div>
+    </article>
+    <article class="card">
+      <div class="shot"><img alt="FSD v15 Reality View" src="assets/shots/fsd-v15-reality-view.png" loading="lazy" decoding="async"/></div>
+      <div class="card-body">
+        <div class="kind">Learning page</div>
+        <h3>FSD v15 Reality View</h3>
+        <p>FSD v15 的第三人稱實景視圖：不用遊戲引擎，官方稱算力比舊版灰白介面還低。</p>
+        <div class="row"><span class="src">Report Craft</span><a class="btn btn-primary btn-open" href="insightlab/FSD-v15-Reality-View.html" target="_blank" rel="noopener">Open Notes</a></div>
+      </div>
+    </article>
+    </div>
   </div>
 </section>
 

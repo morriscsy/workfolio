@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Harness-Zero｜AI Agent 規則蒸餾學習摘要</title>
+  <style>
+    :root {
+      --navy: #0B1220;
+      --teal: #0D9488;
+      --teal-light: #CCFBF1;
+      --bg: #F3F6FB;
+      --text: #1E293B;
+      --muted: #475569;
+      --border: #E2E8F0;
+      --amber: #D97706;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+    }
+    header {
+      background: var(--navy);
+      color: white;
+      padding: 1.25rem 1.5rem;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      border-bottom: 3px solid var(--teal);
+    }
+    header .inner {
+      max-width: 960px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 1rem;
+      justify-content: space-between;
+    }
+    header h1 { font-size: 1.1rem; font-weight: 700; }
+    nav { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+    nav a {
+      color: #E2E8F0;
+      text-decoration: none;
+      font-size: 0.82rem;
+      padding: 0.3rem 0.6rem;
+      border-radius: 6px;
+    }
+    nav a:hover { background: rgba(13,148,136,0.3); }
+    main {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 1.5rem 1.25rem 4rem;
+    }
+    .hero {
+      background: white;
+      border-radius: 12px;
+      padding: 1.75rem;
+      margin-bottom: 1.5rem;
+      border: 1px solid var(--border);
+    }
+    .hero h2 { font-size: 1.4rem; color: var(--navy); margin-bottom: 0.4rem; }
+    .meta { font-size: 0.85rem; color: var(--muted); margin-bottom: 0.75rem; }
+    .badge {
+      display: inline-block;
+      background: var(--teal-light);
+      color: #0F766E;
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 0.2rem 0.55rem;
+      border-radius: 999px;
+      margin-right: 0.3rem;
+      margin-bottom: 0.3rem;
+    }
+    section {
+      background: white;
+      border-radius: 12px;
+      padding: 1.5rem 1.75rem;
+      margin-bottom: 1.25rem;
+      border: 1px solid var(--border);
+    }
+    section h2 {
+      font-size: 1.15rem;
+      color: var(--navy);
+      margin-bottom: 0.9rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 2px solid var(--teal);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    section h2 .num {
+      background: var(--teal);
+      color: white;
+      width: 1.5rem;
+      height: 1.5rem;
+      border-radius: 50%;
+      font-size: 0.78rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    h3 { font-size: 1rem; color: var(--teal); margin: 1.1rem 0 0.45rem; }
+    p { margin-bottom: 0.7rem; }
+    ul, ol { margin: 0.4rem 0 0.7rem 1.25rem; }
+    li { margin-bottom: 0.35rem; }
+    .callout {
+      background: var(--teal-light);
+      border-left: 4px solid var(--teal);
+      padding: 0.85rem 1.05rem;
+      border-radius: 0 8px 8px 0;
+      margin: 1rem 0;
+      font-size: 0.95rem;
+    }
+    .callout-warn {
+      background: #FEF3C7;
+      border-left: 4px solid var(--amber);
+      padding: 0.85rem 1.05rem;
+      border-radius: 0 8px 8px 0;
+      margin: 1rem 0;
+      color: #92400E;
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+      margin: 1rem 0;
+    }
+    @media (max-width: 700px) { .grid-2 { grid-template-columns: 1fr; } }
+    .card {
+      background: #F8FAFC;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1rem 1.15rem;
+    }
+    .card h4 {
+      font-size: 0.95rem;
+      color: var(--navy);
+      margin-bottom: 0.4rem;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+      margin: 1rem 0;
+    }
+    th, td {
+      padding: 0.6rem 0.75rem;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+    }
+    th { background: var(--navy); color: white; }
+    tr:nth-child(even) { background: #F8FAFC; }
+    .metric {
+      text-align: center;
+      padding: 1rem;
+      background: #F8FAFC;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+    }
+    .metric .val { font-size: 1.6rem; font-weight: 700; color: var(--teal); }
+    .metric .lab { font-size: 0.85rem; color: var(--muted); margin-top: 0.25rem; }
+    footer {
+      text-align: center;
+      padding: 2rem 1rem;
+      color: var(--muted);
+      font-size: 0.8rem;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      background: var(--teal);
+      color: white;
+      text-decoration: none;
+      padding: 0.55rem 1.1rem;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      margin-top: 0.75rem;
+    }
+    .btn:hover { background: #0F766E; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="inner">
+      <h1>Harness-Zero｜AI Agent 規則蒸餾</h1>
+      <nav>
+        <a href="#what">什麼是 Harness</a>
+        <a href="#problem">問題</a>
+        <a href="#method">方法</a>
+        <a href="#results">結果</a>
+        <a href="#takeaway">重點</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="hero">
+      <div>
+        <span class="badge">0xmd 科技專題</span>
+        <span class="badge">北大 + Google + 港科大</span>
+        <span class="badge">arXiv:2609.24974</span>
+      </div>
+      <h2>AI Agent Harness 是什麼？把規則練進模型</h2>
+      <p class="meta">影片講解 Harness-Zero：如何把專用 Agent 外掛規則「蒸餾」進模型權重，部署時只用最小 harness 仍能保持甚至超越原有表現。</p>
+      <a class="btn" href="https://youtu.be/fDkUjJtbYyk" target="_blank" rel="noopener">觀看原影片</a>
+      <a class="btn" href="https://arxiv.org/abs/2609.24974" target="_blank" rel="noopener" style="background:#0B1220;margin-left:0.5rem;">論文 arXiv</a>
+    </div>
+
+    <section id="what">
+      <h2><span class="num">1</span> 什麼是 Agent Harness？</h2>
+      <p>影片用「教小朋友做功課」作比喻：AI Agent 需要外部規則與工具才能穩定表現。</p>
+      <div class="grid-2">
+        <div class="card">
+          <h4>Harness（外掛系統）包含</h4>
+          <ul>
+            <li>工具（Tools）：PDF 轉文字、執行 Bash、查資料庫等</li>
+            <li>Middleware：攔截風險動作、強制檢查清單</li>
+            <li>Skills / Memory：可重用經驗與狀態管理</li>
+            <li>流程控制：何時規劃、何時驗證、何時結束</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h4>為什麼需要它？</h4>
+          <p>純 LLM 容易在長流程中「走偏」。有人盯著（或有規則盯著）時表現好，一旦沒有外部約束就容易出錯。Harness 就是把這些約束外掛化。</p>
+        </div>
+      </div>
+      <div class="callout">
+        <strong>影片重點</strong>：把規則寫在 prompt 裡可以，但在真實 Agent 框架中，更常見是把規則寫進程式／middleware，或用 checklist + 工具強制執行。
+      </div>
+    </section>
+
+    <section id="problem">
+      <h2><span class="num">2</span> 核心問題：專用 Harness 的代價</h2>
+      <ul>
+        <li>不同領域、任務、模型需要不同的最佳 harness → 難以共用。</li>
+        <li>若為每個任務維護一套專用 harness，部署時要做路由，成本高、複雜度大。</li>
+        <li>若只用一套通用 harness，又放棄了專用優化帶來的增益。</li>
+      </ul>
+      <div class="callout-warn">
+        論文指出：目前多數 harness 優化只改善「外掛」，增益綁死在部署時的 harness 上，沒有進入模型本身。
+      </div>
+    </section>
+
+    <section id="method">
+      <h2><span class="num">3</span> Harness-Zero 方法：Agent-as-Harness</h2>
+      <p>目標：把優化過的 harness 誘發的行為，蒸餾進模型權重，讓部署時只用<strong>固定最小 harness</strong> 仍能保有增益。</p>
+      
+      <h3>三個階段</h3>
+      <ol>
+        <li><strong>Harness Evolution</strong>：在訓練任務上自動演化出專用 harness（tools + middleware + skills + memory）。</li>
+        <li><strong>Agent-as-Harness 資料收集</strong>：學生模型在「目標最小 harness」下提出下一步；另一個更強的 harnessing agent（參考優化 harness）在執行前審查並必要時改寫回覆，改寫必須落在學生的動作空間。</li>
+        <li><strong>SFT 蒸餾</strong>：用審查後的軌跡做監督微調，讓模型內化這些行為。部署時移除專用 harness 與審查 agent。</li>
+      </ol>
+
+      <div class="callout">
+        <strong>關鍵創新</strong>：兩個 harness 的動作空間與資訊可能不同，不能直接用優化 harness 的軌跡當 imitation 資料。Agent-as-Harness 透過「審查 agent」把指導轉成學生可執行的示範，解決跨 harness 監督問題。
+      </div>
+    </section>
+
+    <section id="results">
+      <h2><span class="num">4</span> 實驗結果（Qwen3.5-9B）</h2>
+      <p>涵蓋三個領域：Spreadsheet 知識工作、AppWorld 多應用工具使用、USPTO 化學逆合成。</p>
+      
+      <div class="grid-2" style="margin-bottom:1rem;">
+        <div class="metric">
+          <div class="val">23.3% → 44.3%</div>
+          <div class="lab">最小 harness 下宏觀平均成功率</div>
+        </div>
+        <div class="metric">
+          <div class="val">41.7% → 被超越</div>
+          <div class="lab">原 base + 優化 harness 的表現</div>
+        </div>
+      </div>
+
+      <table>
+        <thead>
+          <tr>
+            <th>設定</th>
+            <th>Spreadsheet</th>
+            <th>AppWorld</th>
+            <th>USPTO</th>
+            <th>宏觀平均</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Base + 最小 harness</td>
+            <td>31.0</td>
+            <td>26.8</td>
+            <td>12.0</td>
+            <td><strong>23.3</strong></td>
+          </tr>
+          <tr>
+            <td>Base + 優化 harness</td>
+            <td>39.0</td>
+            <td>48.2</td>
+            <td>38.0</td>
+            <td><strong>41.7</strong></td>
+          </tr>
+          <tr>
+            <td>Harness-Zero（最小 harness）</td>
+            <td>44.0</td>
+            <td>58.9</td>
+            <td>30.0</td>
+            <td><strong>44.3</strong></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <ul>
+        <li>蒸餾後模型在「只用最小 harness」時，整體表現甚至超過「base + 優化 harness」。</li>
+        <li>對 28 個 harness 專屬行為模式，平均恢復率 82.3%。</li>
+        <li>在 frontier 模型上，agent-as-harness 平均 81.1%，優於 code-as-harness 的 78.1%。</li>
+      </ul>
+
+      <div class="callout-warn">
+        <strong>注意</strong>：USPTO 上蒸餾模型（30%）仍低於優化 harness（38%），論文指出程序性 harness 行為較易內化，深度領域知識較難完全蒸餾。
+      </div>
+    </section>
+
+    <section id="takeaway">
+      <h2><span class="num">5</span> 重點摘要與啟示</h2>
+      <ol>
+        <li><strong>Harness 很重要，但不該永遠外掛</strong>：短期可用專用 harness 快速提升，長期應考慮把有效行為練進模型。</li>
+        <li><strong>Agent-as-Harness 是跨動作空間的橋</strong>：解決「老師 harness 與學生 harness 不同」的監督難題。</li>
+        <li><strong>部署可簡化</strong>：訓練時用重型引導，部署時只留最小固定 harness，降低路由與維護成本。</li>
+        <li><strong>對實務的啟示</strong>：未來 Agent 開發可能從「為每個任務寫一套規則」轉向「用強模型當臨時老師，把規則蒸餾進可部署模型」。</li>
+      </ol>
+      <div class="callout">
+        影片也提到：大型公司（OpenAI、Google、阿里、Meta）已在持續強化底層模型的 agentic 能力，外部 harness 與模型內化會形成互補而非完全取代的關係。
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    本頁依 report-craft 流程整理自 0xmd 影片與 Harness-Zero 論文（arXiv:2609.24974）。<br>
+    僅供內部學習參考。
+  </footer>
+</body>
+</html>

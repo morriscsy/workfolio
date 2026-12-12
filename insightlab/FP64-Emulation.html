@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FP64 沒了怎麼辦？用低精度 + 中國剩餘定理在 B300 跑出 83 倍</title>
+  <style>
+    :root {
+      --navy: #0B1220;
+      --teal: #0D9488;
+      --teal-light: #CCFBF1;
+      --bg: #F3F6FB;
+      --text: #1E293B;
+      --muted: #475569;
+      --border: #E2E8F0;
+      --amber: #F59E0B;
+      --amber-bg: #FEF3C7;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+    }
+    header {
+      background: var(--navy);
+      color: white;
+      padding: 1.25rem 1.5rem;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      border-bottom: 3px solid var(--teal);
+    }
+    header .inner {
+      max-width: 960px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 1rem;
+      justify-content: space-between;
+    }
+    header h1 { font-size: 1.05rem; font-weight: 700; }
+    nav { display: flex; flex-wrap: wrap; gap: 0.35rem; }
+    nav a {
+      color: #E2E8F0;
+      text-decoration: none;
+      font-size: 0.72rem;
+      padding: 0.25rem 0.45rem;
+      border-radius: 6px;
+    }
+    nav a:hover { background: rgba(13,148,136,0.3); }
+    main {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 1.5rem 1.25rem 4rem;
+    }
+    .hero {
+      background: white;
+      border-radius: 12px;
+      padding: 1.75rem;
+      margin-bottom: 1.5rem;
+      border: 1px solid var(--border);
+    }
+    .hero h2 { font-size: 1.3rem; color: var(--navy); margin-bottom: 0.4rem; }
+    .meta { font-size: 0.85rem; color: var(--muted); margin-bottom: 0.75rem; }
+    .badge {
+      display: inline-block;
+      background: var(--teal-light);
+      color: #0F766E;
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 0.2rem 0.55rem;
+      border-radius: 999px;
+      margin-right: 0.3rem;
+      margin-bottom: 0.3rem;
+    }
+    section {
+      background: white;
+      border-radius: 12px;
+      padding: 1.5rem 1.75rem;
+      margin-bottom: 1.25rem;
+      border: 1px solid var(--border);
+    }
+    section h2 {
+      font-size: 1.12rem;
+      color: var(--navy);
+      margin-bottom: 0.9rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 2px solid var(--teal);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    section h2 .num {
+      background: var(--teal);
+      color: white;
+      width: 1.45rem;
+      height: 1.45rem;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.78rem;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+    section h3 {
+      font-size: 1rem;
+      color: var(--navy);
+      margin: 1.1rem 0 0.5rem;
+    }
+    .quote {
+      border-left: 4px solid var(--teal);
+      padding: 0.75rem 1rem;
+      background: #F0FDFA;
+      margin: 0.9rem 0;
+      font-size: 0.95rem;
+      color: #134E4A;
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1rem;
+    }
+    @media (max-width: 640px) {
+      .grid-2, .grid-3 { grid-template-columns: 1fr; }
+    }
+    .card {
+      background: #F8FAFC;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1rem 1.15rem;
+    }
+    .card h4 {
+      font-size: 0.95rem;
+      color: var(--navy);
+      margin-bottom: 0.4rem;
+    }
+    .card p, .card li { font-size: 0.9rem; color: var(--muted); }
+    ul, ol { padding-left: 1.25rem; margin: 0.5rem 0; }
+    li { margin-bottom: 0.4rem; font-size: 0.95rem; }
+    .callout {
+      background: var(--amber-bg);
+      border: 1px solid var(--amber);
+      border-radius: 8px;
+      padding: 0.9rem 1.1rem;
+      margin: 1rem 0;
+      font-size: 0.92rem;
+    }
+    .callout strong { color: #92400E; }
+    .metric-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 0.75rem;
+      margin: 1rem 0;
+    }
+    .metric {
+      background: var(--navy);
+      color: white;
+      border-radius: 10px;
+      padding: 1rem;
+      text-align: center;
+    }
+    .metric .val {
+      font-size: 1.45rem;
+      font-weight: 800;
+      color: #5EEAD4;
+      line-height: 1.2;
+    }
+    .metric .label {
+      font-size: 0.75rem;
+      color: #94A3B8;
+      margin-top: 0.25rem;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+      margin: 1rem 0;
+    }
+    th, td {
+      border: 1px solid var(--border);
+      padding: 0.55rem 0.7rem;
+      text-align: left;
+    }
+    th { background: #F1F5F9; color: var(--navy); font-weight: 600; }
+    .source-btn {
+      display: inline-block;
+      background: var(--teal);
+      color: white;
+      text-decoration: none;
+      padding: 0.45rem 0.9rem;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-top: 0.75rem;
+      margin-right: 0.5rem;
+    }
+    .source-btn:hover { background: #0F766E; }
+    footer {
+      text-align: center;
+      padding: 1.5rem;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+    .highlight {
+      background: #ECFDF5;
+      border-left: 4px solid var(--teal);
+      padding: 0.7rem 1rem;
+      margin: 0.8rem 0;
+      border-radius: 0 6px 6px 0;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="inner">
+      <h1>FP64 模擬加速</h1>
+      <nav>
+        <a href="#overview">總覽</a>
+        <a href="#hardware">硬體現實</a>
+        <a href="#ozaki">Ozaki 原理</a>
+        <a href="#optimize">組合優化</a>
+        <a href="#results">實測結果</a>
+        <a href="#compare">方案比較</a>
+        <a href="#meaning">意義</a>
+        <a href="#limit">局限</a>
+        <a href="#takeaways">啟示</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="hero" id="overview">
+      <h2>FP64 沒了怎麼辦？用低精度 + 中國剩餘定理在 B300 跑出 83 倍</h2>
+      <div class="meta">0xmd · Tech Special · 論文 arXiv:2609.37693 · 2026 年 9 月</div>
+      <span class="badge">Ozaki Scheme II</span>
+      <span class="badge">Blackwell B300</span>
+      <span class="badge">中國剩餘定理</span>
+      <span class="badge">低精度模擬</span>
+      <span class="badge">科學計算</span>
+      <p style="margin-top:1rem;">
+        現代 AI GPU 把原生 FP64 大幅砍掉，低精度（FP8 / FP4 / INT8）卻拉到極高。科學計算若還硬依賴原生雙精度，會被硬體「降級」。ETH Zurich 團隊把 Ozaki Scheme II 家族當成一個組合優化問題來解，在 NVIDIA B300 上實測，用低精度 Tensor Core 模擬 FP64 矩陣乘法，最高達到 <strong>83 倍</strong> 加速。
+      </p>
+      <a class="source-btn" href="https://youtu.be/KeBasejlBmo" target="_blank">觀看原片 →</a>
+      <a class="source-btn" href="https://arxiv.org/abs/2609.37693" target="_blank" style="background:#334155;">論文 arXiv →</a>
+    </div>
+
+    <!-- 1 Hardware -->
+    <section id="hardware">
+      <h2><span class="num">1</span> 硬體現實：FP64 被「犧牲」了</h2>
+      <div class="quote">
+        現代 AI 導向 GPU 的設計哲學：把電晶體與面積盡量留給低精度 Tensor Core，原生雙精度只剩「維持兼容」的最低限度。
+      </div>
+      <p>以 NVIDIA Blackwell 系列為例：</p>
+      <div class="metric-row">
+        <div class="metric">
+          <div class="val">~1.4</div>
+          <div class="label">B300 原生 FP64<br>TFLOPS</div>
+        </div>
+        <div class="metric">
+          <div class="val">~15</div>
+          <div class="label">低精度峰值<br>PFLOPS 級</div>
+        </div>
+        <div class="metric">
+          <div class="val">10×+</div>
+          <div class="label">低精度 vs FP64<br>數量級差距</div>
+        </div>
+      </div>
+      <div class="grid-2" style="margin-top:1rem;">
+        <div class="card">
+          <h4>為什麼會這樣？</h4>
+          <ul>
+            <li>AI 訓練 / 推論幾乎不需要 FP64</li>
+            <li>低精度能塞進更多運算單元</li>
+            <li>功耗與散熱壓力巨大，優先保低精度峰值</li>
+            <li>科學計算市場相對小，原生 FP64 被邊緣化</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h4>對科學計算的衝擊</h4>
+          <ul>
+            <li>氣候模擬、計算流體、結構力學等仍常需要高精密度</li>
+            <li>原生 FP64 性能掉到只剩過去一代的零頭</li>
+            <li>若沒有好的模擬方法，這些工作負載會嚴重變慢</li>
+          </ul>
+        </div>
+      </div>
+      <div class="callout">
+        <strong>關鍵洞察：</strong>硬體把「高精度」變成稀缺資源後，演算法與數學必須反過來利用「低精度」去重建高精度結果。這正是 Ozaki 系列方法登場的原因。
+      </div>
+    </section>
+
+    <!-- 2 Ozaki -->
+    <section id="ozaki">
+      <h2><span class="num">2</span> Ozaki Scheme II：用餘數系統重建高精度</h2>
+      <p>Ozaki Scheme II 的核心想法非常優雅：</p>
+      <ol>
+        <li>把輸入的 FP64 數字轉成<strong>固定點整數</strong></li>
+        <li>選擇一組<strong>兩兩互質的模數</strong>（moduli）</li>
+        <li>把整數拆成各個模數下的<strong>餘數</strong>（residue）</li>
+        <li>在每個模數下，用低精度（INT8 / FP8 / FP4）做矩陣乘法</li>
+        <li>最後用<strong>中國剩餘定理（Chinese Remainder Theorem, CRT）</strong>把各模數的結果合回完整整數，再轉回 FP64</li>
+      </ol>
+
+      <div class="highlight">
+        因為選的模數兩兩互質，且乘積足夠大，CRT 可以<strong>無誤差</strong>地還原出原始整數結果。理論上可以做到與原生 FP64 同等精度。
+      </div>
+
+      <h3>為什麼叫「Scheme II」？</h3>
+      <p>Ozaki Scheme I 較早提出，主要基於誤差自由轉換（error-free transformation）。Scheme II 改用餘數系統 + CRT，在現代 GPU 的低精度 Tensor Core 上通常更有效率，也被 NVIDIA 納入 CUDA 的 cuBLAS 模擬路徑之一。</p>
+
+      <div class="grid-2" style="margin-top:1rem;">
+        <div class="card">
+          <h4>優點</h4>
+          <ul>
+            <li>可達到接近或等同 FP64 的精度</li>
+            <li>充分利用低精度 Tensor Core 的高吞吐量</li>
+            <li>軟體層面實作，不需改硬體</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h4>代價</h4>
+          <ul>
+            <li>需要多次低精度 GEMM（數量取決於模數選擇）</li>
+            <li>轉換與重建有額外開銷</li>
+            <li>矩陣越大、內積維度越高，攤銷效果越好</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3 Optimization -->
+    <section id="optimize">
+      <h2><span class="num">3</span> 論文的關鍵：把方案選擇變成組合優化</h2>
+      <p>過去 Ozaki 系列的實作多半靠人工挑選模數與拆分方式。這篇論文（arXiv:2609.37693）的核心貢獻是：</p>
+      <div class="quote">
+        把「選哪些模數 + 每個模數用幾次、什麼形式的低精度 GEMM」整合成一個<strong>組合優化問題</strong>，目標是最小化低精度 GEMM 的總次數。
+      </div>
+      <p>作者對每個模數給定有限種「用低精度計算該模數下乘積」的方式，然後搜尋整體最優組合，並導出整個家族的 GEMM 次數下界。</p>
+
+      <h3>帶來的具體進步</h3>
+      <ul>
+        <li><strong>FP8 方案</strong>：比先前已知最好的 Ozaki-FP8 方案使用更少的 GEMM（例如在特定維度從 42 降到 30）</li>
+        <li><strong>FP6 方案</strong>：首次系統性給出</li>
+        <li><strong>FP4 方案</strong>：在給定模數範圍內達到目前已知最少 GEMM 次數</li>
+      </ul>
+      <div class="callout">
+        <strong>工程直覺：</strong>不是每條通道都強制用同樣的拆分策略。混合「單 limb」與「雙 limb」通道，往往能顯著減少總 GEMM 數。
+      </div>
+    </section>
+
+    <!-- 4 Results -->
+    <section id="results">
+      <h2><span class="num">4</span> 實測結果：B300 上最高 83 倍</h2>
+      <p>作者在三款 Blackwell GPU 上實作並量測：B200、B300、RTX PRO 6000 Blackwell Server Edition。</p>
+
+      <div class="metric-row">
+        <div class="metric">
+          <div class="val">83×</div>
+          <div class="label">B300 最高加速<br>（相對原生 FP64）</div>
+        </div>
+        <div class="metric">
+          <div class="val">FP4</div>
+          <div class="label">達到最高加速<br>的格式</div>
+        </div>
+        <div class="metric">
+          <div class="val">3 款</div>
+          <div class="label">測試的<br>Blackwell GPU</div>
+        </div>
+      </div>
+
+      <div class="highlight">
+        最大加速出現在 B300，主因是這顆卡的原生 FP64 被砍得最兇（約 1.4 TFLOPS），而低精度峰值極高，兩者落差最大，模擬方案的相對優勢也就最明顯。
+      </div>
+
+      <h3>不同格式的表現概況</h3>
+      <ul>
+        <li><strong>FP4 方案</strong>：在大矩陣上可達 83×，是這次的明星結果</li>
+        <li><strong>FP8 方案</strong>：GEMM 次數更少，實務上也很有競爭力</li>
+        <li><strong>INT8 方案</strong>：仍快過原生 FP64，但在 B300 上不一定贏過 NVIDIA 自己的 cuBLAS 模擬路徑</li>
+      </ul>
+      <p>加速比會隨矩陣尺寸變化：矩陣越大、內積維度越高，轉換與重建的固定開銷越容易被攤平，加速效果越好。</p>
+    </section>
+
+    <!-- 5 Compare -->
+    <section id="compare">
+      <h2><span class="num">5</span> 方案比較一覽</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>方案類型</th>
+            <th>主要優勢</th>
+            <th>典型 GEMM 次數趨勢</th>
+            <th>B300 表現</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>原生 FP64</strong></td>
+            <td>硬體直接支援、最簡單</td>
+            <td>1 次</td>
+            <td>基準（最慢）</td>
+          </tr>
+          <tr>
+            <td><strong>INT8 Ozaki</strong></td>
+            <td>成熟、精度可控</td>
+            <td>中等</td>
+            <td>快過原生，但未必贏 cuBLAS 模擬</td>
+          </tr>
+          <tr>
+            <td><strong>FP8 優化版</strong></td>
+            <td>GEMM 次數更少</td>
+            <td>較少（例：30 vs 過去 42）</td>
+            <td>明顯快過原生</td>
+          </tr>
+          <tr>
+            <td><strong>FP4 優化版</strong></td>
+            <td>充分利用最低精度峰值</td>
+            <td>依模數設計而定</td>
+            <td>最高可達 83×</td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="callout">
+        <strong>注意：</strong>「83×」是特定尺寸、特定方案下的峰值結果，不是所有矩陣、所有應用都能達到。實務選用時仍需依問題規模、精度需求與現有函式庫支援來決定。
+      </div>
+    </section>
+
+    <!-- 6 Meaning -->
+    <section id="meaning">
+      <h2><span class="num">6</span> 這代表什麼？對科學計算的意義</h2>
+      <div class="grid-3">
+        <div class="card">
+          <h4>硬體趨勢不可逆</h4>
+          <p>AI 導向 GPU 會繼續強化低精度、弱化原生 FP64。科學計算社群必須學會「用低精度重建高精度」，而不是期待硬體回頭。</p>
+        </div>
+        <div class="card">
+          <h4>數學重新變得關鍵</h4>
+          <p>中國剩餘定理、餘數系統、誤差分析這些古典工具，在新硬體上找到全新用武之地。演算法與數學的價值再次凸顯。</p>
+        </div>
+        <div class="card">
+          <h4>軟體棧會跟進</h4>
+          <p>NVIDIA 已把 Ozaki Scheme II 納入 CUDA / cuBLAS。未來更多函式庫與編譯器會內建這類模擬路徑，降低使用門檻。</p>
+        </div>
+      </div>
+      <div class="quote" style="margin-top:1rem;">
+        這不是「精度隨便犧牲」，而是「用更多低精度運算 + 嚴謹數學，換回原本需要的高精度結果，而且總時間還更短」。
+      </div>
+    </section>
+
+    <!-- 7 Limitations -->
+    <section id="limit">
+      <h2><span class="num">7</span> 局限與注意事項</h2>
+      <div class="grid-2">
+        <div class="card">
+          <h4>不是萬能解</h4>
+          <p>小矩陣或記憶體受限場景下，轉換與重建開銷可能蓋過加速效果。只有當低精度 GEMM 的吞吐量優勢夠大時，整體才划算。</p>
+        </div>
+        <div class="card">
+          <h4>精度仍需驗證</h4>
+          <p>雖然理論上可達 FP64 等級，實作時仍受累加器位寬、中間截斷、數值範圍等因素影響。關鍵應用仍應做端到端精度檢查。</p>
+        </div>
+        <div class="card">
+          <h4>硬體細節敏感</h4>
+          <p>Tensor Core 累加器是否支援足夠大的整數範圍、是否有中間截斷，會直接影響正確性與可達精度。不同 GPU 代際需重新確認。</p>
+        </div>
+        <div class="card">
+          <h4>生態仍在成熟中</h4>
+          <p>雖然論文與 CUDA 已有支援，但完整的應用層函式庫、自動調參工具、跨平台移植仍需時間累積。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8 Takeaways -->
+    <section id="takeaways">
+      <h2><span class="num">8</span> 內部學習啟示</h2>
+      <div class="grid-2">
+        <div class="card">
+          <h4>1. 硬體改變會倒逼演算法</h4>
+          <p>當硬體把某個能力變成稀缺，軟體與數學必須想辦法用豐富的能力去補足。這在銀行系統、交易平台、風險計算中同樣常見。</p>
+        </div>
+        <div class="card">
+          <h4>2. 優化問題本身可以優化</h4>
+          <p>把「人工挑參數」變成「組合優化搜尋」，往往能挖出過去被忽略的更好方案。系統性方法勝過直覺試錯。</p>
+        </div>
+        <div class="card">
+          <h4>3. 古典數學在新硬體上復活</h4>
+          <p>中國剩餘定理不是考古文物，而是當前 GPU 高效模擬高精度運算的核心工具之一。</p>
+        </div>
+        <div class="card">
+          <h4>4. 相對加速取決於「落差」</h4>
+          <p>B300 加速特別大，是因為原生 FP64 被砍得最兇。落差越大，模擬方案的相對價值越高。</p>
+        </div>
+        <div class="card">
+          <h4>5. 精度與速度可以兼得</h4>
+          <p>這條路線證明：在正確的數學框架下，低精度硬體不一定代表低精度結果。</p>
+        </div>
+        <div class="card">
+          <h4>6. 關注軟體棧演進</h4>
+          <p>未來選購或評估 AI / HPC 加速器時，除了看規格表上的原生 FP64，也要看低精度模擬路徑的成熟度與實測表現。</p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>來源與延伸</h2>
+      <ul>
+        <li>原片：<a href="https://youtu.be/KeBasejlBmo" target="_blank">[Tech Special] How Chinese Math Makes the NVIDIA B300 83 Times Faster（0xmd）</a></li>
+        <li>論文：<a href="https://arxiv.org/abs/2609.37693" target="_blank">FP64 Is All You Want, INT8 Is All You Need, FP4/6/8 Is All You Have</a>（Mazumder, Calotoiu, Hoefler, 2026）</li>
+        <li>相關背景：Ozaki Scheme I / II、中國剩餘定理、NVIDIA cuBLAS FP64 emulation</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer>
+    內部學習用途 · 根據 0xmd 影片與 arXiv:2609.37693 整理 · 2026-12-11
+  </footer>
+</body>
+</html>

@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Grok 4.8 預訓練軟體棧改用 C/C++｜學習摘要</title>
+  <style>
+    :root {
+      --navy: #0B1220;
+      --teal: #0D9488;
+      --teal-light: #CCFBF1;
+      --bg: #F3F6FB;
+      --text: #1E293B;
+      --muted: #475569;
+      --card: #FFFFFF;
+      --border: #E2E8F0;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+    header {
+      background: var(--navy);
+      color: white;
+      padding: 1.25rem 1.5rem;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      border-bottom: 3px solid var(--teal);
+    }
+    header .inner {
+      max-width: 960px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 1rem;
+      justify-content: space-between;
+    }
+    header h1 {
+      font-size: 1.15rem;
+      font-weight: 700;
+    }
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+    nav a {
+      color: #E2E8F0;
+      text-decoration: none;
+      font-size: 0.85rem;
+      padding: 0.35rem 0.7rem;
+      border-radius: 6px;
+      transition: background 0.15s;
+    }
+    nav a:hover { background: rgba(13,148,136,0.25); color: white; }
+    main {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 1.5rem 1.25rem 4rem;
+    }
+    .hero {
+      background: white;
+      border-radius: 12px;
+      padding: 1.75rem;
+      margin-bottom: 1.5rem;
+      border: 1px solid var(--border);
+      box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+    }
+    .hero h2 {
+      font-size: 1.5rem;
+      margin-bottom: 0.5rem;
+      color: var(--navy);
+    }
+    .meta {
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-bottom: 1rem;
+    }
+    .badge {
+      display: inline-block;
+      background: var(--teal-light);
+      color: #0F766E;
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 0.2rem 0.55rem;
+      border-radius: 999px;
+      margin-right: 0.4rem;
+    }
+    section {
+      background: white;
+      border-radius: 12px;
+      padding: 1.5rem 1.75rem;
+      margin-bottom: 1.25rem;
+      border: 1px solid var(--border);
+    }
+    section h2 {
+      font-size: 1.2rem;
+      color: var(--navy);
+      margin-bottom: 0.85rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 2px solid var(--teal);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    section h2 .num {
+      background: var(--teal);
+      color: white;
+      width: 1.6rem;
+      height: 1.6rem;
+      border-radius: 50%;
+      font-size: 0.85rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    p { margin-bottom: 0.75rem; }
+    ul, ol { margin: 0.5rem 0 0.75rem 1.25rem; }
+    li { margin-bottom: 0.4rem; }
+    .callout {
+      background: var(--teal-light);
+      border-left: 4px solid var(--teal);
+      padding: 0.9rem 1.1rem;
+      border-radius: 0 8px 8px 0;
+      margin: 1rem 0;
+      font-size: 0.95rem;
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+      margin: 1rem 0;
+    }
+    @media (max-width: 640px) {
+      .grid-2 { grid-template-columns: 1fr; }
+    }
+    .card {
+      background: #F8FAFC;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1rem 1.15rem;
+    }
+    .card h3 {
+      font-size: 0.95rem;
+      color: var(--teal);
+      margin-bottom: 0.4rem;
+    }
+    .card p { font-size: 0.9rem; margin-bottom: 0; color: var(--muted); }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+      margin: 1rem 0;
+    }
+    th, td {
+      padding: 0.65rem 0.8rem;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+    }
+    th {
+      background: var(--navy);
+      color: white;
+      font-weight: 600;
+    }
+    tr:nth-child(even) { background: #F8FAFC; }
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-top: 1.25rem;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      background: var(--teal);
+      color: white;
+      text-decoration: none;
+      padding: 0.55rem 1.1rem;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      transition: background 0.15s;
+    }
+    .btn:hover { background: #0F766E; }
+    .btn.secondary {
+      background: white;
+      color: var(--navy);
+      border: 1px solid var(--border);
+    }
+    .btn.secondary:hover { background: #F1F5F9; }
+    footer {
+      text-align: center;
+      padding: 2rem 1rem;
+      color: var(--muted);
+      font-size: 0.8rem;
+    }
+    .quote {
+      font-style: italic;
+      color: var(--muted);
+      border-left: 3px solid var(--teal);
+      padding-left: 1rem;
+      margin: 1rem 0;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="inner">
+      <h1>Grok 4.8 × C/C++ 預訓練棧</h1>
+      <nav>
+        <a href="#overview">概述</a>
+        <a href="#musk">Musk 聲明</a>
+        <a href="#why">為何 C/C++</a>
+        <a href="#tech">技術細節</a>
+        <a href="#impact">產業影響</a>
+        <a href="#takeaway">重點摘要</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="hero">
+      <div>
+        <span class="badge">0x簡報</span>
+        <span class="badge">xAI / Grok</span>
+        <span class="badge">2026-09</span>
+      </div>
+      <h2>Grok 4.8：預訓練用 C/C++ 寫，馬斯克強調「是人寫，不是 AI 寫」</h2>
+      <p class="meta">來源影片：0xmd〈Allen〉・時長約 5:53・發布於 2026-09-16</p>
+      <p>這支短片整理了 Elon Musk 在 X 上關於 Grok 4.8 預訓練軟體棧的最新公開資訊，重點在於為何 xAI 選擇以 C/C++ 重寫預訓練程式，以及「人類工程師」而非 AI 編寫這件事背後的技術與工程判斷。</p>
+      <div class="btn-row">
+        <a class="btn" href="https://youtu.be/q2NzbkAOKSg" target="_blank" rel="noopener">▶ 開啟原影片</a>
+        <a class="btn secondary" href="https://x.com/elonmusk" target="_blank" rel="noopener">查看 Musk 相關貼文</a>
+      </div>
+    </div>
+
+    <section id="overview">
+      <h2><span class="num">1</span> 事件概述</h2>
+      <p>2026 年 9 月中旬，Elon Musk 在 X 公布 Grok 4.8 的訓練進度：</p>
+      <ul>
+        <li><strong>參數規模</strong>：約 2.5 兆（2.5T）參數</li>
+        <li><strong>預訓練軟體</strong>：已改用 xAI 內部自主研發的 C 與 C++ 軟體棧</li>
+        <li><strong>時程</strong>：預訓練預計本週完成，之後進入強化學習（RL）階段</li>
+        <li><strong>RL 現況</strong>：強化學習部分仍使用較 legacy 的 PyTorch 等第三方系統，尚未完全轉換</li>
+      </ul>
+      <div class="callout">
+        <strong>核心訊息</strong>：預訓練棧已切換到低階、接近裸機（bare-metal）的 C/C++ 實作；強化學習仍待後續重寫。
+      </div>
+    </section>
+
+    <section id="musk">
+      <h2><span class="num">2</span> Musk 的關鍵聲明</h2>
+      <p>有人質疑這套高效能預訓練程式是否由 AI（例如 Fable 或 GPT 類模型）生成，甚至推測可能包含 inline PTX（NVIDIA 低階 GPU 組語）。Musk 直接回應：</p>
+      <div class="quote">
+        「這個程式不是由 AI 寫的，是人寫的。是 xAI 內部的員工寫的。」
+      </div>
+      <p>他進一步說明原因：目前的 AI 還不夠好，無法寫出「極高效能」的軟體，尤其是預訓練這類對延遲與利用率極度敏感的系統。他預期未來 AI 會進步到能做這件事，但現階段仍需人類工程師。</p>
+      <p>根據多方報導，這套棧主要由 <strong>Starlink 軟體團隊</strong> 貢獻（SpaceX 與 xAI 有緊密工程協作）。</p>
+    </section>
+
+    <section id="why">
+      <h2><span class="num">3</span> 為什麼不用 Python / PyTorch？</h2>
+      <p>業界主流訓練框架幾乎都建立在 Python + PyTorch 或 JAX 之上，因為：</p>
+      <ul>
+        <li>開發速度快、程式碼行數少</li>
+        <li>架構實驗與除錯容易</li>
+        <li>社群生態成熟、人手需求相對較低</li>
+      </ul>
+      <p>但在「成千上萬張 GPU、日夜不停」的規模下，情況會改變：</p>
+      <div class="grid-2">
+        <div class="card">
+          <h3>Python 的隱性成本</h3>
+          <p>解釋器、中間層、額外 buffer 與邏輯在單機或小叢集幾乎感覺不到，但在超大規模會累積成可觀的空轉與利用率損失（MFU 下降）。</p>
+        </div>
+        <div class="card">
+          <h3>C/C++ 的優勢</h3>
+          <p>更接近硬體、可精準映射到 NVIDIA GB300 等晶片與高速網路（800G NIC），刪除多餘軟體層，提升 pipeline parallelism 效率。</p>
+        </div>
+      </div>
+      <p>影片以 Cloudflare 1.1.1.1 DNS 伺服器的高效能實作作為類比：在極高請求量下，每一層額外開銷都會被放大。</p>
+    </section>
+
+    <section id="tech">
+      <h2><span class="num">4</span> 技術背景與時間線</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>時間</th>
+            <th>Musk / xAI 公開訊息</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>2026-05-28</td>
+            <td>SpaceX 幾乎完成用 C 寫的 in-house AI 訓練棧 V1.0，針對 220k GB300 + 800G NIC，強調 pipeline parallelism 與接近裸機</td>
+          </tr>
+          <tr>
+            <td>2026-06-29</td>
+            <td>預計約 3 個月內把整個訓練與推理棧改寫成 C/C++，大量刪除中間層，exact-map 到 GB300</td>
+          </tr>
+          <tr>
+            <td>2026-07-08</td>
+            <td>Grok 4.5 尚未使用新的 C/C++ 推理軟體；預期速度可再翻倍或更高</td>
+          </tr>
+          <tr>
+            <td>2026-09-13/14</td>
+            <td>Grok 4.8（2.5T）已用新 C++ 軟體棧訓練，本週完成預訓練後進入 RL</td>
+          </tr>
+        </tbody>
+      </table>
+      <p>重點觀察：從「C」→「C/C++」→「C++」的用語變化，大致反映實作過程中的演進，核心目標始終是高利用率與硬體精準映射。</p>
+    </section>
+
+    <section id="impact">
+      <h2><span class="num">5</span> 對 AI 產業的意義</h2>
+      <ul>
+        <li><strong>效率競賽升維</strong>：參數規模之外，軟體棧本身成為差異化重點。高 MFU（Model FLOPs Utilization）可讓同樣硬體產出更多模型迭代。</li>
+        <li><strong>人類工程師價值</strong>：至少在「極致效能」這條戰線上，人類低階系統工程能力仍不可替代（目前）。</li>
+        <li><strong>風險與代價</strong>：自研棧意味著要自己處理數值穩定、分散式通訊邊界情況、記憶體管理等問題，開發與維護成本遠高於使用成熟框架。</li>
+        <li><strong>後續看點</strong>：強化學習棧何時也完成轉換、實際 MFU 提升幅度、以及 Grok 4.8 / 4.9 的真實能力與發布節奏。</li>
+      </ul>
+      <div class="callout">
+        影片與相關討論都提到：DeepSeek 等團隊也已往更接近硬體的方向優化（甚至 assembly）。這不是單一公司的選擇，而是超大規模訓練的共同趨勢。
+      </div>
+    </section>
+
+    <section id="takeaway">
+      <h2><span class="num">6</span> 重點摘要（給團隊）</h2>
+      <ol>
+        <li>Grok 4.8 預訓練已切換到內部 C/C++ 棧，由人類工程師（主要來自 Starlink 軟體團隊）撰寫，非 AI 生成。</li>
+        <li>動機是規模化下的效率：Python 中間層在成千上萬 GPU 上會造成可觀空轉。</li>
+        <li>強化學習部分仍屬 legacy，尚未轉換，顯示完整軟體棧重寫是分階段進行。</li>
+        <li>這反映 AI 基礎設施競爭已從「模型架構 + 資料」延伸到「訓練/推理軟體棧的極致優化」。</li>
+        <li>對組織啟示：若未來需要自研或深度優化訓練基礎設施，低階系統能力（C/C++、GPU 編程、分散式系統）的人才儲備會變得更關鍵。</li>
+      </ol>
+    </section>
+  </main>
+
+  <footer>
+    本頁依 report-craft 流程整理自 0xmd 影片與公開 X 貼文／報導。<br>
+    僅供內部學習參考・非官方技術文件・請以原始來源為準。
+  </footer>
+</body>
+</html>
