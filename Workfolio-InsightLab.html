@@ -388,65 +388,9 @@ img, svg { max-width: 100%; height: auto; }
 }
 
 
-.cat-index {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 12px;
-  margin: 8px 0 22px;
-}
-.cat-jump {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  min-height: 118px;
-  padding: 16px 16px 14px;
-  border-radius: 16px;
-  text-decoration: none;
-  color: var(--text);
-  border: 1px solid transparent;
-  position: relative;
-  overflow: hidden;
-}
-.cat-jump::before {
-  content: "";
-  position: absolute;
-  left: 0; top: 0; bottom: 0;
-  width: 6px;
-}
-.cat-jump .cat-no {
-  font-size: .74rem;
-  font-weight: 800;
-  letter-spacing: .12em;
-  text-transform: uppercase;
-}
-.cat-jump strong {
-  font-size: 1.05rem;
-  line-height: 1.3;
-  letter-spacing: -.01em;
-}
-.cat-jump .cat-en { color: #d5deee; font-size: .78rem; }
-.cat-jump .cat-count {
-  margin-top: auto;
-  align-self: flex-start;
-  font-size: .72rem;
-  font-weight: 700;
-  letter-spacing: .04em;
-  padding: 3px 8px;
-  border-radius: 999px;
-  background: rgba(0,0,0,.28);
-  border: 1px solid rgba(255,255,255,.14);
-}
-.cat-jump:hover { transform: translateY(-1px); filter: brightness(1.06); }
-.cat-jump.quantum, .insight-cat.quantum { --cat: #22D3EE; --cat-soft: rgba(34,211,238,.16); --cat-line: rgba(34,211,238,.55); }
-.cat-jump.ai, .insight-cat.ai { --cat: #A78BFA; --cat-soft: rgba(167,139,250,.18); --cat-line: rgba(167,139,250,.58); }
-.cat-jump.hardware, .insight-cat.hardware { --cat: #FBBF24; --cat-soft: rgba(251,191,36,.16); --cat-line: rgba(251,191,36,.55); }
-.cat-jump.quantum { background: linear-gradient(160deg, rgba(34,211,238,.28), rgba(8,47,73,.55)); border-color: rgba(34,211,238,.45); }
-.cat-jump.ai { background: linear-gradient(160deg, rgba(167,139,250,.30), rgba(46,16,101,.55)); border-color: rgba(167,139,250,.48); }
-.cat-jump.hardware { background: linear-gradient(160deg, rgba(251,191,36,.26), rgba(69,26,3,.5)); border-color: rgba(251,191,36,.46); }
-.cat-jump.quantum::before { background: #22D3EE; }
-.cat-jump.ai::before { background: #A78BFA; }
-.cat-jump.hardware::before { background: #FBBF24; }
-.cat-jump .cat-no { color: var(--cat); }
+.insight-cat.quantum { --cat: #22D3EE; --cat-soft: rgba(34,211,238,.16); --cat-line: rgba(34,211,238,.55); }
+.insight-cat.ai { --cat: #A78BFA; --cat-soft: rgba(167,139,250,.18); --cat-line: rgba(167,139,250,.58); }
+.insight-cat.hardware { --cat: #FBBF24; --cat-soft: rgba(251,191,36,.16); --cat-line: rgba(251,191,36,.55); }
 
 .insight-cat {
   margin-top: 26px;
@@ -482,8 +426,6 @@ img, svg { max-width: 100%; height: auto; }
 .insight-cat .card { border-color: color-mix(in srgb, var(--cat) 28%, var(--line)); }
 .insight-cat .kind { color: var(--cat); }
 @media (max-width: 760px) {
-  .cat-index { grid-template-columns: 1fr; }
-  .cat-jump { min-height: 0; }
   .insight-cat-head h3 { font-size: 1.15rem; }
   .insight-cat-no { width: 44px; height: 44px; font-size: 1rem; }
 }
@@ -527,28 +469,8 @@ img, svg { max-width: 100%; height: auto; }
 </header>
 
 <section class="section">
-  <div class="section-head"><div><h2>Research Reports</h2><p class="section-blurb">Three topics. Pick a category to jump to its notes.</p></div></div>
+  <div class="section-head"><div><h2>Research Reports</h2><p class="section-blurb">Grouped by topic: quantum computing, AI systems, and hardware.</p></div></div>
 
-  <nav class="cat-index" aria-label="Categories">
-    <a class="cat-jump quantum" href="#quantum">
-      <span class="cat-no">01</span>
-      <strong>量子計算 × 密碼學 × 複雜度</strong>
-      <span class="cat-en">Quantum computing, cryptography, and complexity</span>
-      <span class="cat-count">3 pages</span>
-    </a>
-    <a class="cat-jump ai" href="#ai-systems">
-      <span class="cat-no">02</span>
-      <strong>AI 系統 / Agent / 軟體棧</strong>
-      <span class="cat-en">AI systems, agents, and the software stack</span>
-      <span class="cat-count">3 pages</span>
-    </a>
-    <a class="cat-jump hardware" href="#hardware">
-      <span class="cat-no">03</span>
-      <strong>硬體 / 數值計算 / 視覺</strong>
-      <span class="cat-en">Hardware, numerical computing, and vision</span>
-      <span class="cat-count">2 pages</span>
-    </a>
-  </nav>
 
   <div class="insight-cat quantum" id="quantum">
     <div class="insight-cat-head">
