@@ -865,7 +865,7 @@
   <div class="brand">
     <div class="eyebrow"><i class="mark"></i>Market news</div>
     <h1>EconPulse Calendar</h1>
-    <p>High-impact prints · clock = ET · title starts with HKT · as of Fri 11 Dec 2026 · US · China · Japan only · public macro</p>
+    <p>High-impact prints · clock = ET · title starts with HKT · as of Mon 14 Dec 2026 · US · China · Japan only · public macro</p>
     <a class="hub-link" href="EconPulse-Automations.html">Automations</a>
     <nav class="radio-row" id="radioRow" aria-label="EconPulse radio">
       <span class="rk">Radio</span>
@@ -944,7 +944,7 @@
 <div id="toasts"></div>
 <script>
 
-const TODAY = new Date(2026, 11, 11); // Fri 11 Dec 2026
+const TODAY = new Date(2026, 11, 14); // Mon 14 Dec 2026
 const EVENTS = [
   { id:"nfp-aug", date:"2026-09-04", time:"8:30am", tz:"ET", country:"US", inst:"BLS", title:"Employment situation / NFP (Aug)", impact:"high", status:"released",
     actual:"+162k payrolls, U-3 4.1%", actualShort:"NFP +162k · 4.1%", previous:"Jul +21k (rev from −23k); U-3 4.1%", consensus:"~56k (TE)", vs:"big beat vs ~56k",
@@ -1560,6 +1560,14 @@ const EVENTS = [
   { id:"uk-gdp-oct", date:"2026-12-11", time:"2:00am", tz:"ET", country:"UK", inst:"ONS", title:"UK monthly GDP (Oct)", impact:"high", status:"released",
     actual:"Monthly real GDP saw no growth (0.0%) in October 2026, after +0.2% in September and no growth in August. In October, production +0.3% and construction +0.7% were offset by services −0.1%. Three months to October: real GDP +0.6% (three months to September +0.7%); services +0.6%, production +0.9%, construction −0.3%. GDP +2.1% in the three months to October vs the same three months a year ago; October GDP +2.2% vs October 2025 (ONS, 11 Dec 2026).", actualShort:"GDP 0.0% m/m · 3m +0.6%", previous:"Sep monthly GDP +0.2%; Aug no growth (0.0%); three months to September +0.7%. Q3 real GDP +0.7% q/q / +1.9% y/y (ONS first quarterly estimate, 12 Nov)", consensus:"n/a", vs:"No cited Reuters/Bloomberg consensus. Monthly GDP 0.0% in October vs prior September +0.2%. Three-month growth eased to +0.6% from +0.7%.",
     note:"Official ONS statistical bulletin, GDP monthly estimate, UK: October 2026, released 11 December 2026 7:00am UK (= 2:00am ET / 3:00pm HKT): https://www.ons.gov.uk/economy/grossdomesticproductgdp/bulletins/gdpmonthlyestimateuk/october2026. Monthly GDP no growth in October after +0.2% in September and no growth in August. October production +0.3%, construction +0.7%, services −0.1% (services: second monthly fall in three months). Three months to October GDP +0.6%, following +0.7% in the three months to September; 10th consecutive three-month on three-month growth. ONS notice: construction output data error Sep 2025–Jun 2026 corrected in the construction release; October monthly GDP aligns with published construction output, earlier months updated at Quarterly National Accounts on 22 December 2026; no impact on GDP growth to one decimal place. Consensus n/a (TD Economics / Bloomberg 4 Dec upcoming table left the UK GDP forecast blank). Next ONS monthly GDP release: 15 January 2027.", source:"https://www.ons.gov.uk/economy/grossdomesticproductgdp/bulletins/gdpmonthlyestimateuk/october2026" },
+  { id:"tankan-q4", date:"2026-12-13", time:"7:50pm", tz:"ET", country:"JP", inst:"BoJ", title:"BoJ Tankan large manufacturers DI (Q4)", impact:"high", status:"released",
+    actual:"Large mfg DI +27 (was +24 in September survey; September forecast +21); outlook +23. Large non-mfg DI +36 (was +35); outlook +31. Large enterprises FY2026 fixed investment (incl. land) forecast +11.4% y/y, revision rate 0.0 (BoJ Tankan Summary/Outline Dec 2026)",
+    actualShort:"Large mfg DI +27 · outlook +23",
+    previous:"September 2026 survey large mfg DI +24; outlook had been +21. Large non-mfg DI +35; outlook +30 (BoJ)",
+    consensus:"n/a",
+    vs:"Large-mfg sentiment improved +3pt to +27, above the September survey's own outlook of +21; large non-mfg +1pt to +36. No cited Reuters/Bloomberg consensus.",
+    note:"BoJ Tankan December 2026 survey, released 8:50am JST Mon 14 Dec 2026 (= 7:50am HKT Mon 14 Dec / 7:50pm ET Sun 13 Dec). Official outline: large manufacturers business-conditions DI 27 vs 24 prior (+3); March 2027 forecast 23. Large nonmanufacturing 36 vs 35 (+1); March forecast 31. Medium-sized mfg 25 (was 23); small mfg 18 (was 14). Large enterprises FY2026 fixed investment including land purchasing expenses: all industries forecast +11.4% y/y, revision rate 0.0. Response rate 99.4% (9,067 firms); responding period 10 Nov–11 Dec. Consensus n/a (no Reuters/Bloomberg poll cited).",
+    source:"https://www.boj.or.jp/en/statistics/tk/yoshi/tk2612.htm" },
 ];
 
 
