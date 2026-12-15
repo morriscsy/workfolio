@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-15T08:35:54.700482+08:00",
+  "updatedAt": "2026-12-15T10:51:40.001344+08:00",
   "timezone": "Asia/Shanghai",
   "calendarUrl": "https://morriscsy.github.io/workfolio/EconPulse.html",
   "batches": [
@@ -173,11 +173,17 @@
       ],
       "scheduleLabel": "Weekdays ~20:45 HKT",
       "cron": "45 20 * * 1-5",
-      "lastRunAt": "2026-12-14T22:10:04.153677+08:00",
+      "lastRunAt": "2026-12-15T10:51:40.001344+08:00",
       "lastStatus": "succeeded",
-      "lastSummary": "Post-US Actuals Mon 14 Dec ~9:09am ET / 10:09pm HKT: quiet (0 material fills). ca-cpi-nov already filled at post-print (StatCan headline +2.4% y/y vs +2.6% consensus; local f9397c8). cn-activity-nov due Tue 15 Dec 10:00am HKT / Mon 14 Dec 9:00pm ET, not yet out. fomc-d1-dec left scheduled (no public day-1 statement). Inflation TE scrape failed (0 mapped rows); stale FALLBACK_2026_09_24 applied then reverted; tab retained JP 2.3 / UK 3.6, Oct 2026.",
+      "lastSummary": "Asia evening Actuals Tue 15 Dec ~9:49pm ET Mon 14 Dec / 10:49am HKT: filled cn-activity-nov from official NBS (IP +4.6% y/y; retail +0.5% y/y vs +0.8% consensus; FAI Jan–Nov −8.9%; jobless 5.1% in line). UK labour, Riksbank, Norges, US PPI still ahead. fomc-d1-dec left scheduled. Inflation TE scrape failed (0 mapped rows); FALLBACK not applied; tab retained JP 2.3 / UK 3.6, Oct 2026.",
       "nextRunAt": "2026-12-15T20:45:00+08:00",
-      "lastItems": []
+      "lastItems": [
+        {
+          "id": "cn-activity-nov",
+          "title": "China industrial production / retail / FAI (Nov)",
+          "actualShort": "IP 4.6% · retail 0.5% · FAI −8.9%"
+        }
+      ]
     }
   ]
 }
