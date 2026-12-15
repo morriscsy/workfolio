@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-14T22:10:04.153677+08:00",
+  "updatedAt": "2026-12-15T08:35:54.700482+08:00",
   "timezone": "Asia/Shanghai",
   "calendarUrl": "https://morriscsy.github.io/workfolio/EconPulse.html",
   "batches": [
@@ -153,19 +153,11 @@
       ],
       "scheduleLabel": "Weekdays ~08:40 HKT",
       "cron": "40 8 * * 1-5",
-      "lastRunAt": "2026-12-14T08:30:58.589917+08:00",
+      "lastRunAt": "2026-12-15T08:35:54.700482+08:00",
       "lastStatus": "succeeded",
-      "lastSummary": "Morning Actuals Mon 14 Dec ~08:40 HKT / Sun 13 Dec ~7:40pm ET: filled tankan-q4 from official BoJ Tankan December 2026 survey (released 8:50am JST / 7:50am HKT Mon 14 Dec = 7:50pm ET Sun 13 Dec). Large manufacturers DI +27 (September survey +24; September outlook +21); outlook +23. Large non-manufacturers DI +36 (was +35); outlook +31. Large enterprises FY2026 fixed investment incl. land forecast +11.4% y/y, revision rate 0.0. Consensus n/a. Event was missing from the calendar and was inserted as released. fomc-d1-dec left scheduled (no public day-1 statement). No other Asia/early-Europe high/medium print due by ~08:40 HKT: Japan IP Oct final 13:30 JST / 12:30 HKT; HK IP/PPI Q3 16:30 HKT; UK labour market 15 Dec 7:00am UK. Inflation TE scrape failed (snapshot source fallback); FALLBACK not applied — tab retained JP 2.3 / UK 3.6, Oct 2026. TODAY Fri 11 Dec → Mon 14 Dec.",
-      "nextRunAt": "2026-12-14T08:40:00+08:00",
-      "lastItems": [
-        {
-          "id": "tankan-q4",
-          "title": "BoJ Tankan large manufacturers DI (Q4)",
-          "actualShort": "Large mfg DI +27 · outlook +23",
-          "status": "released",
-          "when": "Mon 14 Dec 7:50am HKT / Sun 13 Dec 7:50pm ET"
-        }
-      ]
+      "lastSummary": "Morning Actuals Tue 15 Dec ~08:40 HKT: quiet, 0 fills. cn-activity-nov (10:00am HKT) not yet out; UK labour, Riksbank, Norges Bank, US PPI due later today. fomc-d1-dec left scheduled. TODAY to Tue 15 Dec. Inflation TE scrape failed; FALLBACK not applied; tab retained JP 2.3 / UK 3.6, Oct 2026.",
+      "nextRunAt": "2026-12-15T08:40:00+08:00",
+      "lastItems": []
     },
     {
       "id": "econpulse-actuals-evening-refresh",
