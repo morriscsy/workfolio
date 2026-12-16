@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-15T22:08:49.909684+08:00",
+  "updatedAt": "2026-12-16T08:31:24.503539+08:00",
   "timezone": "Asia/Shanghai",
   "calendarUrl": "https://morriscsy.github.io/workfolio/EconPulse.html",
   "batches": [
@@ -153,10 +153,10 @@
       ],
       "scheduleLabel": "Weekdays ~08:40 HKT",
       "cron": "40 8 * * 1-5",
-      "lastRunAt": "2026-12-15T08:35:54.700482+08:00",
+      "lastRunAt": "2026-12-16T08:31:24.503539+08:00",
       "lastStatus": "succeeded",
-      "lastSummary": "Morning Actuals Tue 15 Dec ~08:40 HKT: quiet, 0 fills. cn-activity-nov (10:00am HKT) not yet out; UK labour, Riksbank, Norges Bank, US PPI due later today. fomc-d1-dec left scheduled. TODAY to Tue 15 Dec. Inflation TE scrape failed; FALLBACK not applied; tab retained JP 2.3 / UK 3.6, Oct 2026.",
-      "nextRunAt": "2026-12-15T08:40:00+08:00",
+      "lastSummary": "Morning Actuals Wed 16 Dec ~08:40 HKT: quiet, 0 fills. uk-cpi-nov (2:00am ET / 3:00pm HKT) still unpublished on ONS; Riksbank, EZ/UK flash PMI and US retail sales due later today. ppi-nov already filled locally (5722624, unpushed; live Pages still 6f62bab with ppi-nov scheduled). au-lfs-nov due Thu 17 Dec 8:30am HKT. fomc-d1-dec left scheduled. TODAY to Wed 16 Dec.",
+      "nextRunAt": "2026-12-16T08:40:00+08:00",
       "lastItems": []
     },
     {
