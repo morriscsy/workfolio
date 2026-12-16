@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-16T08:31:24.503539+08:00",
+  "updatedAt": "2026-12-16T10:50:27.345376+08:00",
   "timezone": "Asia/Shanghai",
   "calendarUrl": "https://morriscsy.github.io/workfolio/EconPulse.html",
   "batches": [
@@ -173,9 +173,9 @@
       ],
       "scheduleLabel": "Weekdays ~20:45 HKT",
       "cron": "45 20 * * 1-5",
-      "lastRunAt": "2026-12-15T22:08:49.909684+08:00",
+      "lastRunAt": "2026-12-16T10:50:27.345376+08:00",
       "lastStatus": "succeeded",
-      "lastSummary": "Post-US Actuals Tue 15 Dec ~9:05am ET / 10:05pm HKT: quiet, 0 new fills. ppi-nov already filled locally (5722624, unpushed; live Pages still 6f62bab with ppi-nov scheduled). fomc-d1-dec left scheduled (meeting day 1, no separate print). Inflation TE scrape failed; FALLBACK not applied; tab retained JP 2.3 / UK 3.6, Oct 2026.",
+      "lastSummary": "Asia evening Actuals Wed 16 Dec ~9:50pm ET Tue / 10:50am HKT: quiet, 0 fills. Only past blank high/medium is fomc-d1-dec (left scheduled, no day-1 statement). uk-cpi-nov due 2:00am ET / 3:00pm HKT; Riksbank 3:30am ET / 4:30pm HKT; EZ flash PMI 4:00am ET / 5:00pm HKT; UK flash PMI 4:30am ET / 5:30pm HKT; US retail sales 8:30am ET / 9:30pm HKT; au-lfs-nov Thu 17 Dec 8:30am HKT. Inflation: TE scrape failed (0 mapped rows), FALLBACK not applied; tab unchanged (JP 2.3 / UK 3.6, Oct 2026).",
       "nextRunAt": "2026-12-16T20:45:00+08:00",
       "lastItems": []
     }
