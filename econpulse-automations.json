@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-16T10:50:27.345376+08:00",
+  "updatedAt": "2026-12-16T20:52:26.657321+08:00",
   "timezone": "Asia/Shanghai",
   "calendarUrl": "https://morriscsy.github.io/workfolio/EconPulse.html",
   "batches": [
@@ -173,10 +173,10 @@
       ],
       "scheduleLabel": "Weekdays ~20:45 HKT",
       "cron": "45 20 * * 1-5",
-      "lastRunAt": "2026-12-16T10:50:27.345376+08:00",
+      "lastRunAt": "2026-12-16T20:52:26.657321+08:00",
       "lastStatus": "succeeded",
-      "lastSummary": "Asia evening Actuals Wed 16 Dec ~9:50pm ET Tue / 10:50am HKT: quiet, 0 fills. Only past blank high/medium is fomc-d1-dec (left scheduled, no day-1 statement). uk-cpi-nov due 2:00am ET / 3:00pm HKT; Riksbank 3:30am ET / 4:30pm HKT; EZ flash PMI 4:00am ET / 5:00pm HKT; UK flash PMI 4:30am ET / 5:30pm HKT; US retail sales 8:30am ET / 9:30pm HKT; au-lfs-nov Thu 17 Dec 8:30am HKT. Inflation: TE scrape failed (0 mapped rows), FALLBACK not applied; tab unchanged (JP 2.3 / UK 3.6, Oct 2026).",
-      "nextRunAt": "2026-12-16T20:45:00+08:00",
+      "lastSummary": "Evening Actuals Wed 16 Dec ~20:50 HKT / 7:50am ET: quiet, 0 fills. US advance retail sales Nov (retailsales-nov) still scheduled 8:30am ET / 9:30pm HKT, not yet released. Already filled locally earlier today: uk-cpi-nov +3.6% y/y, riksbank-dec hold 2.00%, ez-pmi-flash-dec composite 51.3, uk-pmi-flash-dec composite 50.5 (local 1cb2560, 2 ahead of origin/main 36d3cc0; live Pages still 36d3cc0). nz-gdp-q3 due Thu 17 Dec 5:45am HKT and au-lfs-nov due Thu 17 Dec 8:30am HKT still scheduled. fomc-d1-dec left scheduled (no day-1 statement). Inflation: TE scrape failed (0 mapped rows), FALLBACK not applied; tab unchanged.",
+      "nextRunAt": "2026-12-17T20:45:00+08:00",
       "lastItems": []
     }
   ]
