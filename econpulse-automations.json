@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-16T22:07:32.252443+08:00",
+  "updatedAt": "2026-12-17T08:33:55.379628+08:00",
   "timezone": "Asia/Shanghai",
   "calendarUrl": "https://morriscsy.github.io/workfolio/EconPulse.html",
   "batches": [
@@ -153,11 +153,26 @@
       ],
       "scheduleLabel": "Weekdays ~08:40 HKT",
       "cron": "40 8 * * 1-5",
-      "lastRunAt": "2026-12-16T08:31:24.503539+08:00",
+      "lastRunAt": "2026-12-17T08:33:55.379628+08:00",
       "lastStatus": "succeeded",
-      "lastSummary": "Morning Actuals Wed 16 Dec ~08:40 HKT: quiet, 0 fills. uk-cpi-nov (2:00am ET / 3:00pm HKT) still unpublished on ONS; Riksbank, EZ/UK flash PMI and US retail sales due later today. ppi-nov already filled locally (5722624, unpushed; live Pages still 6f62bab with ppi-nov scheduled). au-lfs-nov due Thu 17 Dec 8:30am HKT. fomc-d1-dec left scheduled. TODAY to Wed 16 Dec.",
-      "nextRunAt": "2026-12-16T08:40:00+08:00",
-      "lastItems": []
+      "lastSummary": "Morning Actuals Thu 17 Dec ~08:40 HKT: filled nz-gdp-q3 (Sep quarter GDP +0.3% q/q, +1.7% y/y; June revised to 0.0% from +0.2%; Stats NZ) and au-lfs-nov (SA unemployment 4.8% from 4.9%; employment +17.9k; ABS). fomc-d1-dec left scheduled (no day-1 statement). TODAY set to Thu 17 Dec. Local was 2 ahead of origin/main 0079b1c before this commit (unpushed 78b96ff retail sales and 264bbcc).",
+      "nextRunAt": "2026-12-17T08:40:00+08:00",
+      "lastItems": [
+        {
+          "id": "nz-gdp-q3",
+          "title": "New Zealand GDP (Q3)",
+          "actualShort": "GDP +0.3% q/q · +1.7% y/y",
+          "status": "released",
+          "when": "Thu 17 Dec 5:45am HKT / Wed 16 Dec 4:45pm ET"
+        },
+        {
+          "id": "au-lfs-nov",
+          "title": "Australia unemployment / employment (Nov)",
+          "actualShort": "U-rate 4.8% · emp +17.9k",
+          "status": "released",
+          "when": "Thu 17 Dec 8:30am HKT / Wed 16 Dec 7:30pm ET"
+        }
+      ]
     },
     {
       "id": "econpulse-actuals-evening-refresh",
