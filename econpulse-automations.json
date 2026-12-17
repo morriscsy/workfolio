@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-17T10:56:43.112178+08:00",
+  "updatedAt": "2026-12-17T20:48:22.751874+08:00",
   "timezone": "Asia/Shanghai",
   "calendarUrl": "https://morriscsy.github.io/workfolio/EconPulse.html",
   "batches": [
@@ -188,11 +188,19 @@
       ],
       "scheduleLabel": "Weekdays ~20:45 HKT",
       "cron": "45 20 * * 1-5",
-      "lastRunAt": "2026-12-17T10:56:43.112178+08:00",
+      "lastRunAt": "2026-12-17T20:48:22.751874+08:00",
       "lastStatus": "succeeded",
-      "lastSummary": "Asia evening Actuals Thu 17 Dec ~10:55am HKT / Wed 16 Dec ~9:55pm ET: quiet, 0 new fills. nz-gdp-q3 and au-lfs-nov already filled by morning Actuals. fomc-d1-dec left scheduled (no day-1 statement). Later today still scheduled: Norges Bank, BoE, ECB, US claims; JP CPI and BoJ later. Inflation TE scrape failed (0 mapped rows); stale FALLBACK reverted; inflation tab unchanged (JP 2.3 / UK 3.6, Oct 2026). Local a20a72e remains 3 ahead of origin/main 0079b1c.",
-      "nextRunAt": "2026-12-17T20:45:00+08:00",
-      "lastItems": []
+      "lastSummary": "Evening Actuals Thu 17 Dec ~8:47pm HKT / ~7:47am ET: filled boe-dec — Bank Rate held at 4.00%, vote 5–4 (4 voted for +25bp to 4.25%), vs 4.25% consensus (TD/Bloomberg); official BoE 17 Dec. Left scheduled (not yet out): ECB 8:15am ET, US claims 8:30am ET, Banxico 2:00pm ET, Japan CPI 6:30pm ET, BoJ (approx). fomc-d1-dec left scheduled (no day-1 statement). Inflation TE scrape failed (0 mapped rows); stale FALLBACK reverted; inflation tab unchanged (JP 2.3 / UK 3.6). Local 309faa3 was 5 ahead of origin/main 0079b1c before this run.",
+      "nextRunAt": "2026-12-18T20:45:00+08:00",
+      "lastItems": [
+        {
+          "id": "boe-dec",
+          "title": "BoE Bank Rate + MPC minutes (Dec)",
+          "actualShort": "Hold 4.00% · 5–4",
+          "status": "released",
+          "when": "Thu 17 Dec 7:00am ET / 8:00pm HKT"
+        }
+      ]
     }
   ]
 }
