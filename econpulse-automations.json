@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-17T22:15:09.841460+08:00",
+  "updatedAt": "2026-12-18T08:31:16.333524+08:00",
   "timezone": "Asia/Shanghai",
   "calendarUrl": "https://morriscsy.github.io/workfolio/EconPulse.html",
   "batches": [
@@ -153,24 +153,24 @@
       ],
       "scheduleLabel": "Weekdays ~08:40 HKT",
       "cron": "40 8 * * 1-5",
-      "lastRunAt": "2026-12-17T08:33:55.379628+08:00",
+      "lastRunAt": "2026-12-18T08:31:16.333524+08:00",
       "lastStatus": "succeeded",
-      "lastSummary": "Morning Actuals Thu 17 Dec ~08:40 HKT: filled nz-gdp-q3 (Sep quarter GDP +0.3% q/q, +1.7% y/y; June revised to 0.0% from +0.2%; Stats NZ) and au-lfs-nov (SA unemployment 4.8% from 4.9%; employment +17.9k; ABS). fomc-d1-dec left scheduled (no day-1 statement). TODAY set to Thu 17 Dec. Local was 2 ahead of origin/main 0079b1c before this commit (unpushed 78b96ff retail sales and 264bbcc).",
-      "nextRunAt": "2026-12-17T08:40:00+08:00",
+      "lastSummary": "Morning Actuals Fri 18 Dec ~08:40 HKT: filled banxico-dec (held overnight rate at 6.25%, 4–1, Heath dissented for +25bp; in line with hold consensus; Banxico) and jp-cpi-nov (Nov headline +2.5% y/y, in line with +2.5% consensus TD/Bloomberg; core ex-fresh food +2.6%; core-core +2.2%; Statistics Bureau). boj-dec left scheduled (no Dec statement on BoJ site yet). fomc-d1-dec left scheduled. TODAY set to Fri 18 Dec. Inflation TE scrape failed; stale FALLBACK reverted; tab retained JP 2.3 / UK 3.6, Oct 2026.",
+      "nextRunAt": "2026-12-18T08:40:00+08:00",
       "lastItems": [
         {
-          "id": "nz-gdp-q3",
-          "title": "New Zealand GDP (Q3)",
-          "actualShort": "GDP +0.3% q/q · +1.7% y/y",
+          "id": "banxico-dec",
+          "title": "Banxico overnight rate decision (Dec)",
+          "actualShort": "Hold 6.25% · 4–1",
           "status": "released",
-          "when": "Thu 17 Dec 5:45am HKT / Wed 16 Dec 4:45pm ET"
+          "when": "Fri 18 Dec 3:00am HKT / Thu 17 Dec 2:00pm ET"
         },
         {
-          "id": "au-lfs-nov",
-          "title": "Australia unemployment / employment (Nov)",
-          "actualShort": "U-rate 4.8% · emp +17.9k",
+          "id": "jp-cpi-nov",
+          "title": "Japan CPI nationwide (Nov)",
+          "actualShort": "CPI +2.5% · core +2.6% · core-core +2.2%",
           "status": "released",
-          "when": "Thu 17 Dec 8:30am HKT / Wed 16 Dec 7:30pm ET"
+          "when": "Fri 18 Dec 7:30am HKT / Thu 17 Dec 6:30pm ET"
         }
       ]
     },
