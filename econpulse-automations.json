@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-18T10:53:03.586453+08:00",
+  "updatedAt": "2026-12-18T20:48:07.875753+08:00",
   "timezone": "Asia/Shanghai",
   "calendarUrl": "https://morriscsy.github.io/workfolio/EconPulse.html",
   "batches": [
@@ -188,10 +188,10 @@
       ],
       "scheduleLabel": "Weekdays ~20:45 HKT",
       "cron": "45 20 * * 1-5",
-      "lastRunAt": "2026-12-18T10:53:03.586453+08:00",
+      "lastRunAt": "2026-12-18T20:48:07.875753+08:00",
       "lastStatus": "succeeded",
-      "lastSummary": "Asia evening Actuals Fri 18 Dec ~10:52am HKT / Thu 17 Dec ~9:52pm ET: quiet, 0 new fills. boj-dec left scheduled (official BoJ statements list still ends 30 Oct; k261218a.pdf 404). fomc-d1-dec left scheduled (no public day-1 statement). Inflation TE scrape failed (0 mapped rows); stale FALLBACK reverted; tab retained JP 2.3 / UK 3.6, Oct 2026.",
-      "nextRunAt": "2026-12-18T20:45:00+08:00",
+      "lastSummary": "Evening Actuals Fri 18 Dec ~20:45 HKT / 7:45am ET: quiet, 0 new fills. Fri 18 Dec ET has no high-impact items; US current account (8:30am ET / 9:30pm HKT) and UMich final Dec (10:00am ET / 11:00pm HKT) not yet released and not on the calendar. boj-dec already filled locally (+25bp to around 1.50%, 7–2). fomc-d1-dec left scheduled (no public day-1 statement). Inflation TE scrape failed; stale FALLBACK reverted; tab retained prior values.",
+      "nextRunAt": "2026-12-21T20:45:00+08:00",
       "lastItems": []
     }
   ]
