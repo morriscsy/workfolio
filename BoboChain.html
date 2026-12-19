@@ -188,6 +188,15 @@
     padding:10px 20px; min-height:60px; box-shadow:0 5px 0 rgba(0,0,0,.2); touch-action:none;
   }
   #joinBtn:active{ transform:translateY(3px); box-shadow:0 2px 0 rgba(0,0,0,.2); }
+  .best-record{
+    display:block; width:fit-content; max-width:100%; margin:6px auto 10px;
+    background:rgba(255,197,49,.28); color:var(--panel-ink);
+    border:2px solid rgba(209,141,0,.55); border-radius:999px;
+    padding:7px 16px; font-size:clamp(16px,4.4vw,20px); font-weight:900;
+    line-height:1.35; font-variant-numeric:tabular-nums;
+  }
+  .result .best-record{ margin:10px auto 2px; }
+  .result .new-record{ color:#e05260; font-weight:900; }
   .result{ font-size:20px; font-weight:700; line-height:1.7; margin:6px 0 14px; }
   .result .big{ font-size:44px; font-weight:900; color:#e05260; line-height:1.2; }
   #menuMusicBtn{ margin:0 0 12px; }
@@ -266,12 +275,13 @@
     .card{ max-height:calc(var(--vh100,100dvh) - 20px); }
     #menuOverlay .card{
       max-width:min(940px,97vw); display:grid; align-content:center;
-      grid-template-columns:1.05fr .95fr; grid-template-rows:auto auto auto auto;
+      grid-template-columns:1.05fr .95fr; grid-template-rows:auto auto auto auto auto;
       column-gap:24px; padding:14px 22px;
     }
     #menuOverlay .card h1{ grid-column:1; grid-row:1; font-size:clamp(34px,8dvh,52px); }
     #menuBlobs{ grid-column:1; grid-row:2; width:min(300px,88%); }
-    .howto{ grid-column:1; grid-row:3 / 5; align-self:start; font-size:clamp(14px,3.9dvh,18px); margin:4px 2px 0; }
+    #menuBest{ grid-column:1; grid-row:3; align-self:start; justify-self:center; height:fit-content; margin:2px auto 4px; padding:4px 14px; font-size:clamp(15px,3.6dvh,19px); }
+    .howto{ grid-column:1; grid-row:4 / 6; align-self:start; font-size:clamp(14px,3.9dvh,18px); margin:4px 2px 0; }
     #menuMusicBtn{ grid-column:2; grid-row:1; margin:0 0 10px; }
     .mode-tabs{ grid-column:2; grid-row:2; margin:0 0 10px; }
     #panelCpu,#panelRoom{ grid-column:2; grid-row:3; }
@@ -307,6 +317,23 @@
     .stat .value{ font-size:18px; }
     .pending-line{ min-height:14px; }
     #reaction{ min-height:12px; }
+  }
+  /* portrait phones: tighten the start card (now with the highest-record
+     pill) so the start button stays clear of the phone's bottom bar */
+  @media (orientation:portrait) and (max-height:860px){
+    .overlay{ padding-bottom:calc(14px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px))); }
+    #menuOverlay .card{ padding:14px 18px 14px; }
+    #menuOverlay .card h1{ font-size:clamp(32px,8.4vw,44px); }
+    #menuBlobs{ width:min(240px,72%); }
+    #menuBest{ margin:4px auto 6px; padding:5px 14px; }
+    .howto{ font-size:15px; line-height:1.48; margin:4px 2px 8px; }
+    .howto li{ margin:3px 0; }
+    #menuMusicBtn{ margin:0 0 8px; min-height:50px; padding:10px; font-size:17px; }
+    .mode-tabs{ margin:0 0 8px; }
+    .mode-tab{ min-height:50px; padding:8px 2px; }
+    .mode-row{ margin:0 0 10px; }
+    .mode-btn{ min-height:56px; padding:8px 6px; }
+    .big-btn{ min-height:58px; padding:12px; font-size:23px; }
   }
   @media (prefers-reduced-motion: reduce){
     #chainToast.show,#chainVal.bounce{ animation-duration:.01s; }
@@ -374,6 +401,7 @@
   <div class="card">
     <h1><span class="c1">啵</span><span class="c2">啵</span><span class="c3">連</span><span class="c4">鎖</span></h1>
     <canvas id="menuBlobs"></canvas>
+    <div class="best-record" id="menuBest" aria-live="polite">🏆 最高記錄：未有記錄</div>
     <ul class="howto">
       <li>泡泡會一組組跌落嚟：有<b>一對、三連、L 形、四方</b>，仲有識分身嘅<b>大泡泡</b>！用大掣<b>左右移動</b>同<b>旋轉</b>。</li>
       <li><b>4 粒或以上同色</b>連埋就會爆；上面跌落嚟再爆就係<b>連鎖</b>，分數倍增。</li>
@@ -458,6 +486,129 @@ var SHAPE_NAMES = { pair:"一對", triple:"三連", ell:"L 形", square:"四方"
 function $(id){ return document.getElementById(id); }
 var boardCanvas = $("board"), oppCanvas = $("oppBoard");
 var nextCanvas = $("nextCanvas"), menuCanvas = $("menuBlobs"), portraitCanvas = $("portrait");
+
+/* =====================================================================
+   PERMANENT HIGHEST RECORD — DO NOT RENAME THIS KEY, DO NOT CLEAR IT.
+   Standing rule: no matter how this program changes in future updates,
+   the player's highest record must always be preserved. The key below
+   is deliberately stable and version-independent (no version number in
+   it): every future version must keep reading and writing this exact
+   key, must migrate (never reset) any value found under older keys,
+   and must never call localStorage.removeItem()/clear() on it — not on
+   update, mode change, restart, or returning to the menu.
+   ===================================================================== */
+var BEST_RECORD_KEY = "bobo-liansuo-highest-record"; // PERMANENT — see above
+/* Older/alternate key names a previous version might have used. Values
+   found under any of these are migrated (merged by taking the maximum)
+   into BEST_RECORD_KEY on load; the old keys are left untouched. */
+var LEGACY_BEST_KEYS = [
+  "bobo-liansuo-best", "bobo-liansuo-high-score", "bobo-liansuo-highscore",
+  "bobo-liansuo-best-score", "boboLiansuoBest", "boboLiansuoHighScore",
+  "pao-pao-lian-suo-best", "pao-pao-lian-suo-high-score",
+  "pao-pao-lian-suo-highest-record", "bobo-chain-best",
+  "bobo-chain-high-score", "bobo-chain-highest-record", "boboChainBest",
+  "boboChainHighScore", "啵啵連鎖最高記錄", "啵啵連鎖最高紀錄"
+];
+var bestRecord = { score:0, chain:0 };
+var newRecordThisGame = false;
+function sanitizeRecordNumber(v){
+  var n = Math.floor(Number(v));
+  return (isFinite(n) && n > 0) ? n : 0;
+}
+function parseBestValue(raw){
+  /* Accepts a plain number string or a JSON object with any of the
+     usual field names, so records written by older versions survive. */
+  var out = { score:0, chain:0 };
+  if (raw === null || raw === undefined) return out;
+  var text = String(raw).trim();
+  if (!text) return out;
+  try {
+    var parsed = JSON.parse(text);
+    if (typeof parsed === "number"){
+      out.score = sanitizeRecordNumber(parsed);
+    } else if (parsed && typeof parsed === "object"){
+      out.score = Math.max(
+        sanitizeRecordNumber(parsed.score), sanitizeRecordNumber(parsed.best),
+        sanitizeRecordNumber(parsed.bestScore), sanitizeRecordNumber(parsed.high),
+        sanitizeRecordNumber(parsed.highScore), sanitizeRecordNumber(parsed.record),
+        sanitizeRecordNumber(parsed.maxScore), sanitizeRecordNumber(parsed.highest));
+      out.chain = Math.max(
+        sanitizeRecordNumber(parsed.chain), sanitizeRecordNumber(parsed.bestChain),
+        sanitizeRecordNumber(parsed.maxChain), sanitizeRecordNumber(parsed.highestChain));
+    }
+  } catch(e){
+    out.score = sanitizeRecordNumber(text);
+  }
+  return out;
+}
+function mergeBestValue(value){
+  if (!value) return false;
+  var changed = false;
+  if (value.score > bestRecord.score){ bestRecord.score = value.score; changed = true; }
+  if (value.chain > bestRecord.chain){ bestRecord.chain = value.chain; changed = true; }
+  return changed;
+}
+function saveBestRecord(){
+  try {
+    window.localStorage.setItem(BEST_RECORD_KEY, JSON.stringify(bestRecord));
+  } catch(e){ /* storage unavailable (private mode etc.): keep playing */ }
+}
+function loadBestRecord(){
+  /* Read the permanent key first, then migrate any older keys by
+     merging the maximum — a stored record can only ever grow here,
+     never shrink or reset. */
+  var migrated = false;
+  try {
+    var store = window.localStorage;
+    mergeBestValue(parseBestValue(store.getItem(BEST_RECORD_KEY)));
+    var seen = {};
+    seen[BEST_RECORD_KEY] = true;
+    var consider = function(key){
+      if (!key || seen[key]) return;
+      seen[key] = true;
+      if (mergeBestValue(parseBestValue(store.getItem(key)))) migrated = true;
+    };
+    LEGACY_BEST_KEYS.forEach(consider);
+    /* Also catch any other bobo-specific record key an old version may
+       have invented (generic names are skipped: other games on the
+       same origin keep their own records under those). */
+    for (var i = 0; i < store.length; i++){
+      var key = store.key(i);
+      if (key && /(bobo|pao-?pao|liansuo|啵啵|連鎖)/i.test(key) &&
+          /(best|high|record|score|chain|最高|紀錄|記錄)/i.test(key))
+        consider(key);
+    }
+  } catch(e){ /* storage unavailable: record simply starts from memory */ }
+  if (migrated || bestRecord.score > 0 || bestRecord.chain > 0) saveBestRecord();
+  renderBestRecord();
+}
+function bestRecordText(){
+  if (bestRecord.score <= 0 && bestRecord.chain <= 0)
+    return "🏆 最高記錄：未有記錄";
+  return "🏆 最高記錄：" + bestRecord.score + " 分" +
+    (bestRecord.chain > 0 ? "（最勁 " + bestRecord.chain + " 連鎖）" : "");
+}
+function renderBestRecord(){
+  var el = $("menuBest");
+  if (el) el.textContent = bestRecordText();
+}
+/* Called continuously while playing (from syncHud) and once more when a
+   result is shown, so the moment a record is beaten it is written to
+   storage — even if the player closes the game mid-match. Only ever
+   raises the stored record; starting, restarting or switching mode
+   never touches it. */
+function noteHumanProgress(){
+  if (typeof H === "undefined" || !H) return;
+  if (gameMode !== "cpu" && gameMode !== "room") return;
+  var beatScore = H.score > bestRecord.score;
+  var changed = mergeBestValue({ score:H.score, chain:H.maxChain });
+  if (changed){
+    if (beatScore) newRecordThisGame = true;
+    saveBestRecord();
+    renderBestRecord();
+  }
+}
+loadBestRecord();
 
 /* ---------------- seeded RNG + piece generation ---------------- */
 function mulberry32(seed){
@@ -1066,13 +1217,16 @@ function die(p){
 }
 function showVersusResult(humanWon, title){
   versusOver = true;
+  noteHumanProgress(); // final chance to bank a beaten record before showing it
   if (humanWon) sfx.win(); else sfx.over();
   if (gameMode === "cpu") setReaction(humanWon ? "輸咗…下次再嚟過！" : "我贏喇！", humanWon ? "dizzy" : "happy");
   $("overTitle").textContent = title;
   var oppLabel = gameMode === "cpu" ? "電腦阿啵" : "對手";
   $("overInfo").innerHTML =
     "你：" + H.score + " 分（最勁 " + (H.maxChain || "—") + " 連鎖）<br>" +
-    oppLabel + "：" + O.score + " 分（最勁 " + (O.maxChain || "—") + " 連鎖）";
+    oppLabel + "：" + O.score + " 分（最勁 " + (O.maxChain || "—") + " 連鎖）" +
+    (newRecordThisGame ? "<div class=\"new-record\">🎉 新最高記錄！</div>" : "") +
+    "<div class=\"best-record\">" + bestRecordText() + "</div>";
   $("againBtn").textContent = gameMode === "room" ? "再戰一次 ↻" : "再戰一次 ↻";
   $("overOverlay").hidden = false;
 }
@@ -1875,6 +2029,7 @@ function pendingDots(n){
   return dots + (n > 6 ? " ×" + n : "");
 }
 function syncHud(now){
+  noteHumanProgress(); // bank a beaten highest record the moment it happens
   setText("scoreVal", String(H.score));
   setText("levelVal", String(O.score));
   var chainTxt = H.chain >= 1 ? H.chain + " 連鎖" : "—";
@@ -1944,6 +2099,7 @@ function hideOverlays(){
 function startCpu(){
   ensureAudio();
   gameMode = "cpu"; versusOver = false; paused = false; elapsed = 0;
+  newRecordThisGame = false; // only the celebration flag resets, never the stored record
   document.body.classList.add("vs");
   $("stat3Label").textContent = "對手分數";
   $("pauseBtn").innerHTML = "⏸<br>暫停";
@@ -1964,6 +2120,7 @@ function startCpu(){
 }
 function startRoomGame(seed){
   gameMode = "room"; versusOver = false; paused = false; elapsed = 0;
+  newRecordThisGame = false; // only the celebration flag resets, never the stored record
   document.body.classList.add("vs");
   $("stat3Label").textContent = "對手分數";
   $("pauseBtn").innerHTML = "✕<br>離開";
@@ -1989,6 +2146,7 @@ function toMenu(){
   $("pauseOverlay").hidden = true;
   $("overOverlay").hidden = true;
   $("menuOverlay").hidden = false;
+  renderBestRecord(); // highest record stays on the start screen, untouched
   updateMusic();
 }
 function restartCurrent(){
@@ -2099,8 +2257,11 @@ function handleRoomMessage(msg){
 function onOpponentLeft(){
   if (gameMode === "room" && !versusOver){
     versusOver = true;
+    noteHumanProgress(); // bank a beaten record before showing the result
     $("overTitle").textContent = "對手離開咗";
-    $("overInfo").innerHTML = "朋友已經離開房間，呢局你贏。<br>你：" + H.score + " 分　・　對手：" + O.score + " 分";
+    $("overInfo").innerHTML = "朋友已經離開房間，呢局你贏。<br>你：" + H.score + " 分　・　對手：" + O.score + " 分" +
+      (newRecordThisGame ? "<div class=\"new-record\">🎉 新最高記錄！</div>" : "") +
+      "<div class=\"best-record\">" + bestRecordText() + "</div>";
     $("againBtn").textContent = "返去主畫面";
     $("overOverlay").hidden = false;
     sfx.win();
@@ -2431,6 +2592,7 @@ if (window.location.search.indexOf("debug") >= 0){
   window.__bobo = {
     H:H, O:O,
     mode:function(){ return gameMode; },
+    best:function(){ return { score:bestRecord.score, chain:bestRecord.chain, key:BEST_RECORD_KEY }; },
     music:function(){ return { on:musicOn, playing:!!musicTimer, step:musicStep, bpm:MUSIC_BPM, intensity:musicIntensity() }; },
     setMusic:setMusic,
     startCpu:startCpu,
