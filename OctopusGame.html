@@ -1244,49 +1244,170 @@ function drawOctopus(){
     ctx.beginPath(); ctx.moveTo(252,ly); ctx.lineTo(274,ly+2); ctx.stroke();
   });
 
-  /* ---------- treasure chest, bottom-right under the octopus ---------- */
-  ctx.fillStyle = INK;
-  roundRect(796,462,124,56,9); ctx.fill();
-  ctx.beginPath(); ctx.ellipse(858,462,62,36,0,Math.PI,0); ctx.fill();
-  ctx.fillStyle = '#c9d2bd';
-  ctx.fillRect(796,462,124,7); ctx.fillRect(850,430,16,60);
-  ctx.fillStyle = INK;
-  ctx.beginPath(); ctx.arc(858,488,10,0,7); ctx.fill();
-  ctx.fillStyle = '#c9d2bd'; ctx.beginPath(); ctx.arc(858,486,3.6,0,7); ctx.fill();
-  /* a heap of big gold coins overflowing the chest and spilling
-     onto the sand in front of it */
-  function goldCoin(cx,cy,r){
-    ctx.fillStyle = '#e6b13e'; ctx.strokeStyle = INK; ctx.lineWidth = 3.5;
+  /* ---------- treasure chest, bottom-right under the octopus ----------
+     A real open treasure chest: the arched lid thrown back, the box
+     brimming with a mound of gold coins that spills over the front
+     and sides and piles up across the sand, glittering. */
+  function goldCoin(cx,cy,r,shade){
+    ctx.fillStyle = shade || '#e6b13e';
+    ctx.strokeStyle = 'rgba(90,56,6,.9)'; ctx.lineWidth = Math.max(2, r*0.2);
     ctx.beginPath(); ctx.arc(cx,cy,r,0,7); ctx.fill(); ctx.stroke();
-    ctx.strokeStyle = 'rgba(122,78,10,.85)'; ctx.lineWidth = 2.6;
+    ctx.strokeStyle = 'rgba(122,78,10,.8)'; ctx.lineWidth = Math.max(1.6, r*0.15);
     ctx.beginPath(); ctx.arc(cx,cy,r*0.68,0,7); ctx.stroke();
-    ctx.fillStyle = '#7a4e0a';
-    ctx.font = '900 ' + Math.round(r*1.05) + 'px sans-serif';
-    ctx.textAlign = 'center'; ctx.fillText('$',cx,cy+r*0.38);
+    if(r >= 12){
+      ctx.fillStyle = '#7a4e0a';
+      ctx.font = '900 ' + Math.round(r*1.05) + 'px sans-serif';
+      ctx.textAlign = 'center'; ctx.fillText('$',cx,cy+r*0.38);
+    }
     ctx.fillStyle = 'rgba(255,244,200,.95)';
     ctx.beginPath(); ctx.arc(cx-r*0.38,cy-r*0.42,r*0.16,0,7); ctx.fill();
   }
-  ctx.fillStyle = 'rgba(230,177,62,.30)';
-  ctx.beginPath(); ctx.ellipse(858,516,98,34,0,0,7); ctx.fill();
-  /* coins bursting out along the lid seam */
-  [[812,460,15],[845,452,16],[878,452,16],[908,460,15]].forEach(function(c){
-    goldCoin(c[0],c[1],c[2]);
-  });
-  /* stacked and spilled coins in front of the chest */
-  [[772,486,14],[930,488,14],
-   [784,508,17],[846,512,18],[912,510,17],
-   [760,530,14],[812,526,19],[880,528,19],[936,528,15]].forEach(function(c){
-    goldCoin(c[0],c[1],c[2]);
-  });
-  /* sparkles on the gold */
-  ctx.fillStyle = '#ffe9a8'; ctx.strokeStyle = 'rgba(122,78,10,.8)'; ctx.lineWidth = 1.6;
-  [[798,472],[924,466],[864,442]].forEach(function(sp){
+  function goldBar(bx,by,ang){
+    ctx.save(); ctx.translate(bx,by); ctx.rotate(ang);
+    ctx.fillStyle = '#d99a16'; ctx.strokeStyle = 'rgba(90,56,6,.9)';
+    ctx.lineWidth = 2.6; ctx.lineJoin = 'round';
     ctx.beginPath();
-    ctx.moveTo(sp[0],sp[1]-13); ctx.quadraticCurveTo(sp[0],sp[1],sp[0]+13,sp[1]);
-    ctx.quadraticCurveTo(sp[0],sp[1],sp[0],sp[1]+13);
-    ctx.quadraticCurveTo(sp[0],sp[1],sp[0]-13,sp[1]);
-    ctx.quadraticCurveTo(sp[0],sp[1],sp[0],sp[1]-13);
+    ctx.moveTo(-24,8); ctx.lineTo(-15,-8); ctx.lineTo(15,-8); ctx.lineTo(24,8);
     ctx.closePath(); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = '#f2c14e';
+    ctx.beginPath();
+    ctx.moveTo(-15,-8); ctx.lineTo(15,-8); ctx.lineTo(18,-1); ctx.lineTo(-18,-1);
+    ctx.closePath(); ctx.fill();
+    ctx.restore();
+  }
+  /* warm glow pooling on the sand around the hoard */
+  ctx.fillStyle = 'rgba(230,177,62,.30)';
+  ctx.beginPath(); ctx.ellipse(858,524,118,40,0,0,7); ctx.fill();
+  ctx.fillStyle = 'rgba(242,193,78,.22)';
+  ctx.beginPath(); ctx.ellipse(858,452,84,58,0,0,7); ctx.fill();
+
+  /* the lid, thrown open and standing behind the box: a thick
+     arched shell, wooden outside, darker hollow inside, with
+     iron bands running over it */
+  function lidPath(rx,ry){
+    ctx.beginPath();
+    ctx.ellipse(858,472,rx,ry,0,Math.PI,0);
+    ctx.closePath();
+  }
+  ctx.fillStyle = '#7a4a22'; ctx.strokeStyle = '#3d2410';
+  ctx.lineWidth = 4; ctx.lineJoin = 'round';
+  lidPath(64,84); ctx.fill(); ctx.stroke();
+  ctx.save();
+  lidPath(64,84); ctx.clip();
+  /* plank seams curving over the lid */
+  ctx.strokeStyle = 'rgba(61,36,16,.55)'; ctx.lineWidth = 3;
+  [30,52,72].forEach(function(ry){
+    ctx.beginPath(); ctx.ellipse(858,472,64,ry,0,Math.PI,0); ctx.stroke();
+  });
+  /* iron bands over the lid, lining up with the box bands */
+  ctx.fillStyle = '#3a3f45';
+  ctx.fillRect(814,384,15,92); ctx.fillRect(887,384,15,92);
+  ctx.fillStyle = 'rgba(255,255,255,.28)';
+  ctx.fillRect(816,384,4,92); ctx.fillRect(889,384,4,92);
+  ctx.restore();
+  /* hollow inside of the open lid */
+  ctx.fillStyle = '#4a2c14'; ctx.strokeStyle = '#3d2410'; ctx.lineWidth = 3.5;
+  lidPath(50,68); ctx.fill(); ctx.stroke();
+  ctx.save();
+  lidPath(50,68); ctx.clip();
+  ctx.strokeStyle = 'rgba(150,96,48,.6)'; ctx.lineWidth = 3;
+  [26,44,60].forEach(function(ry){
+    ctx.beginPath(); ctx.ellipse(858,472,50,ry,0,Math.PI,0); ctx.stroke();
+  });
+  ctx.restore();
+
+  /* the mound of gold heaped inside, rising well above the rim */
+  ctx.fillStyle = '#c98f1d';
+  ctx.beginPath(); ctx.ellipse(858,466,58,36,0,Math.PI,0); ctx.closePath(); ctx.fill();
+  [[822,446,20],[858,434,23],[894,446,20]].forEach(function(b){
+    ctx.beginPath(); ctx.arc(b[0],b[1],b[2],0,7); ctx.fill();
+  });
+  /* coins packed all over the mound, big ones in front */
+  [[840,424,12],[870,420,12],[856,436,13],
+   [818,440,12],[884,438,12],[902,452,11],[814,456,11],
+   [832,450,14],[858,452,15],[884,454,13],
+   [820,466,13],[846,468,14],[872,468,14],[898,466,12]].forEach(function(c,i){
+    goldCoin(c[0],c[1],c[2], i%3===1 ? '#f2c14e' : (i%3===2 ? '#d99a16' : '#e6b13e'));
+  });
+  goldBar(858,414,-0.08);
+  /* a couple of gems glinting in the heap */
+  [['#c23b4e',828,432],['#2e9e6b',890,428],['#3a6fd8',866,444]].forEach(function(g){
+    ctx.fillStyle = g[0]; ctx.strokeStyle = 'rgba(38,49,43,.7)'; ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.moveTo(g[1],g[2]-8); ctx.lineTo(g[1]+7,g[2]); ctx.lineTo(g[1],g[2]+9);
+    ctx.lineTo(g[1]-7,g[2]); ctx.closePath(); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = 'rgba(255,255,255,.8)';
+    ctx.beginPath(); ctx.arc(g[1]-2,g[2]-3,1.8,0,7); ctx.fill();
+  });
+
+  /* the box itself: wooden planks, iron bands, corner brackets */
+  var chestGrad = ctx.createLinearGradient(0,466,0,524);
+  chestGrad.addColorStop(0,'#8a5628');
+  chestGrad.addColorStop(1,'#5d3a1a');
+  ctx.fillStyle = chestGrad; ctx.strokeStyle = '#3d2410'; ctx.lineWidth = 4;
+  roundRect(796,466,124,58,8); ctx.fill(); ctx.stroke();
+  ctx.strokeStyle = 'rgba(61,36,16,.6)'; ctx.lineWidth = 3;
+  [486,504].forEach(function(py){
+    ctx.beginPath(); ctx.moveTo(798,py); ctx.lineTo(918,py); ctx.stroke();
+  });
+  /* top rim */
+  ctx.fillStyle = '#6e451f'; ctx.strokeStyle = '#3d2410'; ctx.lineWidth = 3.5;
+  roundRect(792,460,132,15,6); ctx.fill(); ctx.stroke();
+  /* iron bands + rivets, continuing the lid bands */
+  [814,887].forEach(function(bx){
+    ctx.fillStyle = '#3a3f45'; ctx.fillRect(bx,466,15,56);
+    ctx.fillStyle = 'rgba(255,255,255,.28)'; ctx.fillRect(bx+2,466,4,56);
+    ctx.fillStyle = '#c9cdd2';
+    [478,496,514].forEach(function(ry){
+      ctx.beginPath(); ctx.arc(bx+7.5,ry,2.6,0,7); ctx.fill();
+    });
+  });
+  /* corner brackets */
+  ctx.fillStyle = '#3a3f45';
+  [[796,466],[904,466],[796,508],[904,508]].forEach(function(cn){
+    ctx.fillRect(cn[0],cn[1],16,16);
+  });
+  /* the padlock hanging open on the front */
+  ctx.strokeStyle = '#8a8f96'; ctx.lineWidth = 5; ctx.lineCap = 'round';
+  ctx.beginPath(); ctx.arc(858,486,11,Math.PI*1.05,Math.PI*2.15); ctx.stroke();
+  ctx.fillStyle = '#e6b13e'; ctx.strokeStyle = 'rgba(90,56,6,.9)'; ctx.lineWidth = 3;
+  roundRect(843,486,30,27,6); ctx.fill(); ctx.stroke();
+  ctx.fillStyle = '#6e4a05';
+  ctx.beginPath(); ctx.arc(858,497,4.4,0,7); ctx.fill();
+  ctx.fillRect(856,497,4,8);
+
+  /* coins cascading over the rim and down the front and sides */
+  [[806,470,12],[800,490,12],[792,510,13],
+   [910,470,12],[918,490,12],[926,510,13],
+   [830,482,11],[888,484,11],[824,502,12],[894,504,12]].forEach(function(c,i){
+    goldCoin(c[0],c[1],c[2], i%2 ? '#f2c14e' : '#e6b13e');
+  });
+  /* piles heaped on the sand all around the chest, coins
+     scattered further out along the seabed */
+  ctx.fillStyle = 'rgba(201,143,29,.85)';
+  ctx.beginPath(); ctx.ellipse(858,538,104,20,0,0,7); ctx.fill();
+  [[768,522,13],[800,528,16],[834,530,17],[868,530,17],[902,528,16],[934,522,13],
+   [750,542,12],[784,546,15],[820,548,16],[856,549,17],[892,548,16],[926,545,14],
+   [946,538,11],[716,548,11],[692,540,10]].forEach(function(c,i){
+    goldCoin(c[0],c[1],c[2], i%3===1 ? '#f2c14e' : (i%3===2 ? '#d99a16' : '#e6b13e'));
+  });
+  goldBar(782,518,0.18);
+  goldBar(930,552,-0.14);
+  /* sparkles twinkling across the gold */
+  [[826,428],[884,420],[858,446],[806,500],[914,496],[838,532],[896,536],[762,534]].forEach(function(sp,i){
+    var tw = reducedMotion() ? 0.8 : 0.55 + 0.45*Math.sin(now/300 + i*1.7);
+    if(tw < 0.25) return;
+    var sr = 13*tw;
+    ctx.save();
+    ctx.globalAlpha = Math.min(1, tw + 0.25);
+    ctx.fillStyle = '#ffe9a8'; ctx.strokeStyle = 'rgba(122,78,10,.8)'; ctx.lineWidth = 1.6;
+    ctx.beginPath();
+    ctx.moveTo(sp[0],sp[1]-sr); ctx.quadraticCurveTo(sp[0],sp[1],sp[0]+sr,sp[1]);
+    ctx.quadraticCurveTo(sp[0],sp[1],sp[0],sp[1]+sr);
+    ctx.quadraticCurveTo(sp[0],sp[1],sp[0]-sr,sp[1]);
+    ctx.quadraticCurveTo(sp[0],sp[1],sp[0],sp[1]-sr);
+    ctx.closePath(); ctx.fill(); ctx.stroke();
+    ctx.restore();
   });
 
   /* ---------- octopus, top-right ----------
