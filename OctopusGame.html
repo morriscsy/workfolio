@@ -228,7 +228,7 @@ var GAMES = {
   parachute: {title:'PARACHUTE', zh:'跳傘', model:'PR-21 · 1981', track:'空中漫遊曲',
     how:'直升機喺天上左右來回飛行，喺唔同位置放跳傘員落嚟；睇準佢哋飄向邊條線，左右移動小艇接住佢哋（每個 +1 分）。鯊魚鰭一路喺海面游嚟游去——跳傘員跌落海，鯊魚就會半截身伸出水面咬佢，失誤一次，3 次就完。'},
   fire:      {title:'FIRE', zh:'救火', model:'FR-27 · 1981', track:'救火警報曲',
-    how:'大廈火燭，有人跳落嚟！一開始啲人出得唔密，左右移動彈床接住佢哋；彈起之後佢哋會分四至六級高度逐格跳去下一格，每次彈高有高有低，睇準佢哋跌落邊格就移彈床去接，逐格彈去右邊救護車（每救到一個人上救護車計 1 分，彈床接住唔計分）。啲人會錯開時間跳落嚟，唔會同時有兩個人跌落嚟要接。分數越高，啲人出得越密、郁得越快。接唔到就會跌落地跌死，失誤一次。'},
+    how:'大廈火燭，啲人喺窗口揮手求救，仲會跳落嚟！一開始啲人出得唔密，左右移動彈床接住佢哋；彈起之後佢哋會分四至六級高度逐格跳去下一格，每次彈高有高有低，睇準佢哋跌落邊格就移彈床去接，逐格彈去右邊救護車（每救到一個人上救護車計 1 分，彈床接住唔計分）。啲人會錯開時間跳落嚟，唔會同時有兩個人跌落嚟要接。分數越高，啲人出得越密、郁得越快。接唔到就會跌落地跌死，失誤一次。'},
   ball:      {title:'BALL', zh:'拋波', model:'AC-01 · 1980', track:'彈跳雜耍曲',
     how:'左右移動雙手接波再拋返上去（每接一下 +1 分）。波跌落地就失誤一次，3 次就完。GAME B 會同時拋 3 個波。'}
 };
@@ -2175,6 +2175,91 @@ function drawDeadPerson(d){
   ctx.restore();
 }
 
+/* trapped people leaning out of the building's windows, waving
+   for help: a checkerboard of occupied windows (the top-right
+   one is where people jump from, so the next person is always
+   there waving before they leap), each lit warm from inside so
+   the silhouette reads, one arm waving, the other gripping the
+   sill, mouth open shouting. One of them at a time gets a
+   「救命！」speech bubble, kept inside the building's face so it
+   never covers the score to its right. Purely the scene — the
+   jumping, catching and scoring are unchanged. */
+function drawWindowPeople(still){
+  var now = Date.now();
+  var spots = [[0,0,-1],[0,2,1],[1,1,-1],[2,0,-1],[2,2,1],[3,1,1]];
+  var speaker = still ? 0 : [0,2,4][Math.floor(now/1400)%3];
+  spots.forEach(function(sp, i){
+    var wx = 58 + sp[1]*58, wy = 118 + sp[0]*96;
+    var cx = wx + 19, sill = wy + 52, side = sp[2], phase = i*1.37;
+    /* the occupied window glows warm behind them */
+    ctx.fillStyle = sp[0]===0 ? 'rgba(240,166,84,.95)'
+                              : 'rgba(233,205,146,.95)';
+    ctx.fillRect(wx, wy, 38, 52);
+    ctx.strokeStyle = 'rgba(38,49,43,.65)'; ctx.lineWidth = 3;
+    ctx.strokeRect(wx+1.5, wy+1.5, 35, 49);
+    var bob = still ? 0 : Math.sin(now/270 + phase)*1.7;
+    var shY = wy + 33 + bob;
+    ctx.strokeStyle = INK; ctx.fillStyle = INK;
+    ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+    /* waving arm: raised out of the window, forearm swinging */
+    var wave = still ? 0.25 : Math.sin(now/155 + phase*1.9);
+    var elbowX = cx + side*15, elbowY = shY - 11;
+    var fa = side*0.3 + wave*0.55;
+    var handX = elbowX + Math.sin(fa)*18;
+    var handY = elbowY - Math.cos(fa)*18;
+    ctx.lineWidth = 7.5;
+    ctx.beginPath();
+    ctx.moveTo(cx + side*5, shY);
+    ctx.lineTo(elbowX, elbowY);
+    ctx.lineTo(handX, handY);
+    ctx.stroke();
+    ctx.fillStyle = '#e8c39a';
+    ctx.beginPath(); ctx.arc(handX, handY, 4.6, 0, 7); ctx.fill();
+    /* torso leaning out over the sill */
+    ctx.strokeStyle = INK; ctx.lineWidth = 14;
+    ctx.beginPath();
+    ctx.moveTo(cx, wy + 27 + bob); ctx.lineTo(cx, sill - 2);
+    ctx.stroke();
+    /* head, with a shouting face */
+    ctx.fillStyle = '#e8c39a';
+    ctx.beginPath(); ctx.arc(cx, wy + 18 + bob, 10.5, 0, 7); ctx.fill();
+    ctx.fillStyle = INK;
+    ctx.beginPath(); ctx.arc(cx, wy + 17 + bob, 10.5, Math.PI, 0); ctx.fill();
+    ctx.beginPath(); ctx.arc(cx-3.6, wy+19.5+bob, 1.6, 0, 7); ctx.fill();
+    ctx.beginPath(); ctx.arc(cx+3.6, wy+19.5+bob, 1.6, 0, 7); ctx.fill();
+    ctx.fillStyle = '#a8321f';
+    ctx.beginPath();
+    ctx.ellipse(cx, wy+24+bob, 2.4, 3.2, 0, 0, 7); ctx.fill();
+    /* the other hand grips the sill */
+    ctx.strokeStyle = INK; ctx.lineWidth = 7.5;
+    ctx.beginPath();
+    ctx.moveTo(cx - side*5, shY); ctx.lineTo(cx - side*16, sill - 4);
+    ctx.stroke();
+    ctx.fillStyle = INK;
+    ctx.fillRect(wx-3, sill-3, 44, 6);   /* sill ledge */
+    ctx.fillStyle = '#e8c39a';
+    ctx.beginPath(); ctx.arc(cx - side*16, sill-4, 4.2, 0, 7); ctx.fill();
+    /* one shouter at a time gets the speech bubble, on the side
+       away from their waving arm and inside the building's face */
+    if(i === speaker){
+      var dir = sp[1] === 2 ? -1 : 1, bw = 74, bh = 31;
+      var bx = dir > 0 ? cx + 20 : cx - 20 - bw, by = wy - 6;
+      ctx.save();
+      ctx.fillStyle = '#f3ecd8'; ctx.strokeStyle = INK; ctx.lineWidth = 3;
+      ctx.beginPath();
+      ctx.moveTo(bx + (dir>0 ? 4 : bw-4), by + bh - 4);
+      ctx.lineTo(cx + dir*11, wy + 15 + bob);
+      ctx.lineTo(bx + (dir>0 ? 4 : bw-4), by + bh - 16);
+      ctx.closePath(); ctx.fill(); ctx.stroke();
+      roundRect(bx, by, bw, bh, 9); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = '#c23b2a'; ctx.textAlign = 'center';
+      ctx.font = '900 20px "PingFang TC","Microsoft JhengHei",sans-serif';
+      ctx.fillText('救命！', bx + bw/2, by + 22);
+      ctx.restore();
+    }
+  });
+}
+
 function drawFire(){
   lcdBg('#c2c9b4','#9aa58c');
   var still = reducedMotion();
@@ -2196,6 +2281,8 @@ function drawFire(){
     ctx.quadraticCurveTo(f[0]+12,f[1]-37*fh,f[0]+22,f[1]);
     ctx.closePath(); ctx.fill();
   });
+  /* people at the windows waving for help, in front of the flames */
+  drawWindowPeople(still);
   /* ground + faint pads under the three trampoline stages */
   ctx.fillStyle = 'rgba(90,90,80,.45)'; ctx.fillRect(0,512,W,88);
   ctx.fillStyle = 'rgba(38,49,43,.14)';
