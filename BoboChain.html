@@ -181,18 +181,100 @@
   #menuMusicBtn{ margin:0 0 12px; }
   .keys{ font-size:13px; color:var(--muted); font-weight:600; margin-top:12px; line-height:1.6; }
   @media (max-width:560px){ .keys{ display:none; } }
-  @media (min-width:760px) and (orientation:landscape){
-    :root{ --board-w:min(calc((100dvh - 36px) / 2), 44vw, 520px); }
-    body.vs{ --board-w:min(calc((100dvh - 36px) / 2), 33vw, 460px); }
-    #app{ grid-template-areas:"main top" "main controls"; grid-template-columns:1fr 350px; grid-template-rows:auto 1fr; gap:12px; }
-    #topbar{ flex-wrap:wrap; }
-    #topbar .stat{ flex:1 1 30%; }
-    #controls{ grid-template-columns:1fr 1fr; align-content:start; }
-    .ctl{ min-height:104px; }
-    .ctl .icon{ font-size:42px; } .ctl .txt{ font-size:19px; }
-    .ctl.hard{ grid-column:span 2; }
-    #side{ width:118px; }
-    body.vs #side{ width:190px; }
+  /* ---------- landscape: boards side by side, panels between,
+     thumb buttons down both edges (iPhone + iPad + desktop) ---------- */
+  @media (orientation:landscape){
+    :root{
+      --btn-w:clamp(56px,9vw,108px);
+      --panel-w:clamp(108px,14.5vw,190px);
+      --board-w:min(calc((var(--vh100,100dvh) - 22px) / 2), 30vw, 460px);
+      --opp-w:min(calc((var(--vh100,100dvh) - 118px) / 2), 25vw, 400px);
+    }
+    body.vs{ --board-w:min(calc((var(--vh100,100dvh) - 22px) / 2), 30vw, 460px); }
+    #app{
+      grid-template-areas:none;
+      grid-template-columns:calc(var(--btn-w) + 16px) auto calc(var(--panel-w) / 2) calc(var(--panel-w) / 2) auto calc(var(--btn-w) + 16px);
+      grid-template-rows:auto auto auto auto auto;
+      align-content:center; justify-content:center;
+      column-gap:6px; row-gap:8px;
+      padding:calc(6px + env(safe-area-inset-top,0px)) calc(6px + env(safe-area-inset-right,0px))
+              calc(6px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)))
+              calc(6px + env(safe-area-inset-left,0px));
+    }
+    /* wrappers dissolve so their children place directly on the grid */
+    #topbar,#main,#side,#controls{ display:contents; }
+    #hint{ display:none; }
+    #oppStat{ display:none; } /* opponent score already sits on the opp card */
+    /* player board: full height, left of the panel column */
+    #boardWrap{ grid-column:2; grid-row:1 / 6; align-self:center; }
+    /* opponent board: full height card right of the panel column */
+    #oppBox{ grid-column:5; grid-row:1 / 6; align-self:center; width:calc(var(--opp-w) + 12px); }
+    #oppBoard{ width:var(--opp-w); margin:0 auto; }
+    #portrait{ width:40px; height:40px; }
+    /* centre panel column: score / chain, next, garbage warning, buttons */
+    .stat{ align-self:center; width:100%; padding:4px 4px 5px; }
+    .stat.score{ grid-column:3; grid-row:1; }
+    .stat.chain{ grid-column:4; grid-row:1; }
+    .stat .label{ font-size:12.5px; }
+    .stat .value{ font-size:clamp(20px,5dvh,32px); }
+    #nextBox{ grid-column:3 / 5; grid-row:2; align-self:center; width:100%; padding:6px 4px; }
+    body.vs #nextCanvas{ width:clamp(56px,11dvh,104px); }
+    #incomingBox{ grid-column:3 / 5; grid-row:3; align-self:center; width:100%; padding:6px 4px; }
+    .top-btn{ align-self:center; width:100%; min-width:0; min-height:48px; font-size:13px; padding:4px 2px; }
+    #pauseBtn{ grid-column:3; grid-row:4; }
+    #soundBtn{ grid-column:4; grid-row:4; }
+    #musicBtn{ grid-column:3 / 5; grid-row:5; }
+    /* touch buttons along the left / right edges, within thumb reach */
+    .ctl{ position:fixed; z-index:5; width:var(--btn-w); min-height:0; }
+    .ctl .icon{ font-size:clamp(30px,8dvh,46px); }
+    .ctl .txt{ font-size:clamp(15px,4dvh,20px); }
+    #btnLeft,#btnRight{ left:calc(8px + env(safe-area-inset-left,0px)); height:calc(var(--vh100,100dvh) / 2 - 14px); }
+    #btnLeft{ top:calc(8px + env(safe-area-inset-top,0px)); }
+    #btnRight{ bottom:calc(8px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px))); }
+    #btnRotate,#btnSoft,#btnHard{ right:calc(8px + env(safe-area-inset-right,0px)); height:calc(var(--vh100,100dvh) / 3 - 14px); }
+    #btnRotate{ top:calc(8px + env(safe-area-inset-top,0px)); }
+    #btnSoft{ top:calc(var(--vh100,100dvh) / 3 + 8px); }
+    #btnHard{ bottom:calc(8px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px))); }
+    /* start screen: two columns so nothing needs scrolling on phones */
+    .overlay{ padding:10px; }
+    .card{ max-height:calc(var(--vh100,100dvh) - 20px); }
+    #menuOverlay .card{
+      max-width:min(940px,97vw); display:grid; align-content:center;
+      grid-template-columns:1.05fr .95fr; grid-template-rows:auto auto auto auto;
+      column-gap:24px; padding:14px 22px;
+    }
+    #menuOverlay .card h1{ grid-column:1; grid-row:1; font-size:clamp(34px,8dvh,52px); }
+    #menuBlobs{ grid-column:1; grid-row:2; width:min(300px,88%); }
+    .howto{ grid-column:1; grid-row:3 / 5; align-self:start; font-size:clamp(14px,3.9dvh,18px); margin:4px 2px 0; }
+    #menuMusicBtn{ grid-column:2; grid-row:1; margin:0 0 10px; }
+    .mode-tabs{ grid-column:2; grid-row:2; margin:0 0 10px; }
+    #panelCpu,#panelRoom{ grid-column:2; grid-row:3; }
+    .keys{ grid-column:2; grid-row:4; margin-top:8px; }
+    .mode-btn{ min-height:56px; }
+    .big-btn{ min-height:58px; padding:12px; }
+    #roomCodeDisplay{ font-size:36px; }
+    #pauseOverlay .card,#overOverlay .card{ max-width:520px; padding:16px 20px; }
+  }
+  /* short landscape (phones): tighten the centre column */
+  @media (orientation:landscape) and (max-height:460px){
+    .stat .value{ font-size:21px; }
+    body.vs #nextCanvas{ width:54px; }
+    .side-box{ padding:5px 4px; }
+    .side-box .label{ font-size:13px; }
+    #nextName{ font-size:12px; }
+    .pending-line{ font-size:12.5px; min-height:17px; }
+    #reaction{ font-size:12px; min-height:15px; }
+    #portrait{ width:34px; height:34px; }
+    #oppName{ font-size:14px; } #oppScore{ font-size:13px; }
+    .top-btn{ min-height:44px; font-size:12px; }
+    .howto li{ margin:2px 0; }
+    .mode-tab{ min-height:50px; }
+    .sub-btn{ min-height:48px; padding:10px; }
+  }
+  @media (orientation:landscape) and (max-height:360px){
+    body.vs #nextCanvas{ width:44px; }
+    .top-btn{ min-height:40px; }
+    .stat .value{ font-size:19px; }
   }
   @media (prefers-reduced-motion: reduce){ #chainToast.show,#chainVal.bounce{ animation-duration:.01s; } }
 </style>
@@ -201,7 +283,7 @@
 <div id="app">
   <header id="topbar">
     <div class="stat score"><div class="label">分數</div><div class="value" id="scoreVal">0</div></div>
-    <div class="stat"><div class="label" id="stat3Label">對手分數</div><div class="value" id="levelVal">0</div></div>
+    <div class="stat" id="oppStat"><div class="label" id="stat3Label">對手分數</div><div class="value" id="levelVal">0</div></div>
     <div class="stat chain"><div class="label">連鎖</div><div class="value" id="chainVal">—</div></div>
     <button class="top-btn" id="pauseBtn" type="button">⏸<br>暫停</button>
     <button class="top-btn" id="soundBtn" type="button">🔊<br>聲音</button>
@@ -214,7 +296,7 @@
       <div id="chainToast"></div>
     </div>
     <aside id="side">
-      <div class="side-box">
+      <div class="side-box" id="nextBox">
         <div class="label">下一組</div>
         <canvas id="nextCanvas"></canvas>
         <div id="nextName"></div>
@@ -2261,6 +2343,24 @@ document.addEventListener("touchmove", function(e){
 }, { passive:false });
 document.addEventListener("gesturestart", function(e){ e.preventDefault(); });
 document.addEventListener("dblclick", function(e){ e.preventDefault(); });
+
+/* orientation / viewport: CSS media queries relayout portrait <-> landscape;
+   --vh100 tracks the real visible height (iOS Safari chrome / rotation lag)
+   so boards always fit the height with no scroll or cropping. The draw loop
+   refits every canvas each frame (fitCanvas, devicePixelRatio aware), so
+   rotating mid-game keeps the board state and just rescales the rendering. */
+function syncViewportHeight(){
+  var h = window.innerHeight;
+  if (h) document.documentElement.style.setProperty("--vh100", h + "px");
+}
+window.addEventListener("resize", syncViewportHeight);
+window.addEventListener("orientationchange", function(){
+  syncViewportHeight();
+  setTimeout(syncViewportHeight, 60);
+  setTimeout(syncViewportHeight, 320);
+});
+if (window.visualViewport) window.visualViewport.addEventListener("resize", syncViewportHeight);
+syncViewportHeight();
 
 /* initial state */
 setupPlayer(H, 12345, "easy", function(){ return 4; }, 0.5);
