@@ -76,8 +76,8 @@
   body.vs #nextCanvas{ width:52px; }
   #nextName{ font-size:13px; font-weight:800; color:var(--muted); }
   #hint{ font-size:12.5px; line-height:1.55; color:var(--muted); font-weight:600; }
-  @media (max-width:560px){ #hint{ display:none; } .side-box.best{ display:none; } }
-  body.vs .side-box.best, body.vs #poppedBox, body.vs #hint{ display:none; }
+  @media (max-width:560px){ #hint{ display:none; } }
+  body.vs #hint{ display:none; }
   /* opponent box */
   #oppBox{ display:none; }
   body.vs #oppBox{ display:block; }
@@ -201,7 +201,7 @@
 <div id="app">
   <header id="topbar">
     <div class="stat score"><div class="label">分數</div><div class="value" id="scoreVal">0</div></div>
-    <div class="stat"><div class="label" id="stat3Label">等級</div><div class="value" id="levelVal">1</div></div>
+    <div class="stat"><div class="label" id="stat3Label">對手分數</div><div class="value" id="levelVal">0</div></div>
     <div class="stat chain"><div class="label">連鎖</div><div class="value" id="chainVal">—</div></div>
     <button class="top-btn" id="pauseBtn" type="button">⏸<br>暫停</button>
     <button class="top-btn" id="soundBtn" type="button">🔊<br>聲音</button>
@@ -235,14 +235,6 @@
         <div class="label">妨礙預告</div>
         <div class="pending-line" id="incomingLine">冇</div>
       </div>
-      <div class="side-box best">
-        <div class="label">最高分</div>
-        <div class="value" id="bestVal">0</div>
-      </div>
-      <div class="side-box" id="poppedBox">
-        <div class="label">已消除</div>
-        <div class="value" id="poppedVal">0</div>
-      </div>
       <div id="hint">撳棋盤＝旋轉<br>左右掃＝移動<br>向下掃＝直接落<br>鍵盤：← → ↓、Z／X 旋轉、空白鍵直接落</div>
     </aside>
   </main>
@@ -268,24 +260,11 @@
     </ul>
     <button class="sub-btn" id="menuMusicBtn" type="button" aria-pressed="true">🎵 背景音樂：開（撳一下關閉）</button>
     <div class="mode-tabs" role="tablist" aria-label="遊戲模式">
-      <button class="mode-tab selected" id="tabSingle" type="button">單人練習</button>
-      <button class="mode-tab" id="tabCpu" type="button">同電腦對戰</button>
+      <button class="mode-tab selected" id="tabCpu" type="button">同電腦對戰</button>
       <button class="mode-tab" id="tabRoom" type="button">房間對戰</button>
     </div>
 
-    <div class="panel" id="panelSingle">
-      <div class="mode-row" role="group" aria-label="速度選擇">
-        <button class="mode-btn selected" id="modeEasy" type="button">
-          <span class="m-name">🐢 慢慢玩</span><span class="m-desc">跌得慢啲，多數係一對同三連</span>
-        </button>
-        <button class="mode-btn" id="modeNormal" type="button">
-          <span class="m-name">🐇 正常速度</span><span class="m-desc">快少少，咩形狀都有</span>
-        </button>
-      </div>
-      <button class="big-btn" id="startBtn" type="button">開始玩 ▶</button>
-    </div>
-
-    <div class="panel" id="panelCpu" hidden>
+    <div class="panel" id="panelCpu">
       <div class="mode-row" role="group" aria-label="電腦難度">
         <button class="mode-btn" data-diff="easy" type="button">
           <span class="m-name">簡單</span><span class="m-desc">阿啵慢慢嚟</span>
@@ -331,9 +310,9 @@
 <!-- game over / versus result -->
 <div class="overlay" id="overOverlay" hidden>
   <div class="card">
-    <h2 id="overTitle">泡泡堆到頂喇！</h2>
+    <h2 id="overTitle">對戰結果</h2>
     <div class="result" id="overInfo"></div>
-    <button class="big-btn" id="againBtn" type="button">再玩一次 ↻</button>
+    <button class="big-btn" id="againBtn" type="button">再戰一次 ↻</button>
     <button class="sub-btn" id="overMenuBtn" type="button">返去主畫面</button>
   </div>
 </div>
@@ -762,11 +741,11 @@ function setMusic(on){
 }
 
 /* ---------------- players & global state ---------------- */
-var gameMode = "menu"; // menu | single | cpu | room
+var gameMode = "menu"; // menu | cpu | room
 var reducedMotion = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
 var animNow = 0;
-var speedMode = "easy", cpuDiff = "normal";
-var paused = false, versusOver = false, elapsed = 0, best = 0;
+var cpuDiff = "normal";
+var paused = false, versusOver = false, elapsed = 0;
 var reactionText = "", reactionUntil = 0, cpuMood = "normal";
 
 function makePlayer(isHuman){
@@ -857,15 +836,6 @@ function lockPiece(p){
   }).filter(function(c){ return c.y >= 0 && c.y < ROWS; });
   p.landT = 0;
   p.current = null; p.placed++; p.lockTimer = 0; p.softHeld = false;
-  if (gameMode === "single"){
-    var newLevel = 1 + Math.floor(p.placed / 12);
-    if (newLevel > p.level){
-      p.level = newLevel; sfx.level();
-      showToast("等級 " + p.level + "！");
-      if (speedMode === "easy" && p.level === 3)
-        p.floatTexts.push({x:3, y:5.4, text:"多咗紫色泡泡！", t:0, color:"#dcb8ff"});
-    }
-  }
   if (overTop){ die(p); return; }
   if (p.isHuman) sfx.land();
   beginSettle(p);
@@ -910,7 +880,7 @@ function checkPops(p){
     }
   });
   // versus attack: first offset own incoming garbage, excess goes to opponent
-  if (gameMode !== "single" && !versusOver){
+  if (!versusOver){
     var atk = Math.min(14, Math.max(1, Math.round(gained / 50)) + (p.chain - 1) * 2);
     var cancel = Math.min(p.pending, atk);
     if (cancel > 0){
@@ -924,7 +894,7 @@ function checkPops(p){
 }
 function afterResolution(p){
   if (versusOver || p.dead) return;
-  if (gameMode !== "single" && p.pending > 0){
+  if (p.pending > 0){
     dropGarbage(p);
     if (p.dead || versusOver) return;
   }
@@ -967,18 +937,6 @@ function sendAttack(from, n){
 function die(p){
   if (p.dead) return;
   p.dead = true; p.state = "dead"; p.current = null;
-  if (gameMode === "single"){
-    if (p.score > best) best = p.score;
-    sfx.over();
-    $("overTitle").textContent = "泡泡堆到頂喇！";
-    $("overInfo").innerHTML =
-      "你嘅分數<div class=\"big\">" + p.score + "</div>" +
-      "最高分：" + best + "　・　等級：" + p.level + "<br>" +
-      "最勁連鎖：" + (p.maxChain > 0 ? p.maxChain + " 連鎖" : "—") + "　・　消除泡泡：" + p.popped + " 粒";
-    $("againBtn").textContent = "再玩一次 ↻";
-    $("overOverlay").hidden = false;
-    return;
-  }
   if (versusOver) return;
   versusOver = true;
   var humanWon = !p.isHuman;
@@ -1797,15 +1755,13 @@ function pendingDots(n){
 }
 function syncHud(now){
   setText("scoreVal", String(H.score));
-  setText("levelVal", gameMode === "single" || gameMode === "menu" ? String(H.level) : String(O.score));
+  setText("levelVal", String(O.score));
   var chainTxt = H.chain >= 1 ? H.chain + " 連鎖" : "—";
   if (shown.chainVal !== chainTxt && H.chain >= 2){
     var cv = $("chainVal");
     cv.classList.remove("bounce"); void cv.offsetWidth; cv.classList.add("bounce");
   }
   setText("chainVal", chainTxt);
-  setText("bestVal", String(Math.max(best, H.score)));
-  setText("poppedVal", String(H.popped));
   setText("nextName", H.next ? SHAPE_NAMES[H.next.type] : "");
   setText("oppScore", O.score + " 分");
   var inc = $("incomingLine"), oppP = $("oppPending");
@@ -1835,7 +1791,7 @@ function loop(now){
   lastTime = now;
   if (!paused && gameMode !== "menu"){
     elapsed += dt;
-    if (gameMode !== "single" && !versusOver){
+    if (!versusOver){
       var lv = 1 + Math.floor(elapsed / 50);
       if (lv !== H.level){ H.level = lv; O.level = lv; showToast("速度加快！"); }
     }
@@ -1863,23 +1819,6 @@ function hideOverlays(){
   $("menuOverlay").hidden = true;
   $("pauseOverlay").hidden = true;
   $("overOverlay").hidden = true;
-}
-function startSingle(){
-  ensureAudio();
-  gameMode = "single"; versusOver = false; paused = false; elapsed = 0;
-  document.body.classList.remove("vs");
-  $("stat3Label").textContent = "等級";
-  $("pauseBtn").innerHTML = "⏸<br>暫停";
-  var profile = speedMode === "easy" ? "easy" : "normal";
-  var base = speedMode === "easy" ? 0.5 : 0.85;
-  setupPlayer(H, (Math.random() * 1e9) | 0, profile, function(){
-    return (speedMode === "easy" && H.level < 3) ? 4 : 5;
-  }, base);
-  O.state = "idle"; O.current = null; O.grid = emptyGrid(); O.score = 0; O.pending = 0;
-  hideOverlays();
-  spawnNext(H);
-  sfx.start();
-  updateMusic();
 }
 function startCpu(){
   ensureAudio();
@@ -1925,15 +1864,14 @@ function toMenu(){
   H.state = "idle"; H.current = null; H.grid = emptyGrid(); H.chain = 0; H.pending = 0;
   O.state = "idle"; O.current = null; O.grid = emptyGrid(); O.pending = 0; O.score = 0;
   document.body.classList.remove("vs");
-  $("stat3Label").textContent = "等級";
+  $("stat3Label").textContent = "對手分數";
   $("pauseOverlay").hidden = true;
   $("overOverlay").hidden = true;
   $("menuOverlay").hidden = false;
   updateMusic();
 }
 function restartCurrent(){
-  if (gameMode === "single") startSingle();
-  else if (gameMode === "cpu") startCpu();
+  if (gameMode === "cpu") startCpu();
   else if (gameMode === "room"){
     if (roomIsHost){
       var seed = (Math.random() * 1e9) | 0;
@@ -1953,7 +1891,7 @@ function togglePause(){
   H.softHeld = false; O.softHeld = false;
   if (paused){
     $("pauseInfo").innerHTML = "分數：" + H.score +
-      (gameMode === "cpu" ? "　・　電腦：" + O.score : "　・　等級：" + H.level) +
+      "　・　電腦：" + O.score +
       "<br>最勁連鎖：" + (H.maxChain > 0 ? H.maxChain + " 連鎖" : "—");
     $("pauseOverlay").hidden = false;
   } else {
@@ -2238,7 +2176,6 @@ document.addEventListener("keydown", function(e){
   ensureAudio();
   if (gameMode === "menu" && k === "Enter"){
     if (!$("panelCpu").hidden) startCpu();
-    else if ($("panelRoom").hidden) startSingle();
     return;
   }
   if (!$("overOverlay").hidden && k === "Enter"){ $("againBtn").click(); return; }
@@ -2257,18 +2194,14 @@ document.addEventListener("keyup", function(e){
 
 /* ---------------- menu wiring ---------------- */
 function selectTab(which){
-  $("tabSingle").classList.toggle("selected", which === "single");
   $("tabCpu").classList.toggle("selected", which === "cpu");
   $("tabRoom").classList.toggle("selected", which === "room");
-  $("panelSingle").hidden = which !== "single";
   $("panelCpu").hidden = which !== "cpu";
   $("panelRoom").hidden = which !== "room";
   ensureAudio(); sfx.move();
 }
-$("tabSingle").addEventListener("click", function(){ selectTab("single"); });
 $("tabCpu").addEventListener("click", function(){ selectTab("cpu"); });
 $("tabRoom").addEventListener("click", function(){ selectTab("room"); });
-$("startBtn").addEventListener("click", startSingle);
 $("startCpuBtn").addEventListener("click", startCpu);
 $("createRoomBtn").addEventListener("click", createRoom);
 $("joinBtn").addEventListener("click", joinRoom);
@@ -2307,14 +2240,6 @@ $("soundBtn").addEventListener("click", function(){
   $("soundBtn").innerHTML = soundOn ? "🔊<br>聲音" : "🔇<br>靜音";
   if (soundOn) sfx.rotate();
 });
-function setSpeedMode(m){
-  speedMode = m;
-  $("modeEasy").classList.toggle("selected", m === "easy");
-  $("modeNormal").classList.toggle("selected", m === "normal");
-  ensureAudio(); sfx.move();
-}
-$("modeEasy").addEventListener("click", function(){ setSpeedMode("easy"); });
-$("modeNormal").addEventListener("click", function(){ setSpeedMode("normal"); });
 Array.prototype.forEach.call(document.querySelectorAll("[data-diff]"), function(btn){
   btn.addEventListener("click", function(){
     cpuDiff = btn.getAttribute("data-diff");
@@ -2326,7 +2251,7 @@ Array.prototype.forEach.call(document.querySelectorAll("[data-diff]"), function(
 });
 document.addEventListener("visibilitychange", function(){
   updateMusic();
-  if (document.hidden && !paused && (gameMode === "single" || gameMode === "cpu") &&
+  if (document.hidden && !paused && gameMode === "cpu" &&
       !versusOver && !H.dead && H.state !== "idle")
     togglePause();
 });
@@ -2348,7 +2273,7 @@ if (window.location.search.indexOf("debug") >= 0){
     mode:function(){ return gameMode; },
     music:function(){ return { on:musicOn, playing:!!musicTimer, step:musicStep, bpm:MUSIC_BPM, intensity:musicIntensity() }; },
     setMusic:setMusic,
-    startSingle:startSingle, startCpu:startCpu,
+    startCpu:startCpu,
     hardDrop:function(){ hardDropPiece(H); },
     setGrid:function(p, rows){
       p.grid = rows.map(function(row){
