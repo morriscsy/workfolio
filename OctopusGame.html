@@ -1,0 +1,1718 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="data:,">
+<title>八爪魚手提遊戲機</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;900&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0}
+  body{
+    font-family:"Archivo","PingFang TC","PingFang HK","Microsoft JhengHei",system-ui,sans-serif;
+    color:#f3ead8;min-height:100dvh;
+    background:
+      radial-gradient(900px 520px at 50% -10%, #2b5a63 0%, transparent 60%),
+      radial-gradient(700px 500px at 90% 110%, #4a2432 0%, transparent 55%),
+      linear-gradient(160deg,#12262b 0%,#0c1a1e 55%,#081114 100%);
+    padding:14px 10px max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+    touch-action:manipulation;
+  }
+  body::before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.16;
+    background-image:radial-gradient(rgba(255,255,255,.35) 1px,transparent 1.4px);background-size:26px 26px}
+  .wrap{position:relative;max-width:1020px;margin:0 auto;display:flex;flex-direction:column;align-items:center;gap:14px}
+
+  /* ---------- the shell ---------- */
+  .shell{
+    width:min(980px,97vw,max(560px,calc((100dvh - 215px)*1.6)));
+    background:linear-gradient(155deg,#8e2f3c 0%,#6d1f2b 38%,#571824 72%,#6d1f2b 100%);
+    border-radius:34px;
+    padding:clamp(10px,2.2vw,22px);
+    box-shadow:
+      inset 0 2px 3px rgba(255,210,200,.45), inset 0 -6px 14px rgba(0,0,0,.55),
+      inset 3px 0 8px rgba(255,190,180,.18), inset -3px 0 8px rgba(0,0,0,.35),
+      0 30px 60px rgba(0,0,0,.6), 0 8px 18px rgba(0,0,0,.5);
+    position:relative;user-select:none;-webkit-user-select:none;
+  }
+  .face{
+    background:linear-gradient(165deg,#e8d9ae 0%,#d9c48c 30%,#c9ae6f 62%,#b99a58 100%);
+    border-radius:22px;padding:clamp(10px,2vw,20px) clamp(10px,2.4vw,26px) clamp(12px,2vw,20px);
+    box-shadow:inset 0 1px 2px rgba(255,255,255,.8),inset 0 -3px 8px rgba(90,64,20,.45),0 2px 6px rgba(0,0,0,.4);
+    position:relative;color:#4a3512;
+  }
+  .screw{position:absolute;width:15px;height:15px;border-radius:50%;
+    background:radial-gradient(circle at 35% 30%,#f4e6bb,#a8894e 65%,#6e5626);
+    box-shadow:inset 0 -1px 2px rgba(0,0,0,.5),0 1px 1px rgba(255,255,255,.5)}
+  .screw::after{content:"";position:absolute;left:1.5px;right:1.5px;top:50%;height:2px;margin-top:-1px;
+    background:rgba(60,42,10,.75);border-radius:2px;transform:rotate(38deg)}
+  .screw.tl{top:9px;left:9px}.screw.tr{top:9px;right:9px}
+  .screw.bl{bottom:9px;left:9px}.screw.br{bottom:9px;right:9px}
+  .screw.bl::after{transform:rotate(-24deg)}.screw.tr::after{transform:rotate(71deg)}
+
+  .toprow{display:flex;align-items:center;gap:10px;padding:2px 16px 10px}
+  .brand{font-weight:900;letter-spacing:.14em;font-size:clamp(10px,1.7vw,15px);color:#5d4216;white-space:nowrap}
+  .brand small{display:block;letter-spacing:.34em;font-size:.62em;font-weight:700;color:#7d5f28}
+  .gametitle{flex:1;text-align:center;font-weight:900;letter-spacing:.22em;
+    font-size:clamp(17px,4.2vw,34px);color:#7a1f2b;text-shadow:0 1px 0 rgba(255,255,255,.55);white-space:nowrap}
+  .gametitle .zh{letter-spacing:.1em}
+  .minibtns{display:flex;gap:7px}
+  button{font-family:inherit;cursor:pointer;border:0;color:inherit}
+  .mini{
+    min-height:36px;min-width:52px;padding:6px 10px;border-radius:999px;
+    background:linear-gradient(180deg,#3a3a3e,#17171a);color:#f0e3c0;
+    font-size:11px;font-weight:800;letter-spacing:.12em;
+    box-shadow:0 3px 0 #000,inset 0 1px 1px rgba(255,255,255,.35);touch-action:none}
+  .mini:active{transform:translateY(2px);box-shadow:0 1px 0 #000}
+
+  .bezel{
+    background:linear-gradient(160deg,#2c2c30,#101013 60%,#1d1d21);
+    border-radius:16px;padding:clamp(8px,1.6vw,16px);
+    box-shadow:inset 0 2px 8px rgba(0,0,0,.9),inset 0 -1px 2px rgba(255,255,255,.25),0 1px 0 rgba(255,255,255,.45);
+    position:relative;
+  }
+  .screen{position:relative;border-radius:8px;overflow:hidden;background:#c3cbb8;
+    box-shadow:inset 0 0 0 2px rgba(40,50,40,.35),inset 0 6px 18px rgba(40,60,40,.35)}
+  canvas{display:block;width:100%;height:auto;aspect-ratio:8/5;touch-action:none}
+  .glass{position:absolute;inset:0;pointer-events:none;
+    background:linear-gradient(112deg,rgba(255,255,255,.20) 0%,rgba(255,255,255,.05) 26%,transparent 42%)}
+
+  .controls{display:flex;align-items:center;justify-content:space-between;gap:10px;
+    padding:clamp(12px,2.4vw,22px) clamp(2px,2vw,18px) 2px}
+  .pad{display:flex;flex-direction:column;align-items:center;gap:6px}
+  .pad span{font-size:11px;font-weight:900;letter-spacing:.28em;color:#5d4216}
+  .bigbtn{
+    width:clamp(70px,13vw,96px);height:clamp(70px,13vw,96px);border-radius:50%;
+    background:radial-gradient(circle at 34% 28%,#a63a47,#701e2a 58%,#4c121d);
+    color:#f7e8c8;font-size:clamp(26px,5vw,40px);font-weight:900;line-height:1;
+    box-shadow:0 7px 0 #380c14,0 12px 20px rgba(0,0,0,.45),inset 0 2px 3px rgba(255,215,205,.55),inset 0 -6px 12px rgba(0,0,0,.5);
+    touch-action:none;display:grid;place-items:center}
+  .bigbtn:active,.bigbtn.pressed{transform:translateY(5px);
+    box-shadow:0 2px 0 #380c14,0 5px 10px rgba(0,0,0,.45),inset 0 2px 3px rgba(255,215,205,.4),inset 0 -4px 9px rgba(0,0,0,.5)}
+  .centerctl{display:flex;flex-direction:column;align-items:center;gap:10px;flex:1;min-width:0}
+  .abrow{display:flex;gap:9px;flex-wrap:wrap;justify-content:center}
+  .ab{
+    min-height:44px;padding:9px 16px;border-radius:999px;
+    background:linear-gradient(180deg,#434348,#19191d);color:#f5e9c9;
+    font-size:13px;font-weight:900;letter-spacing:.1em;white-space:nowrap;
+    box-shadow:0 4px 0 #000,inset 0 1px 1px rgba(255,255,255,.4);touch-action:none}
+  .ab.start{background:linear-gradient(180deg,#8e2f3c,#5d1824);color:#ffeecf}
+  .ab:active{transform:translateY(3px);box-shadow:0 1px 0 #000}
+  .ab.music-on{background:linear-gradient(180deg,#e8c877,#b98f3e);color:#4a3208}
+  .speaker{display:grid;grid-template-columns:repeat(9,7px);gap:5px;opacity:.75}
+  .speaker i{width:7px;height:7px;border-radius:50%;background:#8a6c33;
+    box-shadow:inset 0 1.5px 2px rgba(0,0,0,.75),0 .5px 0 rgba(255,255,255,.6)}
+  .modelno{font-size:10px;font-weight:800;letter-spacing:.3em;color:#7d5f28}
+
+  /* ---------- game selector + info ---------- */
+  .selector{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;width:min(980px,97vw)}
+  .gcard{
+    min-height:64px;text-align:left;border-radius:16px;padding:11px 13px;
+    background:linear-gradient(165deg,rgba(255,255,255,.09),rgba(255,255,255,.03));
+    border:1.5px solid rgba(240,220,175,.22);color:#f3ead8;
+    display:flex;flex-direction:column;gap:2px;transition:border-color .15s,background .15s}
+  .gcard b{font-size:17px;letter-spacing:.04em}
+  .gcard small{font-size:11px;letter-spacing:.14em;color:#cdbd97;font-weight:700}
+  .gcard .yr{margin-top:3px;font-size:11px;color:#9fb6b4;letter-spacing:.06em}
+  .gcard.active{border-color:#e3c47c;background:linear-gradient(165deg,rgba(142,47,60,.75),rgba(93,24,36,.65));
+    box-shadow:0 8px 20px rgba(0,0,0,.4)}
+  .gcard.active small{color:#f0d9a8}
+  .info{width:min(980px,97vw);border-radius:16px;padding:13px 16px;
+    background:rgba(255,255,255,.05);border:1px solid rgba(240,220,175,.16);
+    display:flex;flex-wrap:wrap;gap:8px 22px;align-items:baseline}
+  .info .status{font-weight:900;font-size:16px;color:#f0d9a8}
+  .info p{margin:0;font-size:14px;line-height:1.65;color:#ddd2b8;flex:1;min-width:230px}
+  .info .keys{font-size:12px;color:#93aaa7;letter-spacing:.03em}
+  @media (max-width:640px){
+    .selector{grid-template-columns:repeat(2,1fr)}
+    .brand{display:none}
+    .toprow{padding:2px 14px 9px}
+    .speaker{display:none}
+    .modelno{display:none}
+    .gametitle{letter-spacing:.08em}
+    .controls{gap:6px;padding-left:0;padding-right:0}
+    .bigbtn{width:66px;height:66px;font-size:24px}
+    .centerctl{gap:7px}
+    .abrow{gap:7px}
+    .ab{min-height:40px;padding:7px 10px;font-size:11px}
+    .mini{min-width:46px;padding:6px 8px}
+  }
+  @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="shell" aria-label="八爪魚手提遊戲機外殼">
+    <div class="face">
+      <i class="screw tl"></i><i class="screw tr"></i><i class="screw bl"></i><i class="screw br"></i>
+      <div class="toprow">
+        <div class="brand">GAME &amp; WATCH<small>WIDE SCREEN</small></div>
+        <div class="gametitle" id="gameTitle">OCTOPUS <span class="zh">八爪魚</span></div>
+        <div class="minibtns">
+          <button class="mini" id="btnTime" aria-label="時鐘模式">TIME</button>
+          <button class="mini" id="btnSound" aria-label="開關音效">音效 ON</button>
+        </div>
+      </div>
+
+      <div class="bezel">
+        <div class="screen">
+          <canvas id="lcd" width="960" height="600" role="img" aria-label="遊戲畫面"></canvas>
+          <div class="glass"></div>
+        </div>
+      </div>
+
+      <div class="controls">
+        <div class="pad">
+          <button class="bigbtn" id="btnLeft" aria-label="向左">◀</button>
+          <span>LEFT</span>
+        </div>
+        <div class="centerctl">
+          <div class="abrow">
+            <button class="ab start" id="btnA">GAME A</button>
+            <button class="ab start" id="btnB">GAME B</button>
+            <button class="ab" id="btnPause">❚❚ 暫停</button>
+            <button class="ab music-on" id="btnMusic" aria-pressed="true">♪ 音樂 ON</button>
+          </div>
+          <div class="speaker" aria-hidden="true">
+            <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+            <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+          </div>
+          <div class="modelno" id="modelNo">OC-22 · 1981</div>
+        </div>
+        <div class="pad">
+          <button class="bigbtn" id="btnRight" aria-label="向右">▶</button>
+          <span>RIGHT</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <nav class="selector" id="selector" aria-label="選擇遊戲"></nav>
+
+  <div class="info">
+    <div class="status" id="status">揀隻遊戲，撳 GAME A 開始</div>
+    <p id="howto"></p>
+    <div class="keys">背景音樂預設開啟：四隻遊戲各有唔同主題曲，第一次撳任何掣就會開始播，切換遊戲自動換曲；撳「♪ 音樂」可以熄，音樂同音效分開開關　|　鍵盤：← → 移動 · 空格暫停 · 1–4 換遊戲　|　觸控：撳機身左右掣，或點畫面左右邊</div>
+  </div>
+</div>
+
+<script>
+"use strict";
+var cv = document.getElementById('lcd'), ctx = cv.getContext('2d');
+var W = 960, H = 600;
+var INK = '#26312b', INK2 = 'rgba(38,49,43,.16)';
+var reducedMQ = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
+function reducedMotion(){ return !!(reducedMQ && reducedMQ.matches); }
+/* Input updates state immediately and only schedules a redraw:
+   rapid left/right taps coalesce into one canvas repaint per frame
+   instead of each tap blocking on a full 960x600 scene redraw. */
+var drawQueued = false;
+function requestDraw(){
+  if(drawQueued) return;
+  drawQueued = true;
+  var done = false;
+  function run(){
+    if(done) return;
+    done = true; drawQueued = false; draw();
+  }
+  requestAnimationFrame(run);
+  setTimeout(run, 50); /* fallback if rAF is throttled by the webview */
+}
+
+var GAMES = {
+  octopus:   {title:'OCTOPUS', zh:'八爪魚', model:'OC-22 · 1981', track:'海洋冒險曲',
+    how:'撳 RIGHT 沿虛線路由左上角隻船爬落水、潛落海底，再行去右下角寶箱拎金袋（每攞一次計 1 分）；撳 LEFT 游返上船交貨。分數越高，八爪魚觸手郁得越快。右上角八爪魚四條長觸手會慢慢伸落嚟阻路，黃圈係警告、紅圈嗰格唔好企。俾捉住唔使返起點，失誤 3 次就完，攞夠 50 分會清除失誤。'},
+  parachute: {title:'PARACHUTE', zh:'跳傘', model:'PR-21 · 1981', track:'空中漫遊曲',
+    how:'直升機喺天上左右來回飛行，喺唔同位置放跳傘員落嚟；睇準佢哋飄向邊條線，左右移動小艇接住佢哋（每個 +1 分）。跌落海俾鯊魚食就失誤一次，3 次就完。'},
+  fire:      {title:'FIRE', zh:'救火', model:'FR-27 · 1981', track:'救火警報曲',
+    how:'大廈火燭，有人跳落嚟！左右移動彈床接住佢哋，逐格彈去右邊救護車（每彈一下 +1 分，成功上車再 +5 分）。跌落地就失誤一次。'},
+  ball:      {title:'BALL', zh:'拋波', model:'AC-01 · 1980', track:'彈跳雜耍曲',
+    how:'左右移動雙手接波再拋返上去（每接一下 +1 分）。波跌落地就失誤一次，3 次就完。GAME B 會同時拋 3 個波。'}
+};
+var ORDER = ['octopus','parachute','fire','ball'];
+
+var game = 'octopus', mode = 'idle'; /* idle | playing | paused | hit | over | clock */
+var diff = 'A', score = 0, misses = 0, soundOn = true;
+var hi = {octopus:0, parachute:0, fire:0, ball:0};
+var cleared50 = false;
+var lastMoveAt = 0, hitUntil = 0, flash = 0;
+
+/* ---------- audio: piezo beeps ---------- */
+var AC = null;
+function beep(freq, dur, delay, type){
+  if(!soundOn) return;
+  try{
+    if(!AC) AC = new (window.AudioContext || window.webkitAudioContext)();
+    if(AC.state === 'suspended') AC.resume();
+    var t = AC.currentTime + (delay || 0);
+    var o = AC.createOscillator(), g = AC.createGain();
+    o.type = type || 'square'; o.frequency.value = freq;
+    g.gain.setValueAtTime(0.045, t);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    o.connect(g); g.connect(AC.destination);
+    /* disconnect finished nodes: left connected, every move beep
+       would stay in the audio graph and pile up over a long game,
+       which is what made the controls feel laggier the longer
+       you played */
+    o.onended = function(){
+      try{ o.disconnect(); }catch(e){}
+      try{ g.disconnect(); }catch(e){}
+    };
+    o.start(t); o.stop(t + dur + 0.02);
+  }catch(e){}
+}
+function sfx(name){
+  if(name==='move') beep(740,.05);
+  else if(name==='catch'){ beep(1180,.07); beep(1560,.09,.06); }
+  else if(name==='grab'){ beep(980,.07); beep(1470,.1,.07); }
+  else if(name==='deliver'){ beep(880,.08); beep(1175,.08,.08); beep(1568,.14,.16); }
+  else if(name==='miss'){ beep(420,.16); beep(300,.2,.14); beep(190,.3,.3); }
+  else if(name==='start'){ beep(660,.08); beep(880,.08,.09); beep(1320,.12,.18); }
+  else if(name==='over'){ beep(520,.18); beep(415,.18,.18); beep(330,.32,.36); }
+  else if(name==='select'){ beep(1040,.06); beep(1560,.08,.05); }
+  else if(name==='click') beep(1250,.04);
+  else if(name==='pause'){ beep(880,.07); beep(659,.1,.07); }
+  else if(name==='warn'){ beep(1568,.06); beep(1568,.06,.09); }
+  else if(name==='bounce') beep(520,.06,0,'triangle');
+  else if(name==='splash'){ beep(300,.14,0,'triangle'); beep(180,.22,.1,'triangle'); }
+}
+
+/* ================= OCTOPUS ================= */
+/* route: boat top-left -> down the rope ladder -> dive to the seabed
+   -> along the bottom to the treasure chest bottom-right */
+var PATH = [
+  [212,56],[262,130],[250,184],[238,238],[234,292],[242,346],[268,396],
+  [312,434],[368,458],[428,468],[488,470],[548,468],[608,464],[668,460],
+  [724,458],[776,460]
+];
+var TENT = [ /* danger path index; rx/ry = arm root rel. to head centre,
+                cx/cy = absolute curve control point */
+  {node:8,  rx:-54, ry:62, cx:688, cy:362},
+  {node:10, rx:-30, ry:84, cx:742, cy:372},
+  {node:12, rx:2,   ry:92, cx:802, cy:382},
+  {node:14, rx:36,  ry:80, cx:852, cy:382}
+];
+var oct = null;
+function resetOctopus(){
+  oct = {pos:0, carrying:false, lastStep:1,
+    tents:[1,0,1,0].map(function(n){ return {len:n, hold:0}; })};
+}
+resetOctopus();
+
+function octopusMove(dir){
+  /* RIGHT walks the route toward the treasure (down, then along the
+     seabed); LEFT walks it back toward the boat. */
+  var np = oct.pos + dir;
+  if(np < 0 || np >= PATH.length){ beep(300,.05); return; }
+  oct.lastStep = dir;
+  oct.pos = np; sfx('move');
+  if(np === PATH.length-1 && !oct.carrying){
+    oct.carrying = true; addScore(1); sfx('grab');
+    setStatus('拎到金袋！游返上船交貨');
+  } else if(np === 0 && oct.carrying){
+    /* delivering scores nothing extra: one point per gold bag grabbed */
+    oct.carrying = false; sfx('deliver');
+    setStatus('交貨成功，再落去拎過！');
+  }
+  checkTentacleHit();
+}
+function tentacleDanger(i){ return oct.tents[i].len >= 3; }
+function checkTentacleHit(){
+  for(var i=0;i<TENT.length;i++){
+    if(tentacleDanger(i) && oct.pos === TENT[i].node){ doMiss('俾八爪魚捉住咗！'); return true; }
+  }
+  return false;
+}
+function octopusTick(){
+  for(var i=0;i<oct.tents.length;i++){
+    var t = oct.tents[i];
+    var near = Math.abs(oct.pos - TENT[i].node) <= 2;
+    if(t.len >= 3){
+      if(t.hold === 0 && Math.abs(oct.pos - TENT[i].node) <= 1) sfx('warn');
+      t.hold++;
+      if(t.hold >= 1){ t.len = 2; t.hold = 0; }
+    } else if(t.len === 0){
+      if(Math.random() < (diff==='B' ? .46 : .32)) t.len = 1;
+    } else {
+      /* arms still extend cautiously near the diver and often pull
+         back instead, but a touch more readily than before */
+      var p = near ? .22 : .38;
+      if(Math.random() < p) t.len++; else if(Math.random() < .38) t.len--;
+    }
+  }
+  checkTentacleHit();
+}
+
+/* ================= PARACHUTE ================= */
+var para = null;
+function resetPara(){ para = {lane:1, items:[], spawnIn:2, heliT:0}; }
+/* the helicopter patrols left/right across the top of the screen
+   (and bobs and banks as it goes); heliT only advances while the
+   parachute game is on screen and not paused */
+function heliPos(){
+  if(reducedMotion()) return {x:480, y:74, tilt:0};
+  var t = para.heliT;
+  return {x:480 + Math.sin(t/1400)*160,
+          y:74 + Math.sin(t/520)*3,
+          tilt:Math.cos(t/1400)*0.055};
+}
+resetPara();
+var LANES_X = [240, 480, 720];
+function paraTick(){
+  para.spawnIn--;
+  if(para.spawnIn <= 0){
+    para.spawnIn = diff==='B' ? 2 + (Math.random()<.5?0:1) : 3 + (Math.random()<.5?0:1);
+    if(para.items.length < 5)
+      para.items.push({lane:Math.floor(Math.random()*3), row:0, sway:Math.random()<.5?-1:1, dropX:heliPos().x});
+  }
+  var keep = [];
+  for(var i=0;i<para.items.length;i++){
+    var it = para.items[i]; it.row++;
+    if(it.row === 8){
+      if(it.lane === para.lane){ addScore(1); sfx('catch'); }
+      else { sfx('splash'); doMiss('跳傘員跌咗落海！'); }
+    } else if(it.row < 8) keep.push(it);
+  }
+  para.items = keep;
+}
+
+/* ================= FIRE ================= */
+var fire = null;
+function resetFire(){ fire = {lane:0, items:[], spawnIn:2}; }
+resetFire();
+function fireTick(){
+  fire.spawnIn--;
+  if(fire.spawnIn <= 0){
+    fire.spawnIn = diff==='B' ? 4 : 6;
+    if(fire.items.length < 4) fire.items.push({stage:0, row:0});
+  }
+  var keep = [];
+  for(var i=0;i<fire.items.length;i++){
+    var it = fire.items[i]; it.row++;
+    if(it.row >= 7){
+      if(fire.lane === it.stage){
+        addScore(1); sfx('bounce');
+        if(it.stage >= 2){ addScore(5); sfx('deliver'); setStatus('成功送上救護車 +5 分！'); }
+        else keep.push({stage:it.stage+1, row:2});
+      } else {
+        doMiss('有人跌咗落地！');
+      }
+    } else keep.push(it);
+  }
+  fire.items = keep;
+}
+
+/* ================= BALL ================= */
+var ball = null;
+function resetBall(){
+  ball = {lane:1, balls:[]};
+  var n = diff==='B' ? 3 : 2;
+  for(var i=0;i<n;i++) ball.balls.push({lane:i%3, row:1+i*2, dir:1});
+}
+resetBall();
+function ballTick(){
+  for(var i=0;i<ball.balls.length;i++){
+    var b = ball.balls[i];
+    b.row += b.dir;
+    if(b.dir < 0 && b.row <= 0){
+      b.row = 0; b.dir = 1;
+      b.lane = Math.max(0, Math.min(2, b.lane + (Math.random()<.5?-1:1) * (Math.random()<.65?1:0)));
+    } else if(b.dir > 0 && b.row >= 8){
+      if(ball.lane === b.lane){
+        addScore(1); sfx('catch'); b.row = 7; b.dir = -1;
+      } else {
+        doMiss('個波跌咗落地！');
+        b.lane = Math.floor(Math.random()*3); b.row = 0; b.dir = 1;
+      }
+    }
+  }
+}
+
+/* ================= core ================= */
+function addScore(n){
+  score += n;
+  if(score > hi[game]) hi[game] = score;
+  if(!cleared50 && score >= 50){
+    cleared50 = true; misses = 0;
+    setStatus('50 分！失誤清除，繼續加油');
+    sfx('deliver');
+  }
+}
+function doMiss(msg){
+  if(mode !== 'playing') return;
+  misses++; flash = 6; sfx('miss');
+  if(misses >= 3){
+    mode = 'over'; sfx('over');
+    setStatus('GAME OVER — 得分 ' + score + '，撳 GAME A 再嚟過');
+  } else {
+    mode = 'hit'; hitUntil = Date.now() + 1000;
+    setStatus(msg + '（仲有 ' + (3-misses) + ' 次機會）');
+    if(game==='octopus'){
+      /* caught, but the diver stays put (bag and all);
+         the arms pull right back to give a clear restart */
+      oct.tents.forEach(function(t){ t.len = 0; t.hold = 0; });
+    }
+  }
+}
+function startGame(d){
+  diff = d; score = 0; misses = 0; cleared50 = false; mode = 'playing';
+  resetOctopus(); resetPara(); resetFire(); resetBall();
+  tickAcc = 0;
+  sfx('start');
+  if(musicOn) restartMusic();
+  setStatus('GAME ' + d + ' 開始！用左右掣移動');
+  requestDraw();
+}
+function selectGame(g){
+  game = g; mode = 'idle'; score = 0; misses = 0;
+  resetOctopus(); resetPara(); resetFire(); resetBall();
+  document.getElementById('gameTitle').innerHTML =
+    GAMES[g].title + ' <span class="zh">' + GAMES[g].zh + '</span>';
+  document.getElementById('modelNo').textContent = GAMES[g].model;
+  document.getElementById('howto').textContent = GAMES[g].how;
+  var cards = document.querySelectorAll('.gcard');
+  cards.forEach(function(c){ c.classList.toggle('active', c.dataset.game === g); });
+  setStatus(GAMES[g].zh + ' — 撳 GAME A（慢）或 GAME B（快）開始' +
+            (musicOn ? '（♪ ' + GAMES[g].track + '）' : ''));
+  sfx('select');
+  if(musicOn) restartMusic(); /* auto-switch to this game's theme */
+  requestDraw();
+}
+function setStatus(t){ document.getElementById('status').textContent = t; }
+
+function move(dir){
+  if(mode === 'clock'){ mode = 'idle'; sfx('click'); requestDraw(); return; }
+  if(mode !== 'playing'){ sfx('click'); return; }
+  lastMoveAt = Date.now();
+  if(game==='octopus') octopusMove(dir);
+  else if(game==='parachute'){ para.lane = clampLane(para.lane+dir); sfx('move'); }
+  else if(game==='fire'){ fire.lane = clampLane(fire.lane+dir); sfx('move'); }
+  else if(game==='ball'){ ball.lane = clampLane(ball.lane+dir); sfx('move'); }
+  requestDraw();
+}
+function clampLane(v){ return Math.max(0, Math.min(2, v)); }
+
+function tickMs(){
+  if(game==='octopus'){
+    /* opening speed unchanged; every point scored (one per gold bag)
+       noticeably quickens the arms, up to a playable cap */
+    var ob = diff==='B' ? 600 : 760;
+    ob -= score * 30;
+    return Math.max(diff==='B' ? 270 : 340, ob);
+  }
+  var base = {parachute:440, fire:400, ball:330}[game];
+  if(diff==='B') base *= 0.72;
+  base -= Math.min(170, score * 3);
+  return Math.max(190, base);
+}
+var tickAcc = 0, lastT = Date.now();
+setInterval(function(){
+  var now = Date.now(), dt = now - lastT; lastT = now;
+  if(mode === 'hit' && now >= hitUntil){ mode = 'playing'; }
+  if(mode === 'playing'){
+    tickAcc += dt;
+    if(tickAcc >= tickMs()){
+      tickAcc = 0;
+      if(game==='octopus') octopusTick();
+      else if(game==='parachute') paraTick();
+      else if(game==='fire') fireTick();
+      else if(game==='ball') ballTick();
+    }
+  }
+  if(flash > 0) flash--;
+  if(game==='parachute' && mode!=='paused') para.heliT += dt;
+  requestDraw();
+}, 90);
+
+/* ================= drawing ================= */
+var gradCache = {};
+function lcdBg(top, bottom){
+  var k = top + '|' + bottom, g = gradCache[k];
+  if(!g){
+    g = ctx.createLinearGradient(0,0,0,H);
+    g.addColorStop(0, top); g.addColorStop(1, bottom);
+    gradCache[k] = g;
+  }
+  ctx.fillStyle = g; ctx.fillRect(0,0,W,H);
+}
+function hud(){
+  /* in Octopus the boat and the octopus own the top corners,
+     so the score sits in the sky between them */
+  var scoreX = game==='octopus' ? 306 : 26;
+  var gameX = game==='octopus' ? 656 : W-26;
+  ctx.fillStyle = INK;
+  ctx.font = '700 44px "Share Tech Mono",monospace';
+  ctx.textAlign = 'left'; ctx.fillText(String(score), scoreX, 58);
+  ctx.font = '700 21px "Share Tech Mono",monospace';
+  ctx.fillText('HI ' + hi[game], scoreX, 88);
+  ctx.textAlign = 'right';
+  ctx.font = '700 30px "Share Tech Mono",monospace';
+  if(mode==='playing' || mode==='hit' || mode==='paused')
+    ctx.fillText('GAME ' + diff, gameX, 58);
+  /* misses */
+  for(var i=0;i<misses;i++){
+    var x = gameX-26-i*44, y = 92;
+    ctx.strokeStyle = INK; ctx.lineWidth = 5; ctx.lineCap = 'round';
+    ctx.beginPath();
+    ctx.moveTo(x-11,y-11); ctx.lineTo(x+11,y+11);
+    ctx.moveTo(x+11,y-11); ctx.lineTo(x-11,y+11);
+    ctx.stroke();
+  }
+  if(mode==='idle'){
+    banner('撳 GAME A 開始');
+  } else if(mode==='paused'){
+    banner('❚❚ 暫停中');
+  } else if(mode==='over'){
+    banner('GAME OVER');
+  }
+}
+function banner(t){
+  ctx.save();
+  ctx.fillStyle = 'rgba(38,49,43,.88)';
+  var w = 430, h = 72, x = (W-w)/2, y = H - h - 26;
+  roundRect(x,y,w,h,16); ctx.fill();
+  ctx.fillStyle = '#dfe6d2'; ctx.textAlign = 'center';
+  ctx.font = '900 40px "PingFang TC","Microsoft JhengHei",sans-serif';
+  ctx.fillText(t, W/2, y + 49);
+  ctx.restore();
+}
+function roundRect(x,y,w,h,r){
+  ctx.beginPath();
+  ctx.moveTo(x+r,y); ctx.arcTo(x+w,y,x+w,y+h,r); ctx.arcTo(x+w,y+h,x,y+h,r);
+  ctx.arcTo(x,y+h,x,y,r); ctx.arcTo(x,y,x+w,y,r); ctx.closePath();
+}
+function person(x,y,s,pose){
+  ctx.save(); ctx.translate(x,y); ctx.scale(s,s);
+  ctx.fillStyle = INK; ctx.strokeStyle = INK; ctx.lineCap = 'round';
+  ctx.beginPath(); ctx.arc(0,-26,11,0,7); ctx.fill();           /* head */
+  ctx.lineWidth = 11;
+  ctx.beginPath(); ctx.moveTo(0,-14); ctx.lineTo(0,14); ctx.stroke(); /* body */
+  ctx.lineWidth = 8;
+  if(pose==='fall'){
+    ctx.beginPath(); ctx.moveTo(0,-8); ctx.lineTo(-20,-24);
+    ctx.moveTo(0,-8); ctx.lineTo(20,-24); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(0,14); ctx.lineTo(-14,34);
+    ctx.moveTo(0,14); ctx.lineTo(16,30); ctx.stroke();
+  } else if(pose==='juggle'){
+    ctx.beginPath(); ctx.moveTo(0,-8); ctx.lineTo(-26,-16);
+    ctx.moveTo(0,-8); ctx.lineTo(26,-16); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(0,14); ctx.lineTo(-13,38);
+    ctx.moveTo(0,14); ctx.lineTo(13,38); ctx.stroke();
+  } else {
+    ctx.beginPath(); ctx.moveTo(0,-8); ctx.lineTo(-18,6);
+    ctx.moveTo(0,-8); ctx.lineTo(18,6); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(0,14); ctx.lineTo(-12,36);
+    ctx.moveTo(0,14); ctx.lineTo(12,36); ctx.stroke();
+  }
+  ctx.restore();
+}
+/* tapered octopus arm along a quadratic curve, cream suckers running
+   along its inner (concave) edge. frac = how far extended (0..1) */
+var OCTO = '#d8401f', OCTO_DARK = '#9c2a12', OCTO_LIGHT = '#f06a35';
+var octoBodyGrad = null, octoMantleGrad = null;
+function tentacleArm(sx,sy,cx,cy,ex,ey,frac,w0){
+  var steps = 30, left = [], right = [], pts = [], i, t, mt;
+  for(i=0;i<=steps;i++){
+    t = frac * i / steps; mt = 1 - t;
+    var x = mt*mt*sx + 2*mt*t*cx + t*t*ex;
+    var y = mt*mt*sy + 2*mt*t*cy + t*t*ey;
+    var dx = 2*mt*(cx-sx) + 2*t*(ex-cx);
+    var dy = 2*mt*(cy-sy) + 2*t*(ey-cy);
+    var dl = Math.sqrt(dx*dx + dy*dy) || 1;
+    var w = (w0 * (1 - t*0.82) + 2.5) / 2;
+    /* unit normal, flipped to face the inside of the bend */
+    var nx = -dy/dl, ny = dx/dl;
+    if(nx*(cx-x) + ny*(cy-y) < 0){ nx = -nx; ny = -ny; }
+    pts.push({x:x, y:y, w:w, t:t, nx:nx, ny:ny});
+    left.push([x - dy/dl*w, y + dx/dl*w]);
+    right.push([x + dy/dl*w, y - dx/dl*w]);
+  }
+  ctx.fillStyle = OCTO;
+  ctx.strokeStyle = OCTO_DARK; ctx.lineWidth = 3; ctx.lineJoin = 'round';
+  ctx.beginPath();
+  ctx.moveTo(left[0][0], left[0][1]);
+  for(i=1;i<left.length;i++) ctx.lineTo(left[i][0], left[i][1]);
+  for(i=right.length-1;i>=0;i--) ctx.lineTo(right[i][0], right[i][1]);
+  ctx.closePath(); ctx.fill(); ctx.stroke();
+  var tip = pts[pts.length-1];
+  ctx.beginPath(); ctx.arc(tip.x, tip.y, tip.w, 0, 7); ctx.fill();
+  /* a soft lighter sheen down the outer edge */
+  ctx.strokeStyle = 'rgba(255,150,90,.5)'; ctx.lineWidth = 4; ctx.lineCap = 'round';
+  ctx.beginPath();
+  for(i=2;i<pts.length-2;i++){
+    var q = pts[i], ox2 = q.x - q.nx*q.w*0.55, oy2 = q.y - q.ny*q.w*0.55;
+    if(i===2) ctx.moveTo(ox2,oy2); else ctx.lineTo(ox2,oy2);
+  }
+  ctx.stroke();
+  /* cream suckers along the inner edge, shrinking toward the tip */
+  for(i=3;i<pts.length-1;i+=2){
+    var p = pts[i], r = Math.max(2.2, p.w*0.4);
+    var sx2 = p.x + p.nx*p.w*0.48, sy2 = p.y + p.ny*p.w*0.48;
+    ctx.fillStyle = '#f7e8c3';
+    ctx.beginPath(); ctx.arc(sx2, sy2, r, 0, 7); ctx.fill();
+    ctx.fillStyle = 'rgba(156,42,18,.75)';
+    ctx.beginPath(); ctx.arc(sx2, sy2, r*0.4, 0, 7); ctx.fill();
+  }
+}
+
+/* classic deep-sea diver: iron helmet with faceplate, corselet collar,
+   oxygen tank on the back with hose, weighted boots. Faces +x. */
+function diver(x,y,carrying,angle,flip,scale){
+  ctx.save(); ctx.translate(x,y); ctx.rotate(angle);
+  if(flip) ctx.scale(-1,1);
+  ctx.scale(scale,scale);
+  ctx.fillStyle = INK; ctx.strokeStyle = INK; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+
+  /* air hose looping from tank up to helmet */
+  ctx.lineWidth = 6;
+  ctx.beginPath(); ctx.moveTo(-24,-30);
+  ctx.quadraticCurveTo(2,-52, 26,-34); ctx.stroke();
+  /* oxygen tank on the back */
+  ctx.save(); ctx.translate(-8,-24); ctx.rotate(0.16);
+  roundRect(-34,-11,68,22,11); ctx.fill();
+  ctx.fillStyle = '#c9d2bd';
+  ctx.fillRect(-22,-11,7,22); ctx.fillRect(8,-11,7,22);
+  ctx.fillStyle = INK;
+  ctx.fillRect(32,-4,9,8); /* valve */
+  ctx.restore();
+
+  /* legs in a kicking pose + chunky weighted boots */
+  ctx.lineWidth = 15;
+  ctx.beginPath(); ctx.moveTo(-16,12); ctx.lineTo(-42,24); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(-16,12); ctx.lineTo(-38,-2); ctx.stroke();
+  ctx.lineWidth = 11;
+  ctx.beginPath(); ctx.moveTo(-42,24); ctx.lineTo(-60,32); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(-38,-2); ctx.lineTo(-56,-12); ctx.stroke();
+  [[-60,32],[-56,-12]].forEach(function(b){
+    ctx.beginPath();
+    ctx.moveTo(b[0]+4,b[1]-9); ctx.lineTo(b[0]-16,b[1]-6);
+    ctx.lineTo(b[0]-18,b[1]+7); ctx.lineTo(b[0]+6,b[1]+9);
+    ctx.closePath(); ctx.fill();
+    ctx.fillStyle = '#c9d2bd'; ctx.fillRect(b[0]-18,b[1]+3,24,4);
+    ctx.fillStyle = INK;
+  });
+
+  /* suit torso */
+  ctx.beginPath();
+  ctx.moveTo(26,-8); ctx.quadraticCurveTo(30,16,8,22);
+  ctx.lineTo(-20,20); ctx.quadraticCurveTo(-30,2,-18,-10);
+  ctx.quadraticCurveTo(4,-18,26,-8);
+  ctx.closePath(); ctx.fill();
+  /* chest plate + belt */
+  ctx.fillStyle = '#c9d2bd';
+  roundRect(-2,-4,20,15,4); ctx.fill();
+  ctx.fillRect(-20,15,34,6);
+  ctx.fillStyle = INK;
+  ctx.beginPath(); ctx.arc(8,3,4,0,7); ctx.fill();
+
+  /* back arm */
+  ctx.lineWidth = 11;
+  ctx.beginPath(); ctx.moveTo(14,8); ctx.quadraticCurveTo(2,28,-14,32); ctx.stroke();
+  ctx.beginPath(); ctx.arc(-16,33,7,0,7); ctx.fill();
+
+  /* corselet collar plate under the helmet */
+  ctx.beginPath();
+  ctx.moveTo(10,16); ctx.lineTo(52,16); ctx.lineTo(44,28); ctx.lineTo(18,28);
+  ctx.closePath(); ctx.fill();
+  ctx.fillStyle = '#c9d2bd';
+  [20,31,42].forEach(function(bx){
+    ctx.beginPath(); ctx.arc(bx,22,2.6,0,7); ctx.fill();
+  });
+  ctx.fillStyle = INK;
+
+  /* iron helmet dome */
+  ctx.beginPath(); ctx.arc(32,-12,26,0,7); ctx.fill();
+  /* top handle + exhaust valve */
+  ctx.lineWidth = 5;
+  ctx.beginPath(); ctx.arc(30,-36,9,Math.PI,0); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(14,-30); ctx.lineTo(6,-40); ctx.stroke();
+  ctx.beginPath(); ctx.arc(5,-41,4.5,0,7); ctx.fill();
+  /* front faceplate porthole with grille */
+  ctx.fillStyle = '#dfe6d2';
+  ctx.beginPath(); ctx.arc(44,-12,15,0,7); ctx.fill();
+  ctx.strokeStyle = INK; ctx.lineWidth = 4;
+  ctx.beginPath(); ctx.arc(44,-12,15,0,7); ctx.stroke();
+  ctx.lineWidth = 3.4;
+  ctx.beginPath();
+  ctx.moveTo(44,-27); ctx.lineTo(44,3);
+  ctx.moveTo(29,-12); ctx.lineTo(59,-12);
+  ctx.stroke();
+  /* bolts around the faceplate rim */
+  ctx.fillStyle = INK;
+  for(var i=0;i<8;i++){
+    var a = i*Math.PI/4 + 0.39;
+    ctx.beginPath();
+    ctx.arc(44+Math.cos(a)*19, -12+Math.sin(a)*19, 2.6, 0, 7); ctx.fill();
+  }
+  /* side porthole */
+  ctx.fillStyle = '#dfe6d2';
+  ctx.beginPath(); ctx.arc(24,-20,7.5,0,7); ctx.fill();
+  ctx.strokeStyle = INK; ctx.lineWidth = 3;
+  ctx.beginPath(); ctx.arc(24,-20,7.5,0,7); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(24,-27); ctx.lineTo(24,-13); ctx.stroke();
+
+  /* front arm reaching ahead */
+  ctx.strokeStyle = INK; ctx.lineWidth = 11;
+  ctx.beginPath(); ctx.moveTo(20,10); ctx.quadraticCurveTo(40,22,52,18); ctx.stroke();
+  ctx.fillStyle = INK;
+  ctx.beginPath(); ctx.arc(54,18,7.5,0,7); ctx.fill();
+
+  if(carrying){
+    /* sack of gold in the front hand */
+    ctx.beginPath(); ctx.arc(62,36,16,0,7); ctx.fill();
+    ctx.beginPath();
+    ctx.moveTo(52,24); ctx.lineTo(56,12); ctx.lineTo(66,12); ctx.lineTo(70,24);
+    ctx.closePath(); ctx.fill();
+    ctx.fillStyle = '#dfe6d2'; ctx.font = '900 19px sans-serif';
+    ctx.textAlign = 'center'; ctx.fillText('$',62,43);
+  }
+  ctx.restore();
+}
+
+function drawOctopus(){
+  var now = Date.now();
+  var sway = reducedMotion() ? 0 : Math.sin(now/850);
+  /* sky above the surface, sea below */
+  lcdBg('#9db8a8','#7e9c8c');
+  ctx.fillStyle = '#ccd6bf'; ctx.fillRect(0,0,W,118);
+  ctx.strokeStyle = 'rgba(56,96,104,.65)'; ctx.lineWidth = 5; ctx.lineCap = 'round';
+  ctx.beginPath();
+  for(var x=0;x<=W;x+=24){
+    var wy = 118 + Math.sin(x/46 + now/1400)*4;
+    if(x===0) ctx.moveTo(x,wy); else ctx.lineTo(x,wy);
+  }
+  ctx.stroke();
+  /* gulls */
+  ctx.strokeStyle = 'rgba(38,49,43,.55)'; ctx.lineWidth = 3.4;
+  [[392,74],[468,56],[540,82]].forEach(function(g){
+    ctx.beginPath(); ctx.arc(g[0]-11,g[1],11,Math.PI*1.15,Math.PI*1.85); ctx.stroke();
+    ctx.beginPath(); ctx.arc(g[0]+11,g[1],11,Math.PI*1.15,Math.PI*1.85); ctx.stroke();
+  });
+  /* seabed */
+  ctx.fillStyle = 'rgba(196,170,110,.55)';
+  ctx.beginPath(); ctx.moveTo(0,522);
+  for(x=0;x<=W;x+=60) ctx.lineTo(x, 522 + Math.sin(x/85)*9);
+  ctx.lineTo(W,H); ctx.lineTo(0,H); ctx.closePath(); ctx.fill();
+  /* seaweed, coral, starfish, shells */
+  ctx.strokeStyle = 'rgba(46,104,74,.65)'; ctx.lineWidth = 8;
+  [[58,548],[104,556],[330,552],[560,556]].forEach(function(p){
+    ctx.beginPath(); ctx.moveTo(p[0],p[1]);
+    ctx.quadraticCurveTo(p[0]-18,p[1]-52,p[0]+6,p[1]-98); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(p[0]+22,p[1]);
+    ctx.quadraticCurveTo(p[0]+36,p[1]-38,p[0]+16,p[1]-72); ctx.stroke();
+  });
+  ctx.strokeStyle = 'rgba(176,96,80,.7)'; ctx.lineWidth = 9;
+  ctx.beginPath(); ctx.moveTo(150,556); ctx.lineTo(150,508);
+  ctx.moveTo(150,528); ctx.lineTo(124,500); ctx.moveTo(150,518); ctx.lineTo(178,492);
+  ctx.stroke();
+  ctx.fillStyle = 'rgba(176,120,70,.75)';
+  ctx.save(); ctx.translate(452,556); ctx.rotate(0.4);
+  ctx.beginPath();
+  for(var si=0;si<10;si++){
+    var sa = si*Math.PI/5 - Math.PI/2, sr = si%2 ? 9 : 21;
+    if(si===0) ctx.moveTo(Math.cos(sa)*sr, Math.sin(sa)*sr);
+    else ctx.lineTo(Math.cos(sa)*sr, Math.sin(sa)*sr);
+  }
+  ctx.closePath(); ctx.fill(); ctx.restore();
+  /* bubbles + fish */
+  ctx.strokeStyle = 'rgba(240,248,240,.7)'; ctx.lineWidth = 3;
+  [[300,300,8],[326,256,5.5],[352,214,7],[640,250,6],[612,206,4.5]].forEach(function(b){
+    ctx.beginPath(); ctx.arc(b[0], b[1] + sway*5, b[2], 0, 7); ctx.stroke();
+  });
+  ctx.fillStyle = 'rgba(70,110,118,.55)';
+  [[420,190,1],[486,150,1],[180,420,-1]].forEach(function(f){
+    ctx.save(); ctx.translate(f[0] + sway*10*f[2], f[1]); ctx.scale(f[2],1);
+    ctx.beginPath(); ctx.ellipse(0,0,27,11,0,0,7); ctx.fill();
+    ctx.beginPath(); ctx.moveTo(-25,0); ctx.lineTo(-44,-13); ctx.lineTo(-44,13);
+    ctx.closePath(); ctx.fill();
+    ctx.restore();
+  });
+  /* dotted route: down from the boat, along the seabed to the chest */
+  ctx.fillStyle = INK2;
+  PATH.forEach(function(p,i){
+    if(i===0) return;
+    ctx.beginPath(); ctx.arc(p[0],p[1],7,0,7); ctx.fill();
+  });
+
+  /* ---------- boat, top-left ---------- */
+  ctx.fillStyle = INK;
+  ctx.beginPath(); /* hull with pointed bow */
+  ctx.moveTo(44,100); ctx.lineTo(248,100);
+  ctx.quadraticCurveTo(282,108,268,126);
+  ctx.quadraticCurveTo(240,146,196,148);
+  ctx.lineTo(84,148); ctx.quadraticCurveTo(50,140,44,100);
+  ctx.closePath(); ctx.fill();
+  ctx.fillStyle = '#c9d2bd'; ctx.fillRect(48,108,214,6);
+  ctx.font = '900 19px "PingFang TC","Microsoft JhengHei",sans-serif';
+  ctx.textAlign = 'center'; ctx.fillText('寶藏號', 140, 136);
+  [206,232].forEach(function(px){
+    ctx.beginPath(); ctx.arc(px,132,7,0,7); ctx.fill();
+    ctx.fillStyle = INK; ctx.beginPath(); ctx.arc(px,132,3.4,0,7); ctx.fill();
+    ctx.fillStyle = '#c9d2bd';
+  });
+  ctx.fillStyle = INK;
+  roundRect(78,60,74,42,7); ctx.fill();          /* cabin */
+  ctx.fillRect(70,52,90,11);                      /* cabin roof */
+  ctx.fillStyle = '#c9d2bd'; ctx.fillRect(90,70,22,20); ctx.fillRect(120,70,22,20);
+  ctx.fillStyle = INK;
+  ctx.fillRect(160,66,13,34);                     /* chimney */
+  ctx.fillRect(156,60,21,9);
+  ctx.fillRect(58,34,6,66);                       /* mast */
+  ctx.beginPath(); ctx.moveTo(64,34); ctx.lineTo(98,44); ctx.lineTo(64,55);
+  ctx.closePath(); ctx.fill();                    /* flag */
+  /* life ring on the cabin */
+  ctx.strokeStyle = INK; ctx.lineWidth = 7;
+  ctx.beginPath(); ctx.arc(196,82,13,0,7); ctx.stroke();
+  ctx.strokeStyle = '#c9d2bd'; ctx.lineWidth = 7;
+  [0.6,2.2,3.8,5.4].forEach(function(a){
+    ctx.beginPath(); ctx.arc(196,82,13,a,a+0.55); ctx.stroke();
+  });
+  /* rope ladder down the bow into the sea */
+  ctx.strokeStyle = INK; ctx.lineWidth = 4;
+  ctx.beginPath(); ctx.moveTo(252,102); ctx.lineTo(254,168);
+  ctx.moveTo(272,106); ctx.lineTo(274,168); ctx.stroke();
+  ctx.lineWidth = 4.4;
+  [118,134,150,164].forEach(function(ly){
+    ctx.beginPath(); ctx.moveTo(252,ly); ctx.lineTo(274,ly+2); ctx.stroke();
+  });
+
+  /* ---------- treasure chest, bottom-right under the octopus ---------- */
+  ctx.fillStyle = INK;
+  roundRect(796,462,124,56,9); ctx.fill();
+  ctx.beginPath(); ctx.ellipse(858,462,62,36,0,Math.PI,0); ctx.fill();
+  ctx.fillStyle = '#c9d2bd';
+  ctx.fillRect(796,462,124,7); ctx.fillRect(850,430,16,60);
+  ctx.fillStyle = INK;
+  ctx.beginPath(); ctx.arc(858,488,10,0,7); ctx.fill();
+  ctx.fillStyle = '#c9d2bd'; ctx.beginPath(); ctx.arc(858,486,3.6,0,7); ctx.fill();
+  /* a heap of big gold coins overflowing the chest and spilling
+     onto the sand in front of it */
+  function goldCoin(cx,cy,r){
+    ctx.fillStyle = '#e6b13e'; ctx.strokeStyle = INK; ctx.lineWidth = 3.5;
+    ctx.beginPath(); ctx.arc(cx,cy,r,0,7); ctx.fill(); ctx.stroke();
+    ctx.strokeStyle = 'rgba(122,78,10,.85)'; ctx.lineWidth = 2.6;
+    ctx.beginPath(); ctx.arc(cx,cy,r*0.68,0,7); ctx.stroke();
+    ctx.fillStyle = '#7a4e0a';
+    ctx.font = '900 ' + Math.round(r*1.05) + 'px sans-serif';
+    ctx.textAlign = 'center'; ctx.fillText('$',cx,cy+r*0.38);
+    ctx.fillStyle = 'rgba(255,244,200,.95)';
+    ctx.beginPath(); ctx.arc(cx-r*0.38,cy-r*0.42,r*0.16,0,7); ctx.fill();
+  }
+  ctx.fillStyle = 'rgba(230,177,62,.30)';
+  ctx.beginPath(); ctx.ellipse(858,516,98,34,0,0,7); ctx.fill();
+  /* coins bursting out along the lid seam */
+  [[812,460,15],[845,452,16],[878,452,16],[908,460,15]].forEach(function(c){
+    goldCoin(c[0],c[1],c[2]);
+  });
+  /* stacked and spilled coins in front of the chest */
+  [[772,486,14],[930,488,14],
+   [784,508,17],[846,512,18],[912,510,17],
+   [760,530,14],[812,526,19],[880,528,19],[936,528,15]].forEach(function(c){
+    goldCoin(c[0],c[1],c[2]);
+  });
+  /* sparkles on the gold */
+  ctx.fillStyle = '#ffe9a8'; ctx.strokeStyle = 'rgba(122,78,10,.8)'; ctx.lineWidth = 1.6;
+  [[798,472],[924,466],[864,442]].forEach(function(sp){
+    ctx.beginPath();
+    ctx.moveTo(sp[0],sp[1]-13); ctx.quadraticCurveTo(sp[0],sp[1],sp[0]+13,sp[1]);
+    ctx.quadraticCurveTo(sp[0],sp[1],sp[0],sp[1]+13);
+    ctx.quadraticCurveTo(sp[0],sp[1],sp[0]-13,sp[1]);
+    ctx.quadraticCurveTo(sp[0],sp[1],sp[0],sp[1]-13);
+    ctx.closePath(); ctx.fill(); ctx.stroke();
+  });
+
+  /* ---------- octopus, top-right ----------
+     Original drawing from general octopus form: red-orange body, a
+     long oval mantle leaning to one side, one eye in profile, and
+     streamlined arms spreading out then drooping down. */
+  var ox = 800, oy = 142 + sway*4;
+  /* four decorative arms sweeping outward with upturned tips
+     (with the four long arms below: eight in all) */
+  var deco = [
+    {rx:-48, ry:16,  cx:-168,cy:-34, ex:-196,ey:26,  w:34},  /* left sweep, tip flicks up */
+    {rx:44,  ry:-6,  cx:128, cy:-30, ex:138, ey:34,  w:30},  /* right sweep, tip flicks up */
+    {rx:54,  ry:42,  cx:140, cy:96,  ex:96,  ey:152, w:34},  /* right droop */
+    {rx:44,  ry:74,  cx:126, cy:168, ex:52,  ey:212, w:34}   /* bottom-right droop */
+  ];
+  deco.forEach(function(a,i){
+    tentacleArm(ox+a.rx, oy+a.ry, ox+a.cx, oy+a.cy,
+                ox+a.ex + Math.sin(now/700 + i*1.7)*7*(sway?1:0), oy+a.ey, 1, a.w);
+  });
+  /* four long arms reaching down to block the seabed route */
+  for(var i=0;i<TENT.length;i++){
+    var t = oct.tents[i], node = PATH[TENT[i].node];
+    var frac = [0.3,0.55,0.8,1][t.len];
+    tentacleArm(ox + TENT[i].rx, oy + TENT[i].ry,
+                TENT[i].cx, TENT[i].cy + sway*4,
+                node[0], node[1], frac, 38);
+    if(t.len===3){
+      ctx.strokeStyle = 'rgba(140,35,45,.9)'; ctx.lineWidth = 5;
+      ctx.beginPath(); ctx.arc(node[0],node[1],31,0,7); ctx.stroke();
+    } else if(t.len===2){
+      /* warning: this arm may reach the route next */
+      ctx.strokeStyle = 'rgba(176,116,24,.85)'; ctx.lineWidth = 4;
+      ctx.setLineDash([8,7]);
+      ctx.beginPath(); ctx.arc(node[0],node[1],31,0,7); ctx.stroke();
+      ctx.setLineDash([]);
+    }
+  }
+  /* body trunk under the mantle, widening into the skirt the arms
+     emerge from */
+  if(!octoBodyGrad){
+    octoBodyGrad = ctx.createLinearGradient(740, 142, 870, 232);
+    octoBodyGrad.addColorStop(0, OCTO_LIGHT);
+    octoBodyGrad.addColorStop(0.55, OCTO);
+    octoBodyGrad.addColorStop(1, OCTO_DARK);
+  }
+  var bodyGrad = octoBodyGrad;
+  ctx.fillStyle = bodyGrad;
+  ctx.strokeStyle = OCTO_DARK; ctx.lineWidth = 3.5; ctx.lineJoin = 'round';
+  ctx.beginPath();
+  ctx.moveTo(ox-52, oy+6);
+  ctx.quadraticCurveTo(ox-64, oy+52, ox-56, oy+84);
+  ctx.quadraticCurveTo(ox-38, oy+64, ox-22, oy+88);
+  ctx.quadraticCurveTo(ox-4,  oy+66, ox+12, oy+90);
+  ctx.quadraticCurveTo(ox+30, oy+66, ox+46, oy+86);
+  ctx.quadraticCurveTo(ox+62, oy+52, ox+54, oy+2);
+  ctx.quadraticCurveTo(ox+6,  oy-22, ox-52, oy+6);
+  ctx.closePath(); ctx.fill(); ctx.stroke();
+  /* mantle: a long oval leaning to the right, never a round ball —
+     lit from the upper left, deepening to dark red at the lower right */
+  if(!octoMantleGrad){
+    octoMantleGrad = ctx.createLinearGradient(770, 22, 880, 182);
+    octoMantleGrad.addColorStop(0, '#f4733c');
+    octoMantleGrad.addColorStop(0.45, OCTO);
+    octoMantleGrad.addColorStop(1, OCTO_DARK);
+  }
+  var mantleGrad = octoMantleGrad;
+  ctx.fillStyle = mantleGrad;
+  ctx.beginPath();
+  ctx.ellipse(ox+16, oy-40, 57, 95, 0.42, 0, 7);
+  ctx.fill(); ctx.stroke();
+  /* glossy highlight running down the lit side of the mantle */
+  ctx.save();
+  ctx.beginPath();
+  ctx.ellipse(ox+16, oy-40, 57, 95, 0.42, 0, 7);
+  ctx.clip();
+  ctx.fillStyle = 'rgba(255,196,140,.55)';
+  ctx.beginPath();
+  ctx.ellipse(ox-8, oy-72, 20, 52, 0.42, 0, 7);
+  ctx.fill();
+  ctx.fillStyle = 'rgba(255,230,190,.5)';
+  ctx.beginPath();
+  ctx.ellipse(ox-14, oy-88, 9, 26, 0.42, 0, 7);
+  ctx.fill();
+  /* faint darker freckles on the shaded side */
+  ctx.fillStyle = 'rgba(120,30,10,.35)';
+  [[52,-84,5],[66,-48,6],[58,-14,4],[38,-104,4]].forEach(function(s){
+    ctx.beginPath(); ctx.arc(ox+s[0], oy+s[1], s[2], 0, 7); ctx.fill();
+  });
+  ctx.restore();
+  /* small siphon bump on the left of the head */
+  ctx.fillStyle = OCTO;
+  ctx.strokeStyle = OCTO_DARK; ctx.lineWidth = 3;
+  ctx.beginPath();
+  ctx.ellipse(ox-52, oy+22, 13, 17, 0.35, 0, 7);
+  ctx.fill(); ctx.stroke();
+  /* one prominent eye in profile at the base of the mantle,
+     pupil tracking the diver */
+  var dp0 = PATH[oct.pos];
+  var lookX = Math.max(-4, Math.min(4, (dp0[0]-ox)/90));
+  var lookY = Math.max(-2, Math.min(4, (dp0[1]-oy)/90));
+  var eyeX = ox-24, eyeY = oy+30;
+  ctx.fillStyle = '#f2c14e';                     /* golden eye ring */
+  ctx.strokeStyle = OCTO_DARK; ctx.lineWidth = 3.5;
+  ctx.beginPath(); ctx.arc(eyeX, eyeY, 17, 0, 7); ctx.fill(); ctx.stroke();
+  ctx.fillStyle = '#1d1410';                     /* dark pupil */
+  ctx.beginPath(); ctx.arc(eyeX+lookX, eyeY+lookY, 10.5, 0, 7); ctx.fill();
+  ctx.fillStyle = '#fff6e0';                     /* catchlight */
+  ctx.beginPath(); ctx.arc(eyeX+lookX-3.5, eyeY+lookY-4, 3.4, 0, 7); ctx.fill();
+  /* curved eyelid line above the eye */
+  ctx.strokeStyle = OCTO_DARK; ctx.lineWidth = 4; ctx.lineCap = 'round';
+  ctx.beginPath(); ctx.arc(eyeX, eyeY-2, 21, Math.PI*1.18, Math.PI*1.82); ctx.stroke();
+
+  /* ---------- diver ---------- */
+  var dp = PATH[oct.pos];
+  if(!(flash>0 && flash%2===0)){
+    if(oct.pos === 0){
+      /* standing on deck in full kit, ready to climb down */
+      diver(dp[0], dp[1], oct.carrying, -Math.PI/2, false, 0.78);
+    } else {
+      var prev = PATH[oct.pos - oct.lastStep] || dp;
+      var vx = dp[0]-prev[0], vy = dp[1]-prev[1];
+      var angle, flip = oct.lastStep < 0;
+      if(!flip) angle = Math.atan2(vy, vx);
+      else angle = Math.atan2(-vy, -vx);
+      angle = Math.max(-1.15, Math.min(1.15, angle));
+      diver(dp[0], dp[1], oct.carrying, angle, flip, 0.92);
+      /* bubbles rising from the helmet valve */
+      ctx.strokeStyle = 'rgba(240,248,240,.8)'; ctx.lineWidth = 2.6;
+      for(var bi=0;bi<3;bi++){
+        var bt = ((now/620) + bi/3) % 1;
+        ctx.beginPath();
+        ctx.arc(dp[0] + (flip?-30:30) + Math.sin(bt*9+bi)*5,
+                dp[1] - 34 - bt*54, 3.5 + bt*4.5, 0, 7);
+        ctx.stroke();
+      }
+    }
+  }
+}
+
+
+/* rescue helicopter in profile, nose to the left: bubble cockpit,
+   cabin windows, red stripe and rescue cross, tapered tail boom
+   with a spinning tail rotor, blurred main rotor, skids and a
+   blinking beacon. It patrols across the top of the screen,
+   bobbing and banking as it goes. */
+function drawHeli(){
+  var h = heliPos(), t = para.heliT;
+  var RED = '#b23a2e', GLASS = '#d7e4d2';
+  ctx.save();
+  ctx.translate(h.x, h.y);
+  ctx.rotate(h.tilt);
+  ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+
+  /* tail boom, tapering away from the cabin */
+  ctx.fillStyle = INK;
+  ctx.beginPath();
+  ctx.moveTo(18,-14); ctx.lineTo(150,-20); ctx.lineTo(156,-8);
+  ctx.lineTo(30,12); ctx.closePath(); ctx.fill();
+  ctx.strokeStyle = RED; ctx.lineWidth = 5;
+  ctx.beginPath(); ctx.moveTo(34,-6); ctx.lineTo(148,-13); ctx.stroke();
+  /* horizontal stabiliser */
+  ctx.fillStyle = INK;
+  ctx.beginPath(); ctx.ellipse(128,4,26,6,-0.12,0,7); ctx.fill();
+  /* tail fin with a red tip */
+  ctx.beginPath();
+  ctx.moveTo(144,10); ctx.lineTo(160,-38); ctx.lineTo(180,-40);
+  ctx.lineTo(174,18); ctx.closePath(); ctx.fill();
+  ctx.fillStyle = RED;
+  ctx.beginPath();
+  ctx.moveTo(156,-26); ctx.lineTo(160,-38); ctx.lineTo(180,-40);
+  ctx.lineTo(178,-27); ctx.closePath(); ctx.fill();
+  /* spinning tail rotor */
+  var ta = t / 55;
+  ctx.strokeStyle = INK; ctx.lineWidth = 5;
+  for(var i=0;i<3;i++){
+    var a = ta + i * Math.PI * 2 / 3;
+    ctx.beginPath();
+    ctx.moveTo(166 - Math.cos(a)*21, -8 - Math.sin(a)*21);
+    ctx.lineTo(166 + Math.cos(a)*21, -8 + Math.sin(a)*21);
+    ctx.stroke();
+  }
+  ctx.fillStyle = GLASS;
+  ctx.beginPath(); ctx.arc(166,-8,5,0,7); ctx.fill();
+
+  /* cabin body */
+  function bodyPath(){
+    ctx.beginPath();
+    ctx.moveTo(-88,8);
+    ctx.quadraticCurveTo(-92,-26,-52,-38);
+    ctx.quadraticCurveTo(8,-50,44,-32);
+    ctx.quadraticCurveTo(74,-16,68,12);
+    ctx.quadraticCurveTo(60,36,16,42);
+    ctx.lineTo(-40,42);
+    ctx.quadraticCurveTo(-80,36,-88,8);
+    ctx.closePath();
+  }
+  ctx.fillStyle = INK;
+  bodyPath(); ctx.fill();
+  /* red cheatline + pale belly, clipped to the cabin */
+  ctx.save();
+  bodyPath(); ctx.clip();
+  ctx.fillStyle = RED; ctx.fillRect(-92,6,168,13);
+  ctx.fillStyle = 'rgba(215,228,210,.28)'; ctx.fillRect(-92,30,168,14);
+  ctx.restore();
+  /* bubble cockpit with frame mullions */
+  ctx.fillStyle = GLASS;
+  ctx.beginPath(); ctx.ellipse(-54,-13,30,24,-0.18,0,7); ctx.fill();
+  ctx.strokeStyle = INK; ctx.lineWidth = 4;
+  ctx.beginPath(); ctx.ellipse(-54,-13,30,24,-0.18,0,7); ctx.stroke();
+  ctx.lineWidth = 3.4;
+  ctx.beginPath();
+  ctx.moveTo(-66,-35); ctx.quadraticCurveTo(-58,-12,-64,10);
+  ctx.moveTo(-84,-14); ctx.quadraticCurveTo(-54,-6,-26,-16);
+  ctx.stroke();
+  /* cabin windows + door outline */
+  ctx.fillStyle = GLASS;
+  roundRect(-14,-30,27,23,6); ctx.fill();
+  roundRect(20,-27,23,21,6); ctx.fill();
+  ctx.strokeStyle = 'rgba(215,228,210,.65)'; ctx.lineWidth = 3;
+  roundRect(-18,-35,66,72,9); ctx.stroke();
+  /* rescue cross roundel on the rear cabin */
+  ctx.fillStyle = '#f2ecd8';
+  ctx.beginPath(); ctx.arc(52,26,13,0,7); ctx.fill();
+  ctx.fillStyle = RED;
+  ctx.fillRect(48.5,17,7,18); ctx.fillRect(43,22.5,18,7);
+  /* lettering along the boom */
+  ctx.fillStyle = GLASS;
+  ctx.font = '900 14px "Archivo",sans-serif';
+  ctx.textAlign = 'left';
+  ctx.fillText('RESCUE', 66, 6);
+  /* engine deck, intake grille and exhaust */
+  ctx.fillStyle = INK;
+  roundRect(-8,-52,54,15,6); ctx.fill();
+  ctx.strokeStyle = 'rgba(215,228,210,.7)'; ctx.lineWidth = 2.6;
+  for(var gx=2; gx<40; gx+=8){
+    ctx.beginPath(); ctx.moveTo(gx,-49); ctx.lineTo(gx,-40); ctx.stroke();
+  }
+  ctx.fillStyle = INK;
+  ctx.save(); ctx.translate(56,-36); ctx.rotate(0.5);
+  ctx.fillRect(-4,-5,20,10); ctx.restore();
+  /* nose landing light */
+  ctx.fillStyle = '#ffe9a8';
+  ctx.beginPath(); ctx.arc(-80,24,6,0,7); ctx.fill();
+  ctx.strokeStyle = INK; ctx.lineWidth = 3;
+  ctx.beginPath(); ctx.arc(-80,24,6,0,7); ctx.stroke();
+  /* belly hatch the parachutists drop from */
+  ctx.fillStyle = INK;
+  ctx.fillRect(-16,40,40,7);
+  /* skids */
+  ctx.strokeStyle = INK; ctx.lineWidth = 6;
+  ctx.beginPath();
+  ctx.moveTo(-46,40); ctx.lineTo(-56,60);
+  ctx.moveTo(30,40); ctx.lineTo(40,60);
+  ctx.stroke();
+  ctx.lineWidth = 7;
+  ctx.beginPath();
+  ctx.moveTo(-86,54); ctx.quadraticCurveTo(-80,64,-64,64);
+  ctx.lineTo(62,64); ctx.stroke();
+  /* main rotor: translucent blur disc + blades sweeping through it */
+  ctx.fillStyle = INK;
+  ctx.fillRect(14,-66,10,16); /* mast */
+  ctx.fillStyle = 'rgba(38,49,43,.16)';
+  ctx.beginPath(); ctx.ellipse(19,-67,118,9,0,0,7); ctx.fill();
+  var bl = 72 + 44 * Math.abs(Math.cos(t / 75));
+  ctx.strokeStyle = INK; ctx.lineWidth = 6;
+  ctx.beginPath();
+  ctx.moveTo(19-bl,-70); ctx.lineTo(19+bl,-64);
+  ctx.stroke();
+  ctx.strokeStyle = RED; ctx.lineWidth = 6;
+  ctx.beginPath();
+  ctx.moveTo(19-bl,-70); ctx.lineTo(19-bl+14,-69.3);
+  ctx.moveTo(19+bl-14,-64.7); ctx.lineTo(19+bl,-64);
+  ctx.stroke();
+  ctx.fillStyle = INK;
+  ctx.beginPath(); ctx.arc(19,-67,7,0,7); ctx.fill();
+  /* blinking beacon on the tail fin */
+  if((t % 900) < 150){
+    ctx.fillStyle = '#e0483a';
+    ctx.beginPath(); ctx.arc(170,-44,5.5,0,7); ctx.fill();
+    ctx.fillStyle = 'rgba(224,72,58,.3)';
+    ctx.beginPath(); ctx.arc(170,-44,11,0,7); ctx.fill();
+  }
+  ctx.restore();
+}
+
+function drawParachute(){
+  lcdBg('#bccabd','#8fae9d');
+  /* clouds + sea */
+  ctx.fillStyle = 'rgba(245,248,240,.55)';
+  [[150,120],[820,100],[560,80]].forEach(function(c){
+    ctx.beginPath(); ctx.ellipse(c[0],c[1],66,22,0,0,7); ctx.fill();
+    ctx.beginPath(); ctx.ellipse(c[0]+34,c[1]-14,44,19,0,0,7); ctx.fill();
+  });
+  ctx.fillStyle = 'rgba(56,110,128,.45)'; ctx.fillRect(0,508,W,92);
+  ctx.strokeStyle = 'rgba(240,248,240,.7)'; ctx.lineWidth = 4; ctx.lineCap = 'round';
+  for(var x=30;x<W;x+=90){
+    ctx.beginPath(); ctx.arc(x,536,20,Math.PI*1.08,Math.PI*1.92); ctx.stroke();
+    ctx.beginPath(); ctx.arc(x+42,566,20,Math.PI*1.08,Math.PI*1.92); ctx.stroke();
+  }
+  /* shark fin */
+  ctx.fillStyle = INK;
+  ctx.beginPath(); ctx.moveTo(852,512); ctx.quadraticCurveTo(878,462,896,512);
+  ctx.closePath(); ctx.fill();
+  /* palm tree island */
+  ctx.strokeStyle = 'rgba(52,110,80,.7)'; ctx.lineWidth = 10;
+  ctx.beginPath(); ctx.moveTo(66,512); ctx.quadraticCurveTo(58,440,84,392); ctx.stroke();
+  ctx.lineWidth = 7;
+  for(var a=0;a<5;a++){
+    var ang = Math.PI*(0.95 + a*0.28);
+    ctx.beginPath(); ctx.moveTo(84,392);
+    ctx.quadraticCurveTo(84+Math.cos(ang)*52, 392+Math.sin(ang)*40-16,
+                         84+Math.cos(ang)*84, 392+Math.sin(ang)*58+8);
+    ctx.stroke();
+  }
+  /* rescue helicopter, patrolling left/right as it drops people */
+  drawHeli();
+  /* parachutists */
+  para.items.forEach(function(it){
+    /* dropped from wherever the helicopter was, then drifts across
+       to its landing lane, settling exactly over it before the catch */
+    var prog = Math.min(1, it.row / 7);
+    prog = prog * prog * (3 - 2 * prog);
+    var fromX = (it.dropX == null) ? LANES_X[it.lane] : it.dropX;
+    var x = fromX + (LANES_X[it.lane] - fromX) * prog +
+            it.sway * (it.row%2 ? 13 : -13) * (1 - prog * 0.6);
+    var y = 116 + it.row * 44;
+    var cr = it.row === 0 ? 27 : 44; /* canopy still opening */
+    ctx.fillStyle = INK;
+    ctx.beginPath(); ctx.arc(x,y,cr,Math.PI,0); ctx.closePath(); ctx.fill();
+    ctx.fillStyle = '#c9d2bd';
+    ctx.beginPath(); ctx.arc(x,y,cr*0.36,Math.PI,0); ctx.closePath(); ctx.fill();
+    ctx.strokeStyle = INK; ctx.lineWidth = 4;
+    ctx.beginPath();
+    ctx.moveTo(x-cr+2,y); ctx.lineTo(x-8,y+34);
+    ctx.moveTo(x+cr-2,y); ctx.lineTo(x+8,y+34);
+    ctx.stroke();
+    person(x, y+62, 0.82, 'fall');
+  });
+  /* boat */
+  var bx = LANES_X[para.lane];
+  ctx.fillStyle = INK;
+  ctx.beginPath();
+  ctx.moveTo(bx-86,486); ctx.lineTo(bx+86,486); ctx.lineTo(bx+56,528); ctx.lineTo(bx-56,528);
+  ctx.closePath(); ctx.fill();
+  ctx.fillStyle = '#c9d2bd'; ctx.fillRect(bx-72,494,144,7);
+  person(bx, 452, 0.95, 'stand');
+}
+
+function drawFire(){
+  lcdBg('#c2c9b4','#9aa58c');
+  /* building */
+  ctx.fillStyle = 'rgba(120,90,70,.5)'; ctx.fillRect(36,120,196,392);
+  ctx.fillStyle = INK; ctx.fillRect(24,104,220,20);
+  for(var r=0;r<4;r++) for(var c=0;c<3;c++){
+    ctx.fillStyle = (r===0 && c!==1) ? 'rgba(196,90,40,.75)' : 'rgba(38,49,43,.55)';
+    ctx.fillRect(58+c*58, 146+r*88, 38, 52);
+  }
+  /* flames */
+  ctx.fillStyle = 'rgba(198,84,36,.8)';
+  [[76,140],[160,132],[214,146]].forEach(function(f){
+    ctx.beginPath();
+    ctx.moveTo(f[0]-20,f[1]); ctx.quadraticCurveTo(f[0]-6,f[1]-52,f[0]+4,f[1]-78);
+    ctx.quadraticCurveTo(f[0]+12,f[1]-44,f[0]+22,f[1]);
+    ctx.closePath(); ctx.fill();
+  });
+  /* ground */
+  ctx.fillStyle = 'rgba(90,90,80,.45)'; ctx.fillRect(0,512,W,88);
+  /* ambulance */
+  ctx.fillStyle = INK;
+  roundRect(772,420,164,76,12); ctx.fill();
+  roundRect(858,384,78,52,10); ctx.fill();
+  ctx.fillStyle = '#d7dfca';
+  ctx.fillRect(786,438,58,34); ctx.fillRect(874,394,44,30);
+  ctx.fillStyle = INK;
+  ctx.fillRect(806,444,18,22); ctx.fillRect(800,450,30,10);
+  ctx.beginPath(); ctx.arc(812,502,21,0,7); ctx.fill();
+  ctx.beginPath(); ctx.arc(892,502,21,0,7); ctx.fill();
+  ctx.fillStyle = '#d7dfca';
+  ctx.beginPath(); ctx.arc(812,502,9,0,7); ctx.fill();
+  ctx.beginPath(); ctx.arc(892,502,9,0,7); ctx.fill();
+  /* falling people: stages at x 300 / 480 / 660 */
+  var stageX = [300,480,660];
+  fire.items.forEach(function(it){
+    var x = stageX[it.stage] - (it.stage===0 ? (7-it.row)*9 : 0);
+    var y = 150 + it.row * 50;
+    person(x, y, 0.95, 'fall');
+  });
+  /* trampoline + holders */
+  var tx = stageX[fire.lane];
+  ctx.strokeStyle = INK; ctx.lineWidth = 9; ctx.lineCap = 'round';
+  ctx.beginPath(); ctx.moveTo(tx-72,492); ctx.quadraticCurveTo(tx,512,tx+72,492); ctx.stroke();
+  person(tx-88, 478, 0.85, 'stand');
+  person(tx+88, 478, 0.85, 'stand');
+}
+
+function drawBall(){
+  lcdBg('#c6cdb8','#a3ae97');
+  /* stage curtain print */
+  ctx.fillStyle = 'rgba(130,60,70,.35)';
+  ctx.fillRect(0,0,86,H); ctx.fillRect(W-86,0,86,H);
+  ctx.fillStyle = 'rgba(90,40,50,.35)';
+  for(var x=14;x<86;x+=24){ ctx.fillRect(x,0,9,H); ctx.fillRect(W-x-9,0,9,H); }
+  ctx.fillStyle = 'rgba(196,170,110,.55)'; ctx.fillRect(0,516,W,84);
+  ctx.strokeStyle = 'rgba(120,96,50,.6)'; ctx.lineWidth = 4;
+  ctx.beginPath(); ctx.ellipse(480,548,300,34,0,0,7); ctx.stroke();
+  /* ghost lanes */
+  ctx.fillStyle = INK2;
+  LANES_X.forEach(function(lx){
+    for(var r=0;r<9;r++){ ctx.beginPath(); ctx.arc(lx,120+r*46,6,0,7); ctx.fill(); }
+  });
+  /* juggler */
+  var jx = LANES_X[ball.lane];
+  person(jx, 470, 1.25, 'juggle');
+  ctx.fillStyle = INK;
+  ctx.beginPath(); ctx.moveTo(jx-20,424); ctx.lineTo(jx+20,424); ctx.lineTo(jx,392);
+  ctx.closePath(); ctx.fill(); /* party hat */
+  /* balls */
+  ball.balls.forEach(function(b){
+    var x = LANES_X[b.lane], y = 120 + b.row * 46;
+    ctx.fillStyle = INK;
+    ctx.beginPath(); ctx.arc(x,y,24,0,7); ctx.fill();
+    ctx.fillStyle = '#d7dfca';
+    ctx.beginPath(); ctx.arc(x-8,y-8,7,0,7); ctx.fill();
+  });
+}
+
+function drawClock(){
+  lcdBg('#b9c8bd','#93a894');
+  var d = new Date();
+  function p(n){ return (n<10?'0':'')+n; }
+  ctx.fillStyle = INK; ctx.textAlign = 'center';
+  ctx.font = '700 150px "Share Tech Mono",monospace';
+  ctx.fillText(p(d.getHours()) + (d.getSeconds()%2 ? ':' : ' ') + p(d.getMinutes()), W/2, 300);
+  ctx.font = '700 44px "Share Tech Mono",monospace';
+  ctx.fillText(p(d.getSeconds()) + ' SEC', W/2, 372);
+  ctx.font = '900 34px "PingFang TC","Microsoft JhengHei",sans-serif';
+  var days = ['日','一','二','三','四','五','六'];
+  ctx.fillText(d.getFullYear() + '年' + (d.getMonth()+1) + '月' + d.getDate() +
+               '日 星期' + days[d.getDay()], W/2, 448);
+  ctx.font = '700 24px "Share Tech Mono",monospace';
+  ctx.fillText('GAME & WATCH · TIME', W/2, 120);
+  /* little octopus, same red-orange as the game */
+  ctx.fillStyle = OCTO;
+  ctx.beginPath(); ctx.ellipse(150,462,36,48,0.35,0,7); ctx.fill();
+  ctx.fillRect(112,492,80,14);
+  ctx.fillStyle = '#f2c14e';
+  ctx.beginPath(); ctx.arc(136,482,9,0,7); ctx.fill();
+  ctx.fillStyle = '#1d1410';
+  ctx.beginPath(); ctx.arc(136,482,5,0,7); ctx.fill();
+  ctx.fillStyle = '#f7e8c3';
+  [126,150,174].forEach(function(sx3){
+    ctx.beginPath(); ctx.arc(sx3,499,4.5,0,7); ctx.fill();
+  });
+}
+
+var lastAria = '';
+function draw(){
+  /* every scene paints its own full background, so no clear needed */
+  if(mode === 'clock'){ drawClock(); return; }
+  if(game==='octopus') drawOctopus();
+  else if(game==='parachute') drawParachute();
+  else if(game==='fire') drawFire();
+  else drawBall();
+  hud();
+  var aria = GAMES[game].zh + '，得分 ' + score + '，失誤 ' + misses + ' 次';
+  if(aria !== lastAria){ lastAria = aria; cv.setAttribute('aria-label', aria); }
+}
+
+/* ================= controls ================= */
+var sel = document.getElementById('selector');
+ORDER.forEach(function(g){
+  var b = document.createElement('button');
+  b.className = 'gcard'; b.dataset.game = g;
+  b.innerHTML = '<b>' + GAMES[g].zh + '</b><small>' + GAMES[g].title + '</small>' +
+                '<span class="yr">' + GAMES[g].model + ' · ♪ ' + GAMES[g].track + '</span>';
+  b.addEventListener('click', function(){ selectGame(g); });
+  sel.appendChild(b);
+});
+
+function bindHold(el, fn){
+  /* tap = one step straight away; keep holding and it repeats
+     (after a short pause, so a tap never overshoots) */
+  var delayT = null, repeatT = null;
+  function clearTimers(){
+    if(delayT) clearTimeout(delayT);
+    if(repeatT) clearInterval(repeatT);
+    delayT = repeatT = null;
+  }
+  function stop(){ clearTimers(); el.classList.remove('pressed'); }
+  el.addEventListener('pointerdown', function(e){
+    e.preventDefault();
+    clearTimers();
+    try{ el.setPointerCapture(e.pointerId); }catch(err){}
+    el.classList.add('pressed');
+    fn();
+    delayT = setTimeout(function(){
+      repeatT = setInterval(function(){ if(mode==='playing') fn(); }, 130);
+    }, 260);
+  });
+  el.addEventListener('pointerup', stop);
+  el.addEventListener('pointercancel', stop);
+  el.addEventListener('lostpointercapture', stop);
+  el.addEventListener('contextmenu', function(e){ e.preventDefault(); });
+}
+bindHold(document.getElementById('btnLeft'), function(){ move(-1); });
+bindHold(document.getElementById('btnRight'), function(){ move(1); });
+document.getElementById('btnA').addEventListener('click', function(){ startGame('A'); });
+document.getElementById('btnB').addEventListener('click', function(){ startGame('B'); });
+document.getElementById('btnPause').addEventListener('click', togglePause);
+document.getElementById('btnTime').addEventListener('click', function(){
+  mode = (mode==='clock') ? 'idle' : 'clock';
+  setStatus(mode==='clock' ? '時鐘模式 — 撳 GAME A 或揀遊戲返去玩' : '揀隻遊戲，撳 GAME A 開始');
+  sfx('select'); requestDraw();
+});
+document.getElementById('btnSound').addEventListener('click', function(){
+  soundOn = !soundOn;
+  this.textContent = soundOn ? '音效 ON' : '音效 OFF';
+  if(soundOn) sfx('select');
+});
+function togglePause(){
+  if(mode==='playing'){ mode='paused'; setStatus('暫停中 — 再撳暫停繼續'); }
+  else if(mode==='paused'){ mode='playing'; setStatus('繼續！'); }
+  sfx('pause');
+  requestDraw();
+}
+cv.addEventListener('pointerdown', function(e){
+  var r = cv.getBoundingClientRect();
+  move((e.clientX - r.left) < r.width/2 ? -1 : 1);
+});
+document.addEventListener('keydown', function(e){
+  if(e.key==='ArrowLeft' || e.key==='a' || e.key==='A'){ move(-1); flashBtn('btnLeft'); }
+  else if(e.key==='ArrowRight' || e.key==='d' || e.key==='D'){ move(1); flashBtn('btnRight'); }
+  else if(e.key===' '){ e.preventDefault();
+    if(mode==='idle' || mode==='over' || mode==='clock') startGame(diff); else togglePause(); }
+  else if(e.key>='1' && e.key<='4') selectGame(ORDER[Number(e.key)-1]);
+});
+function flashBtn(id){
+  var el = document.getElementById(id);
+  el.classList.add('pressed');
+  setTimeout(function(){ el.classList.remove('pressed'); }, 130);
+}
+
+
+/* ---------- original 8-bit background music ----------
+   Four original themes composed for this page, one per game, each
+   with its own melody, bass line, rhythm and timbre:
+     octopus   海洋冒險曲 — D minor, rolling triangle-wave melody over
+               a deep swaying bass, sparse soft hats (sea swell)
+     parachute 空中漫遊曲 — C major pentatonic, airy high square lead
+               with a sparkling sine arpeggio and walking bass
+     fire      救火警報曲 — A harmonic minor, driving sawtooth riff,
+               pulsing bass, kick + snare + constant hats (urgent)
+     ball      彈跳雜耍曲 — G major, octave-jumping staccato lead over
+               an oom-pah bass and off-beat hats (bouncy)
+   Switching game restarts that game's theme from the top; music and
+   sound effects have separate on/off switches. */
+var musicOn = true, musicTimer = null, musicStep = 0, nextNoteAt = 0;
+var audioUnlocked = false; /* becomes true on the first tap/keypress */
+var musicGain = null;
+var MUSIC = {
+  octopus: {
+    step: 0.205,
+    leadWave: 'triangle', leadVol: 0.052, leadDur: 1.7,
+    lead: [62,0,65,69,0,67,65,64, 62,0,65,69,74,72,69,67,
+           65,0,69,72,0,70,69,67, 65,64,62,60,62,0,0,0],
+    arpWave: 'sine', arpVol: 0.028, arpDur: 1.4,
+    arp:  [50,57,0,57,53,57,0,57, 50,57,0,57,53,60,0,57,
+           53,60,0,60,57,60,0,57, 55,59,0,59,57,64,0,0],
+    bassWave: 'triangle', bassVol: 0.07, bassDur: 3.6,
+    bass: [38,0,0,0,45,0,0,0, 38,0,0,0,41,0,0,0,
+           41,0,0,0,48,0,0,0, 43,0,0,0,45,0,0,0],
+    hatVol: 0.006,
+    hat:  [0,0,1,0,0,0,1,0, 0,0,1,0,0,0,1,0,
+           0,0,1,0,0,0,1,0, 0,0,1,0,0,0,1,0],
+    kickF0: 95, kickF1: 55, kickVol: 0.05,
+    kick: [1,0,0,0,0,0,0,0, 0,0,0,0,0,0,0,0,
+           1,0,0,0,0,0,0,0, 0,0,0,0,0,0,0,0]
+  },
+  parachute: {
+    step: 0.185,
+    leadWave: 'square', leadVol: 0.024, leadDur: 0.75,
+    lead: [79,0,76,0,81,0,79,0, 76,0,74,0,72,0,74,0,
+           79,0,76,0,81,0,84,0, 81,0,79,76,74,0,76,0],
+    arpWave: 'sine', arpVol: 0.02, arpDur: 0.9,
+    arp:  [72,76,79,76,72,76,79,76, 74,77,81,77,74,77,81,77,
+           72,76,79,76,72,76,79,76, 71,74,79,74,72,76,79,76],
+    bassWave: 'triangle', bassVol: 0.05, bassDur: 1.8,
+    bass: [48,0,52,0,55,0,52,0, 50,0,53,0,57,0,53,0,
+           48,0,52,0,55,0,52,0, 43,0,50,0,48,0,55,0],
+    hatVol: 0.008,
+    hat:  [0,0,0,0,1,0,0,0, 0,0,0,0,1,0,0,0,
+           0,0,0,0,1,0,0,0, 0,0,0,0,1,0,0,0]
+  },
+  fire: {
+    step: 0.158,
+    leadWave: 'sawtooth', leadVol: 0.02, leadDur: 0.6,
+    lead: [69,69,0,72,71,70,69,0, 69,69,0,72,76,0,75,74,
+           72,72,0,71,70,69,68,0, 69,0,76,0,75,74,72,71],
+    arpWave: 'square', arpVol: 0.013, arpDur: 0.5,
+    arp:  [0,0,76,0,0,0,76,0, 0,0,76,0,0,0,77,0,
+           0,0,76,0,0,0,76,0, 0,0,75,0,0,0,74,0],
+    bassWave: 'triangle', bassVol: 0.062, bassDur: 0.95,
+    bass: [45,0,45,0,45,0,48,0, 45,0,45,0,43,0,40,0,
+           41,0,41,0,41,0,44,0, 40,0,40,0,44,0,47,0],
+    hatVol: 0.008,
+    hat:  [1,0.5,0.7,0.5,1,0.5,0.7,0.5, 1,0.5,0.7,0.5,1,0.5,0.7,0.5,
+           1,0.5,0.7,0.5,1,0.5,0.7,0.5, 1,0.5,0.7,0.5,1,0.5,0.7,0.5],
+    kickF0: 130, kickF1: 48, kickVol: 0.07,
+    kick: [1,0,0,0,0,0,0,0, 1,0,0,0,0,0,1,0,
+           1,0,0,0,0,0,0,0, 1,0,0,0,0,0,1,0],
+    snare: [0,0,0,0,1,0,0,0, 0,0,0,0,1,0,0,0,
+            0,0,0,0,1,0,0,0, 0,0,0,0,1,0,0,0]
+  },
+  ball: {
+    step: 0.172,
+    leadWave: 'square', leadVol: 0.026, leadDur: 0.8,
+    lead: [67,0,71,0,74,0,71,0, 79,0,74,0,71,0,67,0,
+           69,0,72,0,76,0,72,0, 74,0,71,69,66,0,67,0],
+    arpWave: 'triangle', arpVol: 0.022, arpDur: 0.7,
+    arp:  [0,0,71,74,0,0,71,74, 0,0,71,74,0,0,71,74,
+           0,0,72,76,0,0,69,72, 0,0,71,74,0,0,67,0],
+    bassWave: 'triangle', bassVol: 0.056, bassDur: 1.1,
+    bass: [43,0,55,0,43,0,55,0, 43,0,55,0,50,0,55,0,
+           45,0,57,0,45,0,57,0, 50,0,57,0,43,0,55,0],
+    hatVol: 0.009,
+    hat:  [0,0,1,0,0,0,1,0, 0,0,1,0,0,0,1,0,
+           0,0,1,0,0,0,1,0, 0,0,1,0,0,0,1,0],
+    kickF0: 190, kickF1: 75, kickVol: 0.045,
+    kick: [1,0,0,0,0,0,0,0, 1,0,0,0,0,0,0,0,
+           1,0,0,0,0,0,0,0, 1,0,0,0,0,0,0,0]
+  }
+};
+function midiHz(m){ return 440 * Math.pow(2,(m-69)/12); }
+/* iPhone/iPad Safari only unlocks audio inside a user gesture:
+   create/resume the context from tap handlers, and re-resume after
+   interruptions (backgrounding, phone call) on the next tap. */
+function ensureAudio(){
+  if(!AC) AC = new (window.AudioContext || window.webkitAudioContext)();
+  if(AC.state === 'suspended'){
+    var p = AC.resume();
+    if(p && p.catch) p.catch(function(){});
+  }
+  return AC;
+}
+/* Music defaults to ON, but iPhone/iPad Safari will not let a page
+   make sound until the user interacts. So the first tap or keypress
+   anywhere unlocks audio and starts the current game's theme — no
+   need to press the music button first. If the user has manually
+   switched music off, unlockAudio leaves it off. */
+function unlockAudio(e){
+  /* a first tap on the music button itself means "turn it off":
+     don't start the music just to cut it a moment later */
+  if(e && e.target && e.target.closest && e.target.closest('#btnMusic')) return;
+  if(audioUnlocked){
+    if(AC && AC.state === 'suspended') AC.resume();
+    return;
+  }
+  audioUnlocked = true;
+  ensureAudio();
+  if(musicOn) restartMusic();
+}
+document.addEventListener('pointerdown', unlockAudio, true);
+document.addEventListener('keydown', unlockAudio, true);
+document.addEventListener('click', unlockAudio, true);
+document.addEventListener('visibilitychange', function(){
+  if(!document.hidden && musicOn && AC && AC.state === 'suspended') AC.resume();
+});
+/* all music routes through one gain so switching game (or switching
+   music off) can cut already-scheduled notes instantly */
+function musicOut(){
+  if(!musicGain){
+    musicGain = AC.createGain();
+    musicGain.gain.value = 0.9;
+    musicGain.connect(AC.destination);
+  }
+  return musicGain;
+}
+function cutMusic(){
+  if(musicGain){
+    try{ musicGain.disconnect(); }catch(e){}
+    musicGain = null;
+  }
+}
+function toneAt(freq, at, dur, type, vol){
+  var o = AC.createOscillator(), g = AC.createGain();
+  o.type = type; o.frequency.value = freq;
+  g.gain.setValueAtTime(vol, at);
+  g.gain.exponentialRampToValueAtTime(0.0001, at + dur);
+  o.connect(g); g.connect(musicOut());
+  o.onended = function(){
+    try{ o.disconnect(); }catch(e){}
+    try{ g.disconnect(); }catch(e){}
+  };
+  o.start(at); o.stop(at + dur + 0.02);
+}
+var noiseBuf = null; /* one shared buffer, not a fresh one per hat hit */
+function noiseAt(at, vol, freq, dur){
+  if(!noiseBuf){
+    var len = Math.floor(AC.sampleRate * 0.12);
+    noiseBuf = AC.createBuffer(1, len, AC.sampleRate);
+    var d = noiseBuf.getChannelData(0);
+    for(var i=0;i<len;i++) d[i] = (Math.random()*2-1) * (1 - i/len);
+  }
+  var src = AC.createBufferSource(); src.buffer = noiseBuf;
+  var f = AC.createBiquadFilter();
+  f.type = freq > 3000 ? 'highpass' : 'bandpass'; f.frequency.value = freq;
+  var g = AC.createGain();
+  g.gain.setValueAtTime(vol, at);
+  g.gain.exponentialRampToValueAtTime(0.0001, at + dur);
+  src.connect(f); f.connect(g); g.connect(musicOut());
+  src.onended = function(){
+    try{ src.disconnect(); }catch(e){}
+    try{ f.disconnect(); }catch(e){}
+    try{ g.disconnect(); }catch(e){}
+  };
+  src.start(at, 0, dur + 0.02);
+}
+function kickAt(at, f0, f1, vol){
+  var o = AC.createOscillator(), g = AC.createGain();
+  o.type = 'sine';
+  o.frequency.setValueAtTime(f0, at);
+  o.frequency.exponentialRampToValueAtTime(f1, at + 0.11);
+  g.gain.setValueAtTime(vol, at);
+  g.gain.exponentialRampToValueAtTime(0.0001, at + 0.13);
+  o.connect(g); g.connect(musicOut());
+  o.onended = function(){
+    try{ o.disconnect(); }catch(e){}
+    try{ g.disconnect(); }catch(e){}
+  };
+  o.start(at); o.stop(at + 0.15);
+}
+function stepDur(){
+  var base = MUSIC[game].step;
+  if(mode==='playing' && diff==='B') base *= 0.88;
+  if(mode!=='playing') base *= 1.15;
+  return base;
+}
+function scheduleMusic(){
+  if(!musicOn || !AC) return;
+  /* if timers were throttled while backgrounded, skip the missed
+     steps instead of burst-scheduling hundreds of stale notes,
+     which froze the controls for a moment on return */
+  if(nextNoteAt < AC.currentTime - 0.25) nextNoteAt = AC.currentTime + 0.05;
+  var theme = MUSIC[game];
+  while(nextNoteAt < AC.currentTime + 0.16){
+    var sd = stepDur(), st = musicStep % 32, at = nextNoteAt;
+    if(theme.lead[st]) toneAt(midiHz(theme.lead[st]), at, sd*theme.leadDur, theme.leadWave, theme.leadVol);
+    if(theme.arp[st]) toneAt(midiHz(theme.arp[st]), at, sd*theme.arpDur, theme.arpWave, theme.arpVol);
+    if(theme.bass[st]) toneAt(midiHz(theme.bass[st]), at, sd*theme.bassDur, theme.bassWave, theme.bassVol);
+    if(theme.hat[st]) noiseAt(at, theme.hatVol * theme.hat[st], 6500, 0.03);
+    if(theme.kick && theme.kick[st]) kickAt(at, theme.kickF0, theme.kickF1, theme.kickVol);
+    if(theme.snare && theme.snare[st]) noiseAt(at, 0.03, 1800, 0.09);
+    nextNoteAt += sd; musicStep++;
+  }
+}
+/* (re)start the current game's theme from the top — called when
+   music is switched on, when the game changes, and at GAME A/B */
+function restartMusic(){
+  if(!musicOn || !audioUnlocked) return; /* waits for the first tap */
+  ensureAudio();
+  cutMusic();
+  musicStep = 0;
+  nextNoteAt = AC.currentTime + 0.07;
+  if(!musicTimer) musicTimer = setInterval(scheduleMusic, 40);
+  scheduleMusic();
+}
+function setMusic(on){
+  musicOn = on;
+  var btn = document.getElementById('btnMusic');
+  btn.textContent = on ? '♪ 音樂 ON' : '♪ 音樂 OFF';
+  btn.classList.toggle('music-on', on);
+  btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+  if(on){
+    audioUnlocked = true;
+    ensureAudio(); /* inside the tap, so iOS unlocks the context */
+    restartMusic();
+    setStatus('♪ 播放緊：' + GAMES[game].zh + '《' + GAMES[game].track +
+              '》— 切換遊戲會自動換對應音樂');
+  } else {
+    if(musicTimer) clearInterval(musicTimer);
+    musicTimer = null;
+    cutMusic();
+    setStatus('音樂熄咗');
+  }
+}
+document.getElementById('btnMusic').addEventListener('click', function(){
+  setMusic(!musicOn);
+  if(!musicOn) sfx('click');
+});
+
+selectGame('octopus');
+</script>
+</body>
+</html>
