@@ -226,7 +226,7 @@ var GAMES = {
   octopus:   {title:'OCTOPUS', zh:'八爪魚', model:'OC-22 · 1981', track:'海洋冒險曲',
     how:'撳 RIGHT 沿虛線路由左上角隻船爬落水、潛落海底，再行去右下角寶箱拎金袋；撳 LEFT 游返上船交貨——要攞住金袋返到上船先計 1 分，淨係拎到唔計分。分數越高，八爪魚觸手郁得越快。右上角八爪魚四條長觸鬚會慢慢伸落嚟阻路，黃圈係警告、紅圈最危險——觸鬚掂到潛水員就當輸，計一次失誤。俾捉住唔使返起點，失誤 3 次就完，攞夠 50 分會清除失誤。'},
   parachute: {title:'PARACHUTE', zh:'跳傘', model:'PR-21 · 1981', track:'空中漫遊曲',
-    how:'直升機喺天上左右來回飛行，喺唔同位置放跳傘員落嚟；睇準佢哋飄向邊條線，左右移動小艇接住佢哋（每個 +1 分）。鯊魚鰭一路喺海面游嚟游去——跳傘員跌落海，鯊魚就會半個頭伸出水面咬佢，失誤一次，3 次就完。'},
+    how:'直升機喺天上左右來回飛行，喺唔同位置放跳傘員落嚟；睇準佢哋飄向邊條線，左右移動小艇接住佢哋（每個 +1 分）。鯊魚鰭一路喺海面游嚟游去——跳傘員跌落海，鯊魚就會半截身伸出水面咬佢，失誤一次，3 次就完。'},
   fire:      {title:'FIRE', zh:'救火', model:'FR-27 · 1981', track:'救火警報曲',
     how:'大廈火燭，有人跳落嚟！一開始啲人出得唔密，左右移動彈床接住佢哋；彈起之後佢哋會分四至六級高度逐格跳去下一格，每次彈高有高有低，睇準佢哋跌落邊格就移彈床去接，逐格彈去右邊救護車（每彈一下 +1 分，成功上車再 +5 分）。啲人會錯開時間跳落嚟，唔會同時有兩個人跌落嚟要接。分數越高，啲人出得越密、郁得越快。接唔到就會跌落地跌死，失誤一次。'},
   ball:      {title:'BALL', zh:'拋波', model:'AC-01 · 1980', track:'彈跳雜耍曲',
@@ -762,7 +762,7 @@ setInterval(function(){
   if(game==='parachute' && mode!=='paused'){
     para.heliT += dt;
     para.time += dt;
-    /* a splashdown plays out over ~2.4s (splash, shark head pops
+    /* a splashdown plays out over ~2.4s (splash, shark pops
        up and bites, sinks back under), including through the 1s
        'hit' pause and after GAME OVER; the chomps land with the
        jaws closing */
@@ -776,7 +776,7 @@ setInterval(function(){
     });
     /* the fin patrols the surface back and forth the whole time,
        turning round at each end — it never sinks out of sight,
-       not even while the shark's head is up biting */
+       not even while the shark is up biting */
     para.finX += para.finDir * (reducedMotion() ? 0.028 : 0.082) * dt;
     if(para.finX < 150){ para.finX = 150; para.finDir = 1; }
     else if(para.finX > 884){ para.finX = 884; para.finDir = -1; }
@@ -1637,11 +1637,14 @@ function drawSplash(sp){
   ctx.closePath(); ctx.fill();
   ctx.globalAlpha = 1;
 
-  /* ---- the shark's head ----
-     No whole shark swimming over, and never the whole head
-     either: it lunges up tilted, snout and jaws breaking the
-     surface while the back half of the head stays under water,
-     bites the parachutist, then sinks back under with them. */
+  /* ---- the shark ----
+     The cartoon shark from the reference, redrawn from scratch
+     in canvas shapes: big blunt head, curved tapering body,
+     deep grey-blue back over a white belly, half-lidded mean
+     eye, a grin full of sharp teeth, swept dorsal fin, long
+     pectoral fin and a forked tail. When it bites, the whole
+     curved body lunges up tilted with only its top half out
+     of the water, then sinks back under with the parachutist. */
   function clamp01(v){ return Math.max(0, Math.min(1, v)); }
   var rise = ease(clamp01((age - 0.45) / 0.38));
   var drag = ease(clamp01((age - 1.32) / 0.62));
@@ -1660,31 +1663,69 @@ function drawSplash(sp){
     ctx.save();
     /* clipped at the waterline, so the head truly emerges from
        (and sinks back into) the sea */
-    ctx.beginPath(); ctx.rect(x-150, 360, 360, surf+10-360); ctx.clip();
+    ctx.beginPath(); ctx.rect(x-160, 350, 480, surf+10-350); ctx.clip();
     ctx.translate(thrash * 0.3, 0);
     /* lunge tilt: snout and jaws up out of the water, the back
        half of the head still submerged */
     ctx.translate(hx, hy); ctx.rotate(0.16); ctx.translate(-hx, -hy);
-    var SHARK = '#31424a';
-    ctx.fillStyle = SHARK; ctx.strokeStyle = INK; ctx.lineWidth = 3.5;
+    var SHARK = '#5a6e84', SHARK_D = '#485c70', BELLY = '#f2f4f0';
+    var SLINE = '#20303c';
+    ctx.lineJoin = 'round';
+    /* dorsal fin first, so the body overlaps its base: curved
+       leading edge sweeping back to a pointed tip, concave
+       trailing edge, mid-back like the reference */
+    ctx.fillStyle = SHARK; ctx.strokeStyle = SLINE; ctx.lineWidth = 3.5;
     ctx.beginPath();
-    ctx.moveTo(hx - 96, hy);                              /* snout tip */
-    ctx.quadraticCurveTo(hx - 72, hy - 36, hx - 24, hy - 56);
-    ctx.quadraticCurveTo(hx + 34, hy - 64, hx + 64, hy - 28);
-    ctx.quadraticCurveTo(hx + 76, hy + 8, hx + 62, hy + 64);
-    ctx.lineTo(hx - 16, hy + 64);
-    ctx.quadraticCurveTo(hx - 30, hy + 28, hx - 54, hy + 14);
-    ctx.quadraticCurveTo(hx - 84, hy + 8, hx - 96, hy);
+    ctx.moveTo(hx + 26, hy - 50);
+    ctx.quadraticCurveTo(hx + 48, hy - 74, hx + 82, hy - 82);  /* tip */
+    ctx.quadraticCurveTo(hx + 66, hy - 54, hx + 76, hy - 34);
+    ctx.quadraticCurveTo(hx + 50, hy - 42, hx + 26, hy - 50);
     ctx.closePath(); ctx.fill(); ctx.stroke();
-    /* pale throat */
-    ctx.fillStyle = 'rgba(222,232,220,.92)';
+    /* the whole curved body in profile: big blunt head, spine
+       arching then tapering away to a forked tail, upper lobe
+       flicking up out of the water at the far end */
     ctx.beginPath();
-    ctx.moveTo(hx - 54, hy + 12);
-    ctx.quadraticCurveTo(hx - 10, hy + 34, hx + 44, hy + 30);
-    ctx.quadraticCurveTo(hx + 56, hy + 50, hx + 48, hy + 64);
-    ctx.lineTo(hx - 16, hy + 64);
-    ctx.quadraticCurveTo(hx - 44, hy + 34, hx - 54, hy + 12);
-    ctx.closePath(); ctx.fill();
+    ctx.moveTo(hx - 100, hy - 6);                             /* snout */
+    ctx.quadraticCurveTo(hx - 103, hy - 30, hx - 82, hy - 44);
+    ctx.quadraticCurveTo(hx - 46, hy - 66, hx - 2, hy - 62);  /* crown */
+    ctx.quadraticCurveTo(hx + 44, hy - 56, hx + 80, hy - 38); /* back */
+    ctx.quadraticCurveTo(hx + 106, hy - 26, hx + 117, hy - 18);
+    ctx.quadraticCurveTo(hx + 130, hy - 38, hx + 141, hy - 54); /* tail tip */
+    ctx.quadraticCurveTo(hx + 128, hy - 26, hx + 123, hy - 8);  /* notch */
+    ctx.quadraticCurveTo(hx + 137, hy + 20, hx + 129, hy + 46); /* lower lobe */
+    ctx.quadraticCurveTo(hx + 104, hy + 28, hx + 78, hy + 35);
+    ctx.quadraticCurveTo(hx + 30, hy + 54, hx - 24, hy + 58);   /* underside */
+    ctx.quadraticCurveTo(hx - 62, hy + 36, hx - 85, hy + 16);
+    ctx.quadraticCurveTo(hx - 98, hy + 6, hx - 100, hy - 6);
+    ctx.closePath(); ctx.fill(); ctx.stroke();
+    /* white belly: the whole lower half, from under the grin
+       sweeping back under the body to the tail */
+    ctx.fillStyle = BELLY; ctx.strokeStyle = SLINE; ctx.lineWidth = 3;
+    ctx.beginPath();
+    ctx.moveTo(hx - 96, hy + 2);
+    ctx.quadraticCurveTo(hx - 54, hy + 16, hx - 16, hy + 10);
+    ctx.quadraticCurveTo(hx + 20, hy - 10, hx + 58, hy - 12);
+    ctx.quadraticCurveTo(hx + 92, hy - 6, hx + 114, hy + 10);
+    ctx.quadraticCurveTo(hx + 104, hy + 28, hx + 78, hy + 35);
+    ctx.quadraticCurveTo(hx + 30, hy + 54, hx - 24, hy + 58);
+    ctx.quadraticCurveTo(hx - 62, hy + 36, hx - 85, hy + 16);
+    ctx.quadraticCurveTo(hx - 94, hy + 8, hx - 96, hy + 2);
+    ctx.closePath(); ctx.fill(); ctx.stroke();
+    /* long pectoral fin hanging from behind the gills, sweeping
+       back and down into the water */
+    ctx.fillStyle = SHARK_D; ctx.strokeStyle = SLINE; ctx.lineWidth = 3.2;
+    ctx.beginPath();
+    ctx.moveTo(hx + 10, hy - 14);
+    ctx.quadraticCurveTo(hx + 34, hy + 8, hx + 54, hy + 38);  /* tip */
+    ctx.quadraticCurveTo(hx + 30, hy + 26, hx + 14, hy + 8);
+    ctx.quadraticCurveTo(hx + 6, hy - 4, hx + 10, hy - 14);
+    ctx.closePath(); ctx.fill(); ctx.stroke();
+    /* sheen along the arched spine */
+    ctx.strokeStyle = 'rgba(190,210,225,.5)'; ctx.lineWidth = 5;
+    ctx.beginPath();
+    ctx.moveTo(hx - 6, hy - 55);
+    ctx.quadraticCurveTo(hx + 34, hy - 51, hx + 76, hy - 34);
+    ctx.stroke();
     /* open mouth interior */
     if(jaw > 0.09){
       ctx.fillStyle = '#7a1f24';
@@ -1694,26 +1735,64 @@ function drawSplash(sp){
       ctx.lineTo(hx - 88, hy + 5 + jaw * 58);
       ctx.closePath(); ctx.fill();
     }
-    /* eye, angry brow, nostril, gill slits */
-    ctx.fillStyle = '#f2ecd8';
-    ctx.beginPath(); ctx.arc(hx - 40, hy - 28, 7, 0, 7); ctx.fill();
+    /* the grin line, curling up at the corner */
+    ctx.strokeStyle = INK; ctx.lineWidth = 3.6;
+    ctx.beginPath();
+    ctx.moveTo(hx - 95, hy + 1);
+    ctx.quadraticCurveTo(hx - 52, hy + 15, hx - 14, hy + 9);
+    ctx.quadraticCurveTo(hx - 6, hy + 7, hx - 4, hy + 1);
+    ctx.stroke();
+    /* sheen along the snout, nostril */
+    ctx.strokeStyle = 'rgba(190,210,225,.6)'; ctx.lineWidth = 5;
+    ctx.beginPath();
+    ctx.moveTo(hx - 88, hy - 24);
+    ctx.quadraticCurveTo(hx - 70, hy - 38, hx - 48, hy - 46);
+    ctx.stroke();
     ctx.fillStyle = INK;
-    ctx.beginPath(); ctx.arc(hx - 42, hy - 28, 3.6, 0, 7); ctx.fill();
-    ctx.strokeStyle = INK; ctx.lineWidth = 4.4;
-    ctx.beginPath(); ctx.moveTo(hx - 54, hy - 40); ctx.lineTo(hx - 28, hy - 33); ctx.stroke();
-    ctx.beginPath(); ctx.arc(hx - 78, hy - 10, 2.6, 0, 7); ctx.fill();
-    ctx.strokeStyle = 'rgba(20,30,34,.65)'; ctx.lineWidth = 3.4;
-    [30, 42].forEach(function(gx){
+    ctx.beginPath(); ctx.arc(hx - 84, hy - 13, 2.6, 0, 7); ctx.fill();
+    /* half-lidded mean eye: heavy lid slanting down toward the
+       snout, pupil glaring out from underneath it */
+    var ex = hx - 40, ey = hy - 33;
+    ctx.fillStyle = '#f7f3e2'; ctx.strokeStyle = SLINE; ctx.lineWidth = 3;
+    ctx.beginPath();
+    ctx.moveTo(ex - 20, ey + 3);
+    ctx.quadraticCurveTo(ex - 5, ey - 13, ex + 18, ey - 7);
+    ctx.quadraticCurveTo(ex + 21, ey + 4, ex + 7, ey + 11);
+    ctx.quadraticCurveTo(ex - 9, ey + 14, ex - 20, ey + 3);
+    ctx.closePath(); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = SLINE;
+    ctx.beginPath(); ctx.ellipse(ex - 11, ey + 7, 6.5, 7, 0, 0, 7); ctx.fill();
+    ctx.fillStyle = SHARK_D;
+    ctx.beginPath();
+    ctx.moveTo(ex - 22, ey + 3);
+    ctx.quadraticCurveTo(ex - 7, ey - 16, ex + 19, ey - 13);
+    ctx.quadraticCurveTo(ex + 21, ey - 7, ex + 17, ey - 5);
+    ctx.quadraticCurveTo(ex - 2, ey - 2, ex - 22, ey + 3);
+    ctx.closePath(); ctx.fill();
+    ctx.strokeStyle = SLINE; ctx.lineWidth = 4.6;
+    ctx.beginPath();
+    ctx.moveTo(ex - 22, ey + 3);
+    ctx.quadraticCurveTo(ex - 2, ey - 2, ex + 17, ey - 5);
+    ctx.stroke();
+    /* angry crease above the lid */
+    ctx.lineWidth = 3.8;
+    ctx.beginPath();
+    ctx.moveTo(ex - 25, ey - 12);
+    ctx.quadraticCurveTo(ex - 7, ey - 19, ex + 14, ey - 18);
+    ctx.stroke();
+    /* gill slits behind the cheek, ahead of the pectoral fin */
+    ctx.strokeStyle = 'rgba(28,40,52,.65)'; ctx.lineWidth = 3.2;
+    [-2, 9, 20].forEach(function(gx){
       ctx.beginPath();
-      ctx.moveTo(hx + gx, hy - 34);
-      ctx.quadraticCurveTo(hx + gx + 9, hy - 4, hx + gx, hy + 24);
+      ctx.moveTo(hx + gx, hy - 32);
+      ctx.quadraticCurveTo(hx + gx + 8, hy - 22, hx + gx + 3, hy - 12);
       ctx.stroke();
     });
     ctx.restore();
-    /* foam where the head breaks the surface */
+    /* foam where the head and arched back break the surface */
     ctx.fillStyle = 'rgba(242,250,246,' + (0.38 * rise * (1 - drag * 0.6)).toFixed(3) + ')';
     ctx.beginPath();
-    ctx.ellipse(hx - 24, surf + 6, 34 + rise * 30, 6 + rise * 4, 0, 0, 7);
+    ctx.ellipse(hx + 6, surf + 6, 46 + rise * 44, 6 + rise * 4, 0, 0, 7);
     ctx.fill();
   }
 
@@ -1754,36 +1833,46 @@ function drawSplash(sp){
   /* jaws and teeth over the parachutist, so the bite reads clearly */
   if(headUp && rise > 0.4){
     ctx.save();
-    ctx.beginPath(); ctx.rect(x-150, 360, 360, surf+10-360); ctx.clip();
+    ctx.beginPath(); ctx.rect(x-160, 350, 480, surf+10-350); ctx.clip();
     ctx.translate(thrash * 0.3, 0);
     ctx.translate(hx, hy); ctx.rotate(0.16); ctx.translate(-hx, -hy);
-    /* lower jaw, hinged at the back of the mouth */
+    /* lower jaw, hinged at the back of the mouth, white underneath */
     ctx.save();
     ctx.translate(hx - 18, hy + 9);
     ctx.rotate(-jaw);
-    ctx.fillStyle = '#31424a'; ctx.strokeStyle = INK; ctx.lineWidth = 3.2;
+    ctx.fillStyle = '#5a6e84'; ctx.strokeStyle = '#20303c'; ctx.lineWidth = 3.2;
     ctx.beginPath();
     ctx.moveTo(2, 0);
     ctx.lineTo(-72, 3);
     ctx.quadraticCurveTo(-78, 13, -64, 17);
     ctx.quadraticCurveTo(-30, 21, 4, 11);
     ctx.closePath(); ctx.fill(); ctx.stroke();
-    /* lower teeth pointing up */
-    ctx.fillStyle = '#fff8e6'; ctx.lineWidth = 1.6;
+    ctx.fillStyle = '#f2f4f0';
+    ctx.beginPath();
+    ctx.moveTo(-68, 9);
+    ctx.quadraticCurveTo(-34, 19, 3, 11);
+    ctx.quadraticCurveTo(-30, 14, -64, 13);
+    ctx.quadraticCurveTo(-70, 12, -68, 9);
+    ctx.closePath(); ctx.fill();
+    /* lower sharp teeth pointing up, uneven lengths */
+    ctx.fillStyle = '#fffdf4'; ctx.strokeStyle = INK; ctx.lineWidth = 1.6;
     for(var lt = 0; lt < 6; lt++){
-      var lx = -68 + lt * 10;
+      var lx = -68 + lt * 10, llen = (lt % 2) ? 10 : 15;
       ctx.beginPath();
-      ctx.moveTo(lx, 4); ctx.lineTo(lx + 7, 4); ctx.lineTo(lx + 3.5, -8);
+      ctx.moveTo(lx, 4); ctx.lineTo(lx + 8, 4); ctx.lineTo(lx + 4, 4 - llen);
       ctx.closePath(); ctx.fill(); ctx.stroke();
     }
     ctx.restore();
-    /* upper teeth hanging over the bite */
-    ctx.fillStyle = '#fff8e6'; ctx.strokeStyle = INK; ctx.lineWidth = 1.6;
-    for(var ut = 0; ut < 6; ut++){
-      var ux = hx - 88 + ut * 10;
+    /* upper sharp teeth showing along the whole grin, biggest
+       mid-mouth and shrinking toward the corner, over the bite */
+    ctx.fillStyle = '#fffdf4'; ctx.strokeStyle = '#20303c'; ctx.lineWidth = 1.6;
+    var ulens = [15, 21, 23, 20, 17, 14, 11];
+    for(var ut = 0; ut < 7; ut++){
+      var ux = hx - 92 + ut * 10.5, uy = hy + 3 + ut * 0.9;
+      var ulen = ulens[ut];
       ctx.beginPath();
-      ctx.moveTo(ux, hy + 2); ctx.lineTo(ux + 8, hy + 3);
-      ctx.lineTo(ux + 4, hy + 16);
+      ctx.moveTo(ux, uy); ctx.lineTo(ux + 9, uy + 1);
+      ctx.lineTo(ux + 4, uy + ulen);
       ctx.closePath(); ctx.fill(); ctx.stroke();
     }
     ctx.restore();
@@ -1862,10 +1951,11 @@ function drawParachute(){
     ctx.beginPath(); ctx.arc(x,536,20,Math.PI*1.08,Math.PI*1.92); ctx.stroke();
     ctx.beginPath(); ctx.arc(x+42,566,20,Math.PI*1.08,Math.PI*1.92); ctx.stroke();
   }
-  /* shark fin — the black triangle that stays on the surface
-     swimming back and forth the whole time (it never sinks,
-     even while the head is up biting in drawSplash). Swept
-     back against its direction of travel, trailing a wake. */
+  /* the shark patrolling: its grey-blue dorsal fin stays on the
+     surface swimming back and forth the whole time, curved
+     body, white belly, pectoral fin and forked tail visible
+     just under the water behind it — it keeps swimming even
+     while the shark is up biting in drawSplash. */
   var finDir = para.finDir;
   var finBob = reducedMotion() ? 0 : Math.sin(para.time/320) * 1.6;
   var finBase = 513 + finBob;
@@ -1880,14 +1970,58 @@ function drawParachute(){
                 0, Math.PI*0.08, Math.PI*0.92);
     ctx.stroke();
   }
-  ctx.fillStyle = INK;
+  /* in fin-local space +x is the direction of travel, so the
+     curved body trails behind at -x, mostly under the surface */
+  ctx.save();
+  ctx.translate(para.finX, 0); ctx.scale(finDir, 1);
+  ctx.lineJoin = 'round';
+  /* submerged curved body, same proportions as the biting
+     shark: blunt head, arched spine tapering to a forked
+     tail, white belly underneath */
+  ctx.fillStyle = 'rgba(90,110,132,.55)';
   ctx.beginPath();
-  ctx.moveTo(para.finX - finDir*28, finBase);            /* back base */
-  ctx.quadraticCurveTo(para.finX - finDir*20, finBase - 30,
-                       para.finX - finDir*7, finBase - 49);  /* swept tip */
-  ctx.quadraticCurveTo(para.finX + finDir*9, finBase - 27,
-                       para.finX + finDir*26, finBase);      /* front base */
+  ctx.moveTo(34, 518);                         /* snout */
+  ctx.quadraticCurveTo(38, 508, 22, 506);
+  ctx.quadraticCurveTo(-8, 503, -40, 511);     /* arched back */
+  ctx.quadraticCurveTo(-78, 518, -102, 515);
+  ctx.quadraticCurveTo(-116, 505, -130, 502);  /* upper tail lobe */
+  ctx.quadraticCurveTo(-120, 518, -114, 526);  /* notch */
+  ctx.quadraticCurveTo(-126, 540, -128, 554);  /* lower tail lobe */
+  ctx.quadraticCurveTo(-100, 542, -78, 544);
+  ctx.quadraticCurveTo(-26, 556, 20, 540);     /* underside */
+  ctx.quadraticCurveTo(36, 531, 34, 518);
   ctx.closePath(); ctx.fill();
+  ctx.fillStyle = 'rgba(242,244,240,.5)';
+  ctx.beginPath();
+  ctx.moveTo(30, 526);
+  ctx.quadraticCurveTo(-20, 534, -72, 538);
+  ctx.quadraticCurveTo(-96, 540, -106, 536);
+  ctx.quadraticCurveTo(-78, 544, -40, 550);
+  ctx.quadraticCurveTo(4, 552, 22, 539);
+  ctx.quadraticCurveTo(30, 533, 30, 526);
+  ctx.closePath(); ctx.fill();
+  /* pectoral fin hanging under the gills */
+  ctx.fillStyle = 'rgba(72,92,112,.6)';
+  ctx.beginPath();
+  ctx.moveTo(8, 524);
+  ctx.quadraticCurveTo(-4, 542, -16, 558);
+  ctx.quadraticCurveTo(2, 548, 12, 534);
+  ctx.quadraticCurveTo(14, 528, 8, 524);
+  ctx.closePath(); ctx.fill();
+  /* the dorsal fin itself: curved leading edge, swept-back
+     tip, concave trailing edge, same grey-blue as the body */
+  ctx.fillStyle = '#5a6e84'; ctx.strokeStyle = '#20303c'; ctx.lineWidth = 3;
+  ctx.beginPath();
+  ctx.moveTo(25, finBase);                               /* front base */
+  ctx.quadraticCurveTo(11, finBase - 34, -7, finBase - 51); /* swept tip */
+  ctx.quadraticCurveTo(-15, finBase - 26, -30, finBase);    /* back base */
+  ctx.closePath(); ctx.fill(); ctx.stroke();
+  ctx.strokeStyle = 'rgba(190,210,225,.65)'; ctx.lineWidth = 4;
+  ctx.beginPath();
+  ctx.moveTo(16, finBase - 12);
+  ctx.quadraticCurveTo(7, finBase - 30, -3, finBase - 44);
+  ctx.stroke();
+  ctx.restore();
   /* foam where the fin cuts the surface */
   ctx.strokeStyle = 'rgba(240,248,240,.6)'; ctx.lineWidth = 3.4;
   ctx.beginPath();
@@ -2056,30 +2190,71 @@ function drawFire(){
   FIRE_X.forEach(function(sx){
     ctx.beginPath(); ctx.ellipse(sx,524,86,11,0,0,7); ctx.fill();
   });
-  /* ambulance */
-  ctx.fillStyle = INK;
-  roundRect(772,420,164,76,12); ctx.fill();
-  roundRect(858,384,78,52,10); ctx.fill();
+  /* ambulance as a little cargo van: tall boxy cargo body at
+     the back, cab up front with a sloped windscreen and short
+     bonnet, sliding side door the rescued person flies into */
+  ctx.fillStyle = INK; ctx.lineJoin = 'round';
+  ctx.beginPath();
+  ctx.moveTo(784,392);                              /* rear roof corner */
+  ctx.lineTo(856,392);                              /* cargo roof */
+  ctx.quadraticCurveTo(876,392, 892,414);           /* cab roof curve */
+  ctx.lineTo(914,444);                              /* windscreen slope */
+  ctx.quadraticCurveTo(936,452, 938,468);           /* short bonnet */
+  ctx.lineTo(938,490);
+  ctx.quadraticCurveTo(938,500, 926,500);           /* front bumper */
+  ctx.lineTo(778,500);
+  ctx.quadraticCurveTo(766,500, 766,486);
+  ctx.lineTo(766,410);
+  ctx.quadraticCurveTo(766,392, 784,392);           /* rear corner */
+  ctx.closePath(); ctx.fill();
+  /* pale side stripe along the van */
+  ctx.fillStyle = 'rgba(215,223,202,.75)';
+  ctx.fillRect(770,466,164,9);
+  /* cab windows: windscreen following the slope + side window */
   ctx.fillStyle = '#d7dfca';
-  ctx.fillRect(786,438,58,34); ctx.fillRect(874,394,44,30);
+  ctx.beginPath();
+  ctx.moveTo(864,404); ctx.lineTo(884,404);
+  ctx.lineTo(904,440); ctx.lineTo(864,440);
+  ctx.closePath(); ctx.fill();
+  ctx.beginPath();
+  ctx.moveTo(886,410); ctx.quadraticCurveTo(896,424, 906,440);
+  ctx.lineTo(892,440); ctx.closePath(); ctx.fill();
+  /* sliding side door with window and red cross */
+  ctx.strokeStyle = 'rgba(215,223,202,.9)'; ctx.lineWidth = 3.5;
+  roundRect(782,408,58,84,7); ctx.stroke();
+  ctx.fillStyle = '#d7dfca';
+  roundRect(790,416,42,34,5); ctx.fill();
+  ctx.fillStyle = '#c23b2a';
+  ctx.fillRect(804,421,14,24); ctx.fillRect(799,426,24,14);
+  /* sliding rail + door handle */
+  ctx.strokeStyle = 'rgba(215,223,202,.65)'; ctx.lineWidth = 3;
+  ctx.beginPath(); ctx.moveTo(842,424); ctx.lineTo(858,424); ctx.stroke();
+  ctx.fillStyle = '#d7dfca'; ctx.fillRect(830,456,9,5);
+  /* headlight + side mirror */
+  ctx.beginPath(); ctx.ellipse(930,462,7,9,0,0,7); ctx.fill();
   ctx.fillStyle = INK;
-  ctx.fillRect(806,444,18,22); ctx.fillRect(800,450,30,10);
-  /* side door the rescued person flies into */
-  ctx.strokeStyle = 'rgba(215,223,202,.85)'; ctx.lineWidth = 3.5;
-  roundRect(782,428,52,62,6); ctx.stroke();
-  /* flashing roof light */
+  ctx.fillRect(902,428,7,16);
+  /* flashing roof light on the cargo roof */
   if(!still && mode==='playing' && Math.floor(Date.now()/380)%2===0){
     ctx.fillStyle = 'rgba(216,64,31,.9)';
-    ctx.beginPath(); ctx.arc(896,378,9,0,7); ctx.fill();
+    ctx.beginPath(); ctx.arc(846,384,9,0,7); ctx.fill();
     ctx.fillStyle = 'rgba(216,64,31,.28)';
-    ctx.beginPath(); ctx.arc(896,378,19,0,7); ctx.fill();
+    ctx.beginPath(); ctx.arc(846,384,19,0,7); ctx.fill();
+  } else {
+    ctx.fillStyle = 'rgba(216,64,31,.85)';
+    ctx.beginPath(); ctx.arc(846,386,7,0,7); ctx.fill();
   }
-  ctx.fillStyle = INK;
-  ctx.beginPath(); ctx.arc(812,502,21,0,7); ctx.fill();
-  ctx.beginPath(); ctx.arc(892,502,21,0,7); ctx.fill();
-  ctx.fillStyle = '#d7dfca';
-  ctx.beginPath(); ctx.arc(812,502,9,0,7); ctx.fill();
-  ctx.beginPath(); ctx.arc(892,502,9,0,7); ctx.fill();
+  /* wheels in their arches, pale hubcaps */
+  [812,896].forEach(function(wx){
+    ctx.fillStyle = 'rgba(215,223,202,.9)';
+    ctx.beginPath(); ctx.arc(wx,500,25,Math.PI,0); ctx.fill();
+    ctx.fillStyle = INK;
+    ctx.beginPath(); ctx.arc(wx,502,21,0,7); ctx.fill();
+    ctx.fillStyle = '#d7dfca';
+    ctx.beginPath(); ctx.arc(wx,502,9,0,7); ctx.fill();
+    ctx.fillStyle = INK;
+    ctx.beginPath(); ctx.arc(wx,502,3.5,0,7); ctx.fill();
+  });
 
   /* anyone who was not caught, falling / lying dead */
   fire.deaths.forEach(drawDeadPerson);
