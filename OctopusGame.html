@@ -348,7 +348,10 @@ function octopusTick(){
 
 /* ================= PARACHUTE ================= */
 var para = null;
-function resetPara(){ para = {lane:1, items:[], spawnIn:2, heliT:0}; }
+function resetPara(){
+  para = {lane:1, items:[], spawnIn:2, heliT:0,
+          time:0, splashes:[], finX:852, finDir:-1};
+}
 /* the helicopter patrols left/right across the top of the screen
    (and bobs and banks as it goes); heliT only advances while the
    parachute game is on screen and not paused */
@@ -373,7 +376,12 @@ function paraTick(){
     var it = para.items[i]; it.row++;
     if(it.row === 8){
       if(it.lane === para.lane){ addScore(1); sfx('catch'); }
-      else { sfx('splash'); doMiss('跳傘員跌咗落海！'); }
+      else {
+        /* splashdown: keep the parachutist on screen in the sea
+           for a moment (see drawSplash) instead of vanishing */
+        para.splashes.push({x:LANES_X[it.lane], start:para.time});
+        sfx('splash'); doMiss('跳傘員跌咗落海！');
+      }
     } else if(it.row < 8) keep.push(it);
   }
   para.items = keep;
@@ -523,7 +531,23 @@ setInterval(function(){
     }
   }
   if(flash > 0) flash--;
-  if(game==='parachute' && mode!=='paused') para.heliT += dt;
+  if(game==='parachute' && mode!=='paused'){
+    para.heliT += dt;
+    para.time += dt;
+    /* a splash plays out over ~1.9s, including through the
+       1s 'hit' pause and after GAME OVER */
+    para.splashes = para.splashes.filter(function(sp){
+      return para.time - sp.start < 1900;
+    });
+    /* the shark fin glides over to whoever just fell in,
+       then drifts back to its usual spot on the right */
+    var finTarget = para.splashes.length
+      ? Math.min(900, para.splashes[para.splashes.length-1].x + 96)
+      : 852;
+    if(Math.abs(finTarget - para.finX) > 4)
+      para.finDir = finTarget > para.finX ? 1 : -1;
+    para.finX += (finTarget - para.finX) * Math.min(1, dt/420);
+  }
   requestDraw();
 }, 90);
 
@@ -1207,6 +1231,131 @@ function drawHeli(){
   ctx.restore();
 }
 
+/* A parachutist who misses the boat: big splash of droplets, the
+   canopy collapsing onto the water beside them, arms waving as
+   they bob and slowly sink, ripples spreading out and a few
+   bubbles where they went under. Plays over ~1.9 seconds. */
+function drawSplash(sp){
+  var age = Math.max(0, (para.time - sp.start) / 1000);
+  var x = sp.x, surf = 514, rm = reducedMotion();
+  function rnd(i){ var v = Math.sin(i * 127.1 + sp.x) * 43758.5453; return v - Math.floor(v); }
+  function ease(p){ return p * p * (3 - 2 * p); }
+  ctx.save();
+  ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+
+  /* expanding ripples */
+  for(var k=0;k<3;k++){
+    var rp = (age - k*0.3) / 1.3;
+    if(rp <= 0 || rp >= 1) continue;
+    ctx.strokeStyle = 'rgba(240,248,240,' + (0.8*(1-rp)).toFixed(3) + ')';
+    ctx.lineWidth = 4.5 - rp*2.5;
+    ctx.beginPath();
+    ctx.ellipse(x, surf+6, 20 + rp*108, 5 + rp*19, 0, 0, 7);
+    ctx.stroke();
+  }
+  /* churned-up foam where they went in */
+  var foamP = Math.min(1, age / 0.18);
+  ctx.fillStyle = 'rgba(242,250,246,' + (0.85*foamP*(1 - Math.max(0, age-1.1)/0.8)).toFixed(3) + ')';
+  ctx.beginPath();
+  ctx.ellipse(x, surf+4, 30 + Math.min(age,1)*44, 8 + Math.min(age,1)*7, 0, 0, 7);
+  ctx.fill();
+  [[-34,2,13],[30,5,11],[-14,9,9],[16,10,8]].forEach(function(f){
+    ctx.beginPath();
+    ctx.ellipse(x + f[0]*(0.5 + Math.min(age,1)*0.7), surf + f[1], f[2], f[2]*0.42, 0, 0, 7);
+    ctx.fill();
+  });
+
+  /* the canopy collapsing onto the surface and slowly sinking */
+  var cp = ease(Math.min(1, age / 0.55));
+  var sinkP = Math.max(0, (age - 0.9) / 0.9);
+  var canX = x - 46*cp, canY = 474 + cp*40 + sinkP*12;
+  var canRx = 46 - cp*12, canRy = 30 - cp*21;
+  ctx.globalAlpha = 1 - sinkP*0.6;
+  ctx.fillStyle = INK;
+  ctx.beginPath();
+  ctx.ellipse(canX, canY, canRx, canRy, -0.1*cp, Math.PI, 0);
+  ctx.closePath(); ctx.fill();
+  ctx.fillStyle = '#c9d2bd';
+  ctx.beginPath();
+  ctx.ellipse(canX, canY, canRx*0.36, canRy*0.8, -0.1*cp, Math.PI, 0);
+  ctx.closePath(); ctx.fill();
+  ctx.globalAlpha = 1;
+
+  /* the parachutist: plunges in, bobs with arms waving for help,
+     then slips under. Clipped at the waterline so the body
+     disappears into the sea as they sink. */
+  var plunge = ease(Math.min(1, age / 0.3)) * 11;
+  var bob = rm ? 0 : Math.sin(age * 7) * 3 * Math.min(1, age*3);
+  var under = ease(Math.max(0, Math.min(1, (age - 1.0) / 0.65))) * 48;
+  var headY = 486 + plunge + bob + under;
+  if(headY < surf + 18){
+    ctx.save();
+    ctx.beginPath(); ctx.rect(x-90, 380, 180, surf+5-380); ctx.clip();
+    /* shroud lines from the collapsed canopy to the shoulders */
+    ctx.strokeStyle = 'rgba(38,49,43,' + (0.75*(1-sinkP)).toFixed(3) + ')';
+    ctx.lineWidth = 3.4;
+    ctx.beginPath();
+    ctx.moveTo(canX - canRx + 3, canY - 2); ctx.lineTo(x - 7, headY + 17);
+    ctx.moveTo(canX + canRx - 3, canY - 2); ctx.lineTo(x + 7, headY + 17);
+    ctx.stroke();
+    ctx.fillStyle = INK; ctx.strokeStyle = INK;
+    ctx.beginPath(); ctx.arc(x, headY, 12, 0, 7); ctx.fill();      /* head */
+    ctx.lineWidth = 10;
+    ctx.beginPath(); ctx.moveTo(x, headY+11); ctx.lineTo(x, surf+12); ctx.stroke(); /* torso */
+    var wave = rm ? 0 : Math.sin(age * 13) * 9;
+    ctx.lineWidth = 7.5;
+    ctx.beginPath();
+    ctx.moveTo(x, headY+16); ctx.lineTo(x-24, headY-14+wave);
+    ctx.moveTo(x, headY+16); ctx.lineTo(x+24, headY-14-wave);
+    ctx.stroke();
+    ctx.beginPath(); ctx.arc(x-25, headY-15+wave, 5, 0, 7); ctx.fill();
+    ctx.beginPath(); ctx.arc(x+25, headY-15-wave, 5, 0, 7); ctx.fill();
+    ctx.restore();
+  }
+
+  /* crown of spray and flying droplets in the first moment */
+  if(age < 0.6 && !rm){
+    var crown = Math.sin(Math.min(1, age/0.6) * Math.PI);
+    ctx.strokeStyle = 'rgba(232,246,242,' + (0.9*crown).toFixed(3) + ')';
+    ctx.lineWidth = 5;
+    for(var s=-3;s<=3;s++){
+      var sh = (34 - Math.abs(s)*6) * crown;
+      ctx.beginPath();
+      ctx.moveTo(x + s*11, surf);
+      ctx.quadraticCurveTo(x + s*17, surf - sh*0.75, x + s*21, surf - sh);
+      ctx.stroke();
+    }
+  }
+  if(age < 0.9){
+    var n = rm ? 8 : 26;
+    for(var i=0;i<n;i++){
+      var vx = (rnd(i) - 0.5) * 320;
+      var vy = -(130 + rnd(i+40) * 165);
+      var dx = x + vx * age;
+      var dy = surf - 4 + vy * age + 330 * age * age;
+      if(dy > surf + 4) continue;
+      ctx.fillStyle = 'rgba(233,247,243,' + (0.95 - age*0.55).toFixed(3) + ')';
+      ctx.strokeStyle = 'rgba(56,110,128,.4)'; ctx.lineWidth = 1.4;
+      ctx.beginPath();
+      ctx.arc(dx, dy, 2.4 + rnd(i+80)*3.2, 0, 7);
+      ctx.fill(); ctx.stroke();
+    }
+  }
+  /* bubbles rising where they went under */
+  if(age > 1.05){
+    for(var b=0;b<6;b++){
+      var bp = (age - 1.05 - b*0.09) / 0.55;
+      if(bp <= 0 || bp >= 1) continue;
+      ctx.strokeStyle = 'rgba(240,248,240,' + (0.85*(1-bp)).toFixed(3) + ')';
+      ctx.lineWidth = 2.4;
+      ctx.beginPath();
+      ctx.arc(x + (rnd(b+120)-0.5)*44, surf + 12 - bp*16, 2.5 + rnd(b+160)*3.5, 0, 7);
+      ctx.stroke();
+    }
+  }
+  ctx.restore();
+}
+
 function drawParachute(){
   lcdBg('#bccabd','#8fae9d');
   /* clouds + sea */
@@ -1221,10 +1370,14 @@ function drawParachute(){
     ctx.beginPath(); ctx.arc(x,536,20,Math.PI*1.08,Math.PI*1.92); ctx.stroke();
     ctx.beginPath(); ctx.arc(x+42,566,20,Math.PI*1.08,Math.PI*1.92); ctx.stroke();
   }
-  /* shark fin */
+  /* shark fin — glides over to a splashdown, then drifts back */
   ctx.fillStyle = INK;
-  ctx.beginPath(); ctx.moveTo(852,512); ctx.quadraticCurveTo(878,462,896,512);
+  ctx.beginPath();
+  ctx.moveTo(para.finX-24,512);
+  ctx.quadraticCurveTo(para.finX + para.finDir*12, 460, para.finX+22, 512);
   ctx.closePath(); ctx.fill();
+  ctx.strokeStyle = 'rgba(240,248,240,.55)'; ctx.lineWidth = 3.4; ctx.lineCap = 'round';
+  ctx.beginPath(); ctx.ellipse(para.finX, 515, 34, 6, 0, Math.PI*0.08, Math.PI*0.92); ctx.stroke();
   /* palm tree island */
   ctx.strokeStyle = 'rgba(52,110,80,.7)'; ctx.lineWidth = 10;
   ctx.beginPath(); ctx.moveTo(66,512); ctx.quadraticCurveTo(58,440,84,392); ctx.stroke();
@@ -1268,6 +1421,8 @@ function drawParachute(){
   ctx.closePath(); ctx.fill();
   ctx.fillStyle = '#c9d2bd'; ctx.fillRect(bx-72,494,144,7);
   person(bx, 452, 0.95, 'stand');
+  /* anyone who just fell in the sea, splashing on the surface */
+  para.splashes.forEach(drawSplash);
 }
 
 function drawFire(){
