@@ -228,7 +228,7 @@ var GAMES = {
   parachute: {title:'PARACHUTE', zh:'跳傘', model:'PR-21 · 1981', track:'空中漫遊曲',
     how:'直升機喺天上左右來回飛行，喺唔同位置放跳傘員落嚟；睇準佢哋飄向邊條線，左右移動小艇接住佢哋（每個 +1 分）。鯊魚鰭一路喺海面游嚟游去——跳傘員跌落海，鯊魚就會半個頭伸出水面咬佢，失誤一次，3 次就完。'},
   fire:      {title:'FIRE', zh:'救火', model:'FR-27 · 1981', track:'救火警報曲',
-    how:'大廈火燭，有人跳落嚟！左右移動彈床接住佢哋，彈起之後佢哋會分三級高度逐格跳去下一格，睇準佢哋跌落邊格就移彈床去接，逐格彈去右邊救護車（每彈一下 +1 分，成功上車再 +5 分）。接唔到就會跌落地跌死，失誤一次。'},
+    how:'大廈火燭，有人跳落嚟！一開始啲人出得唔密，左右移動彈床接住佢哋；彈起之後佢哋會分四至六級高度逐格跳去下一格，每次彈高有高有低，睇準佢哋跌落邊格就移彈床去接，逐格彈去右邊救護車（每彈一下 +1 分，成功上車再 +5 分）。分數越高，啲人出得越密、郁得越快。接唔到就會跌落地跌死，失誤一次。'},
   ball:      {title:'BALL', zh:'拋波', model:'AC-01 · 1980', track:'彈跳雜耍曲',
     how:'左右移動雙手接波再拋返上去（每接一下 +1 分）。波跌落地就失誤一次，3 次就完。GAME B 會同時拋 3 個波。'}
 };
@@ -418,25 +418,43 @@ function paraTick(){
 
 /* ================= FIRE ================= */
 /* A catch launches the person to the next stage (or into the
-   ambulance) in stepped hops — three height levels up, three
-   back down, like the old LCD segments, with no route line or
-   landing ring drawn. A miss lets them keep falling to the
-   ground with a fatal splat. Timing matches the old grid
-   version: the drop from the building takes 7 ticks, each
-   bounce arc 5. */
+   ambulance) in stepped hops — four to six height levels up
+   and back down, like the old LCD segments, with no route line
+   or landing ring drawn. Every bounce peaks at a different
+   height: some launch high, some stay low. A miss lets them
+   keep falling to the ground with a fatal splat. People come
+   out slowly at first; as the score climbs they arrive more
+   often and move faster (see fireSpawnGap and tickMs). The
+   drop from the building takes 7 ticks, each bounce arc
+   about 5. */
 var FIRE_X = [300, 480, 660];   /* trampoline stages */
 var FIRE_Y = 458;               /* person centre when on the trampoline */
 var fire = null;
 function resetFire(){
-  fire = {lane:0, items:[], spawnIn:2, time:0, deaths:[], bounces:[]};
+  fire = {lane:0, items:[], spawnIn:3, time:0, deaths:[], bounces:[]};
 }
 resetFire();
+/* ticks between new people jumping out: a gentle gap to start
+   with, shrinking a tick at a time as the score rises */
+function fireSpawnGap(){
+  if(diff==='B') return Math.max(5, 9 - Math.floor(score/16));
+  return Math.max(6, 10 - Math.floor(score/18));
+}
+/* each bounce gets its own peak height and its own number of
+   stepped levels (even, so the peak sits mid-arc) */
+function fireArcHeight(deliver){
+  return deliver ? 135 + Math.random()*70
+                 : 180 + Math.random()*110;
+}
+function fireArcSteps(){
+  return [8,10,12][Math.floor(Math.random()*3)];
+}
 function fireTick(){
   /* spawning only; movement is time-based in updateFire so the
      arcs and the death fall animate smoothly between ticks */
   fire.spawnIn--;
   if(fire.spawnIn <= 0){
-    fire.spawnIn = diff==='B' ? 4 : 6;
+    fire.spawnIn = fireSpawnGap();
     if(fire.items.length < 4)
       fire.items.push({kind:'drop', stage:0, t:0, dur:tickMs()*7,
                        fromX:238, fromY:190, toX:FIRE_X[0], toY:FIRE_Y});
@@ -458,13 +476,15 @@ function firePosAt(it, t){
   }
   var q = (t-0.07)/0.93;
   /* stepped bounce: hop between fixed spots along the arc —
-     three height levels up, three back down — holding each
-     spot briefly instead of gliding smoothly */
+     four to six height levels up, the same back down (this
+     bounce's own step count) — holding each spot briefly
+     instead of gliding smoothly */
   q = Math.max(0, Math.min(1, q));
-  var sf = q * 6, seg = Math.min(5, Math.floor(sf)), f = sf - seg;
+  var steps = it.steps || 10;
+  var sf = q * steps, seg = Math.min(steps-1, Math.floor(sf)), f = sf - seg;
   var glide = Math.min(1, f / 0.45);
   glide = glide * glide * (3 - 2 * glide);
-  var qEff = (seg + glide) / 6;
+  var qEff = (seg + glide) / steps;
   var x = it.fromX + (it.toX-it.fromX)*qEff;
   var y = it.fromY + (it.toY-it.fromY)*qEff - 4*it.h*qEff*(1-qEff);
   /* lean back on the way up, tip forward on the way down */
@@ -502,13 +522,20 @@ function updateFire(dt){
       if(it.stage >= 2){
         addScore(5); sfx('deliver');
         setStatus('成功送上救護車 +5 分！');
+        var dh = fireArcHeight(true);
         keep.push({kind:'arc', deliver:true, stage:3, t:0,
-                   dur:Math.max(650, tickMs()*3),
-                   fromX:FIRE_X[2], fromY:FIRE_Y, toX:812, toY:438, h:165});
+                   /* a higher launch hangs in the air a touch
+                      longer, a low one comes down sooner */
+                   dur:Math.max(650, tickMs()*3*(0.92 + (dh-135)/70*0.16)),
+                   fromX:FIRE_X[2], fromY:FIRE_Y, toX:812, toY:438,
+                   h:dh, steps:fireArcSteps()});
       } else {
-        keep.push({kind:'arc', stage:it.stage+1, t:0, dur:tickMs()*5,
+        var ah = fireArcHeight(false);
+        keep.push({kind:'arc', stage:it.stage+1, t:0,
+                   dur:tickMs()*5*(0.92 + (ah-180)/110*0.16),
                    fromX:FIRE_X[it.stage], fromY:FIRE_Y,
-                   toX:FIRE_X[it.stage+1], toY:FIRE_Y, h:235});
+                   toX:FIRE_X[it.stage+1], toY:FIRE_Y,
+                   h:ah, steps:fireArcSteps()});
       }
     } else {
       /* nobody under them: they keep falling and hit the ground */
@@ -664,7 +691,15 @@ function tickMs(){
     ob -= score * 30;
     return Math.max(diff==='B' ? 270 : 340, ob);
   }
-  var base = {parachute:440, fire:400, ball:330}[game];
+  if(game==='fire'){
+    /* starts slower than before — people drop and bounce at an
+       easy pace — then every point shaves the tick down, so
+       the whole game (spawn gap included, since that counts
+       ticks) keeps speeding up as the score climbs */
+    var fb = (diff==='B' ? 365 : 430) - score * 2;
+    return Math.max(diff==='B' ? 215 : 255, fb);
+  }
+  var base = {parachute:440, ball:330}[game];
   if(diff==='B') base *= 0.72;
   base -= Math.min(170, score * 3);
   return Math.max(190, base);
