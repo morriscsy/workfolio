@@ -1119,12 +1119,19 @@ function diver(x,y,carrying,angle,flip,scale){
   ctx.beginPath(); ctx.arc(54,18,7.5,0,7); ctx.fill();
 
   if(carrying){
-    /* sack of gold in the front hand */
-    ctx.beginPath(); ctx.arc(62,36,16,0,7); ctx.fill();
+    /* sack of gold in the front hand — the bag itself is gold */
+    ctx.strokeStyle = INK; ctx.lineWidth = 3;
+    ctx.fillStyle = '#e6b13e';
+    ctx.beginPath(); ctx.arc(62,36,16,0,7); ctx.fill(); ctx.stroke();
     ctx.beginPath();
     ctx.moveTo(52,24); ctx.lineTo(56,12); ctx.lineTo(66,12); ctx.lineTo(70,24);
-    ctx.closePath(); ctx.fill();
-    ctx.fillStyle = '#dfe6d2'; ctx.font = '900 19px sans-serif';
+    ctx.closePath(); ctx.fill(); ctx.stroke();
+    /* tied neck band + a bright sheen so it reads as gold, not cloth */
+    ctx.fillStyle = '#b97e0e';
+    ctx.fillRect(53,21,16,5);
+    ctx.fillStyle = 'rgba(255,240,184,.85)';
+    ctx.beginPath(); ctx.ellipse(55,30,4.5,7,-0.5,0,7); ctx.fill();
+    ctx.fillStyle = '#6e4a05'; ctx.font = '900 19px sans-serif';
     ctx.textAlign = 'center'; ctx.fillText('$',62,43);
   }
   ctx.restore();
