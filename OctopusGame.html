@@ -236,7 +236,107 @@ var ORDER = ['octopus','parachute','fire','ball'];
 
 var game = 'octopus', mode = 'idle'; /* idle | playing | paused | hit | over | clock */
 var diff = 'A', score = 0, misses = 0, soundOn = true;
+/* ============================================================
+   PERMANENT HIGH-SCORE KEYS — STANDING RULE (Morris, 19 Dec 2026):
+   「無論個程式點樣改，都要保留返個最高紀錄。」
+   No matter how this program changes in future updates, the
+   highest record must always be preserved.
+   - These localStorage keys are PERMANENT and version-independent:
+     never rename them, never add a version suffix, never clear
+     or reset them on update, restart or game over.
+   - One record per game (shared by GAME A and GAME B, as before).
+   - On load we also scan for any older/alternate keys for this
+     handheld and take the MAXIMUM, so a value stored under an
+     old key migrates forward instead of being lost. Old keys
+     are left untouched (never deleted).
+   - A new record is written the moment it is scored (addScore),
+     not only at game over, so closing the page mid-run keeps it.
+   ============================================================ */
+var HI_KEY_PREFIX = 'octopus-handheld:high-score:';
 var hi = {octopus:0, parachute:0, fire:0, ball:0};
+function hiStorage(){
+  try{ return window.localStorage || null; }catch(e){ return null; }
+}
+function hiParseValue(raw, g){
+  /* accepts a plain number string, or a JSON object keyed by game
+     (possibly nested per GAME A/B) from an older storage shape */
+  if(raw == null) return 0;
+  var n = parseInt(raw, 10);
+  if(isFinite(n) && String(raw).trim() === String(n)) return Math.max(0, n);
+  try{
+    var obj = JSON.parse(raw), best = 0;
+    (function walk(v, keyMatches){
+      if(typeof v === 'number' && keyMatches && isFinite(v))
+        best = Math.max(best, Math.floor(v));
+      else if(v && typeof v === 'object')
+        Object.keys(v).forEach(function(k){
+          walk(v[k], keyMatches || k === g ||
+               k.toLowerCase().indexOf(g) !== -1);
+        });
+    })(obj, false);
+    return Math.max(0, best);
+  }catch(e){ return 0; }
+}
+function loadHi(){
+  var store = hiStorage();
+  if(!store) return;
+  try{
+    for(var i = 0; i < store.length; i++){
+      var key = store.key(i);
+      if(!key) continue;
+      var lk = key.toLowerCase();
+      /* only this handheld's keys: permanent keys, plus any older
+         key mentioning the handheld / a game together with a
+         high-score marker (incl. per-GAME-A/B variants) */
+      var ours = lk.indexOf(HI_KEY_PREFIX) === 0 ||
+        ((lk.indexOf('octopus') !== -1 || lk.indexOf('ba-zhua') !== -1 ||
+          lk.indexOf('handheld') !== -1) &&
+         (lk.indexOf('hi') !== -1 || lk.indexOf('high') !== -1 ||
+          lk.indexOf('record') !== -1 || lk.indexOf('best') !== -1));
+      if(!ours) continue;
+      /* which game does this key name? Strip the app name first
+         ('octopus-handheld' is the machine, not the 八爪魚 game);
+         if several game names remain, the last one is the subject
+         (e.g. 'octopus-hi-parachute'). A key naming no game may
+         hold a JSON object covering all four. */
+      var lkGames = lk.replace(HI_KEY_PREFIX, '')
+        .replace(/octopus-handheld/g, '')
+        .replace(/ba-zhua-yu(-shou-ti-you-xi-ji)?/g, '');
+      var namedGame = null, namedAt = -1;
+      ORDER.forEach(function(x){
+        var at = lkGames.lastIndexOf(x);
+        if(at > namedAt){ namedAt = at; namedGame = x; }
+      });
+      ORDER.forEach(function(g){
+        if(namedGame && namedGame !== g) return;
+        var v = hiParseValue(store.getItem(key), g);
+        if(v > hi[g]) hi[g] = v; /* migrate forward: max wins, never reset */
+      });
+    }
+  }catch(e){ /* storage unavailable (private mode): play on in-memory */ }
+  /* write the migrated maximum back under the permanent keys so it
+     survives even if an old key is later removed by something else */
+  ORDER.forEach(function(g){ if(hi[g] > 0) saveHi(g); });
+}
+function saveHi(g){
+  var store = hiStorage();
+  if(!store) return;
+  try{
+    var key = HI_KEY_PREFIX + g;
+    var existing = hiParseValue(store.getItem(key), g);
+    /* never write a lower value over a stored record */
+    if(hi[g] > existing) store.setItem(key, String(hi[g]));
+    else if(existing > hi[g]) hi[g] = existing;
+  }catch(e){ /* keep playing; in-memory record still shows */ }
+}
+loadHi();
+/* belt and braces: flush records when the page is hidden/closed */
+window.addEventListener('pagehide', function(){
+  ORDER.forEach(saveHi);
+});
+document.addEventListener('visibilitychange', function(){
+  if(document.visibilityState === 'hidden') ORDER.forEach(saveHi);
+});
 var cleared50 = false;
 /* breaking the high-score record: the score number turns gold and
    bursts (see hud). recordTarget is the record as it stood when
@@ -649,7 +749,7 @@ function ballTick(){
 function addScore(n){
   var prev = score;
   score += n;
-  if(score > hi[game]) hi[game] = score;
+  if(score > hi[game]){ hi[game] = score; saveHi(game); } /* persist the new record immediately — see PERMANENT HIGH-SCORE KEYS above */
   if(prev <= recordTarget && score > recordTarget){
     if(!recordBroken){
       recordBroken = true; recordFxAt = Date.now(); sfx('record');
