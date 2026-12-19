@@ -224,9 +224,9 @@ function requestDraw(){
 
 var GAMES = {
   octopus:   {title:'OCTOPUS', zh:'八爪魚', model:'OC-22 · 1981', track:'海洋冒險曲',
-    how:'撳 RIGHT 沿虛線路由左上角隻船爬落水、潛落海底，再行去右下角寶箱拎金袋；撳 LEFT 游返上船交貨——要攞住金袋返到上船先計 1 分，淨係拎到唔計分。分數越高，八爪魚觸手郁得越快。右上角八爪魚四條長觸手會慢慢伸落嚟阻路，黃圈係警告、紅圈嗰格唔好企。俾捉住唔使返起點，失誤 3 次就完，攞夠 50 分會清除失誤。'},
+    how:'撳 RIGHT 沿虛線路由左上角隻船爬落水、潛落海底，再行去右下角寶箱拎金袋；撳 LEFT 游返上船交貨——要攞住金袋返到上船先計 1 分，淨係拎到唔計分。分數越高，八爪魚觸手郁得越快。右上角八爪魚四條長觸鬚會慢慢伸落嚟阻路，黃圈係警告、紅圈最危險——觸鬚掂到潛水員就當輸，計一次失誤。俾捉住唔使返起點，失誤 3 次就完，攞夠 50 分會清除失誤。'},
   parachute: {title:'PARACHUTE', zh:'跳傘', model:'PR-21 · 1981', track:'空中漫遊曲',
-    how:'直升機喺天上左右來回飛行，喺唔同位置放跳傘員落嚟；睇準佢哋飄向邊條線，左右移動小艇接住佢哋（每個 +1 分）。海面嗰個黑色三角係鯊魚鰭——跳傘員跌落海，鯊魚就會突個頭出嚟咬佢，失誤一次，3 次就完。'},
+    how:'直升機喺天上左右來回飛行，喺唔同位置放跳傘員落嚟；睇準佢哋飄向邊條線，左右移動小艇接住佢哋（每個 +1 分）。鯊魚鰭一路喺海面游嚟游去——跳傘員跌落海，鯊魚就會半個頭伸出水面咬佢，失誤一次，3 次就完。'},
   fire:      {title:'FIRE', zh:'救火', model:'FR-27 · 1981', track:'救火警報曲',
     how:'大廈火燭，有人跳落嚟！左右移動彈床接住佢哋，逐格彈去右邊救護車（每彈一下 +1 分，成功上車再 +5 分）。跌落地就失誤一次。'},
   ball:      {title:'BALL', zh:'拋波', model:'AC-01 · 1980', track:'彈跳雜耍曲',
@@ -324,9 +324,26 @@ function octopusMove(dir){
   checkTentacleHit();
 }
 function tentacleDanger(i){ return oct.tents[i].len >= 3; }
+/* A tentacle that touches the diver counts as a miss. Tested
+   against the arm's actual curve (the same quadratic drawOctopus
+   paints), not just its target node: a fully extended arm also
+   sweeps over the node to its right, and touching the diver
+   there counts too. The 32px reach is tuned so a warning-length
+   arm (len 2, yellow ring) never quite touches. */
 function checkTentacleHit(){
+  var dp = PATH[oct.pos];
   for(var i=0;i<TENT.length;i++){
-    if(tentacleDanger(i) && oct.pos === TENT[i].node){ doMiss('俾八爪魚捉住咗！'); return true; }
+    var frac = [0.3,0.55,0.8,1][oct.tents[i].len];
+    var sx = 800 + TENT[i].rx, sy = 142 + TENT[i].ry;
+    var cx = TENT[i].cx, cy = TENT[i].cy;
+    var ex = PATH[TENT[i].node][0], ey = PATH[TENT[i].node][1];
+    for(var s=0;s<=24;s++){
+      var t = frac * s / 24, mt = 1 - t;
+      var px = mt*mt*sx + 2*mt*t*cx + t*t*ex;
+      var py = mt*mt*sy + 2*mt*t*cy + t*t*ey;
+      var dx = px - dp[0], dy = py - dp[1];
+      if(dx*dx + dy*dy < 32*32){ doMiss('俾八爪魚觸鬚掂到！'); return true; }
+    }
   }
   return false;
 }
@@ -553,9 +570,12 @@ setInterval(function(){
       if(spAge >= 980 && !sp.bit){ sp.bit = true; sfx('chomp'); }
       if(spAge >= 1300 && !sp.bit2){ sp.bit2 = true; sfx('chomp'); }
     });
-    /* the black triangle fin just lurks on the right; it sinks
-       out of sight while the shark's head is up biting */
-    para.finX += (852 - para.finX) * Math.min(1, dt/420);
+    /* the fin patrols the surface back and forth the whole time,
+       turning round at each end — it never sinks out of sight,
+       not even while the shark's head is up biting */
+    para.finX += para.finDir * (reducedMotion() ? 0.028 : 0.082) * dt;
+    if(para.finX < 150){ para.finX = 150; para.finDir = 1; }
+    else if(para.finX > 884){ para.finX = 884; para.finDir = -1; }
   }
   requestDraw();
 }, 90);
@@ -1257,9 +1277,10 @@ function drawHeli(){
 
 /* A parachutist who misses the boat: big splash of droplets, the
    canopy collapsing onto the water beside them, arms waving as
-   they bob — then the shark's head pops up beside them, jaws
-   wide, bites them and sinks back under with them, leaving
-   ripples, foam and bubbles. ~2.4 seconds. */
+   they bob — then the shark lunges up beside them with only
+   half its head out of the water, jaws wide, bites them and
+   sinks back under with them, leaving ripples, foam and
+   bubbles. ~2.4 seconds. */
 function drawSplash(sp){
   var age = Math.max(0, (para.time - sp.start) / 1000);
   var x = sp.x, surf = 514, rm = reducedMotion();
@@ -1317,16 +1338,19 @@ function drawSplash(sp){
   ctx.globalAlpha = 1;
 
   /* ---- the shark's head ----
-     No whole shark swimming over: just its head pops up out of
-     the sea right beside the parachutist, jaws wide, bites them,
-     then sinks back under with them. */
+     No whole shark swimming over, and never the whole head
+     either: it lunges up tilted, snout and jaws breaking the
+     surface while the back half of the head stays under water,
+     bites the parachutist, then sinks back under with them. */
   function clamp01(v){ return Math.max(0, Math.min(1, v)); }
   var rise = ease(clamp01((age - 0.45) / 0.38));
   var drag = ease(clamp01((age - 1.32) / 0.62));
   var thrash = (!rm && age > 0.98 && age < 1.75)
     ? Math.sin((age - 0.98) * 24) * (1 - drag) * 4 : 0;
   var hx = x + 98 + drag * 30;             /* back of the head */
-  var hy = 492 + (1 - rise) * 82 + drag * 88 + thrash * 0.35;
+  /* hy sits right at the waterline (surf = 514): with the upward
+     tilt below, only about half the head is ever above water */
+  var hy = 512 + (1 - rise) * 72 + drag * 84 + thrash * 0.35;
   var jaw = ease(clamp01((age - 0.5) / 0.35)) *
             (1 - ease(clamp01((age - 0.9) / 0.12))) * 0.55 + 0.04;
   if(age > 1.1 && age < 1.34) /* second chomp */
@@ -1338,6 +1362,9 @@ function drawSplash(sp){
        (and sinks back into) the sea */
     ctx.beginPath(); ctx.rect(x-150, 360, 360, surf+10-360); ctx.clip();
     ctx.translate(thrash * 0.3, 0);
+    /* lunge tilt: snout and jaws up out of the water, the back
+       half of the head still submerged */
+    ctx.translate(hx, hy); ctx.rotate(0.16); ctx.translate(-hx, -hy);
     var SHARK = '#31424a';
     ctx.fillStyle = SHARK; ctx.strokeStyle = INK; ctx.lineWidth = 3.5;
     ctx.beginPath();
@@ -1398,7 +1425,7 @@ function drawSplash(sp){
   var shake = (!rm && age > 0.98 && age < 1.6)
     ? Math.sin(age * 42) * 3.5 * (1 - drag) : 0;
   var px = x + drag * 30 + shake;
-  var headY = 474 + plunge + bob + drag * 62;
+  var headY = 482 + plunge + bob + drag * 62;
   if(headY < surf + 18){
     ctx.save();
     ctx.beginPath(); ctx.rect(x-100, 380, 280, surf+5-380); ctx.clip();
@@ -1429,6 +1456,7 @@ function drawSplash(sp){
     ctx.save();
     ctx.beginPath(); ctx.rect(x-150, 360, 360, surf+10-360); ctx.clip();
     ctx.translate(thrash * 0.3, 0);
+    ctx.translate(hx, hy); ctx.rotate(0.16); ctx.translate(-hx, -hy);
     /* lower jaw, hinged at the back of the mouth */
     ctx.save();
     ctx.translate(hx - 18, hy + 9);
@@ -1534,27 +1562,37 @@ function drawParachute(){
     ctx.beginPath(); ctx.arc(x,536,20,Math.PI*1.08,Math.PI*1.92); ctx.stroke();
     ctx.beginPath(); ctx.arc(x+42,566,20,Math.PI*1.08,Math.PI*1.92); ctx.stroke();
   }
-  /* shark fin — the black triangle lurking on the right. When
-     someone falls in it sinks out of sight and the shark's head
-     pops up beside them instead (drawSplash); afterwards the
-     fin rises again */
-  var finScale = 1;
-  var latestSp = para.splashes[para.splashes.length-1];
-  if(latestSp){
-    var spAge2 = para.time - latestSp.start;
-    if(spAge2 < 400) finScale = 1 - spAge2 / 400;
-    else if(spAge2 < 1950) finScale = 0;
-    else finScale = Math.min(1, (spAge2 - 1950) / 400);
-  }
-  if(finScale > 0.02){
-    ctx.fillStyle = INK;
+  /* shark fin — the black triangle that stays on the surface
+     swimming back and forth the whole time (it never sinks,
+     even while the head is up biting in drawSplash). Swept
+     back against its direction of travel, trailing a wake. */
+  var finDir = para.finDir;
+  var finBob = reducedMotion() ? 0 : Math.sin(para.time/320) * 1.6;
+  var finBase = 513 + finBob;
+  /* wake ripples trailing behind the fin */
+  ctx.lineCap = 'round';
+  for(var wk=0; wk<3; wk++){
+    var wp = ((para.time/900) + wk/3) % 1;
+    ctx.strokeStyle = 'rgba(240,248,240,' + (0.5*(1-wp)).toFixed(3) + ')';
+    ctx.lineWidth = 3.2 - wp*1.4;
     ctx.beginPath();
-    ctx.moveTo(para.finX-24,512);
-    ctx.quadraticCurveTo(para.finX + para.finDir*12, 512 - 52*finScale, para.finX+22, 512);
-    ctx.closePath(); ctx.fill();
-    ctx.strokeStyle = 'rgba(240,248,240,.55)'; ctx.lineWidth = 3.4; ctx.lineCap = 'round';
-    ctx.beginPath(); ctx.ellipse(para.finX, 515, 34, 6, 0, Math.PI*0.08, Math.PI*0.92); ctx.stroke();
+    ctx.ellipse(para.finX - finDir*(26 + wp*46), 516, 16 + wp*30, 3.5 + wp*4,
+                0, Math.PI*0.08, Math.PI*0.92);
+    ctx.stroke();
   }
+  ctx.fillStyle = INK;
+  ctx.beginPath();
+  ctx.moveTo(para.finX - finDir*28, finBase);            /* back base */
+  ctx.quadraticCurveTo(para.finX - finDir*20, finBase - 30,
+                       para.finX - finDir*7, finBase - 49);  /* swept tip */
+  ctx.quadraticCurveTo(para.finX + finDir*9, finBase - 27,
+                       para.finX + finDir*26, finBase);      /* front base */
+  ctx.closePath(); ctx.fill();
+  /* foam where the fin cuts the surface */
+  ctx.strokeStyle = 'rgba(240,248,240,.6)'; ctx.lineWidth = 3.4;
+  ctx.beginPath();
+  ctx.ellipse(para.finX, 515, 36, 6, 0, Math.PI*0.08, Math.PI*0.92);
+  ctx.stroke();
   /* palm tree island */
   ctx.strokeStyle = 'rgba(52,110,80,.7)'; ctx.lineWidth = 10;
   ctx.beginPath(); ctx.moveTo(66,512); ctx.quadraticCurveTo(58,440,84,392); ctx.stroke();
