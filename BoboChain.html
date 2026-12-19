@@ -92,16 +92,28 @@
   .pending-line.warn{ color:#e05260; }
   #incomingBox{ display:none; }
   body.vs #incomingBox{ display:block; }
-  /* controls */
-  #controls{ grid-area:controls; display:grid; grid-template-columns:repeat(5,1fr); gap:8px; max-width:820px; width:100%; margin:0 auto; }
-  .ctl{
-    border:0; border-radius:18px; color:#fff; font:inherit; cursor:pointer; touch-action:none;
-    min-height:86px; padding:6px 2px; box-shadow:0 6px 0 rgba(0,0,0,.22), var(--shadow);
-    display:flex; flex-direction:column; align-items:center; justify-content:center; gap:1px;
+  /* controls: two thumb clusters — 向左/向右 side by side on the left,
+     旋轉/加速落/直接落 grouped on the right, separated by a wider gap */
+  #controls{
+    grid-area:controls; display:flex; align-items:stretch;
+    gap:clamp(16px,4.5vw,26px); max-width:860px; width:100%; margin:0 auto;
+    touch-action:none;
   }
-  .ctl .icon{ font-size:34px; font-weight:900; line-height:1; }
-  .ctl .txt{ font-size:16px; font-weight:900; letter-spacing:.04em; }
-  .ctl:active,.ctl.pressed{ transform:translateY(4px); box-shadow:0 2px 0 rgba(0,0,0,.22); filter:brightness(1.12); }
+  .ctl-cluster{ display:flex; gap:10px; touch-action:none; }
+  .ctl-cluster.left{ flex:2.16 1 0; }
+  .ctl-cluster.right{ flex:3 1 0; }
+  .ctl{
+    flex:1 1 0; min-width:0; border:0; border-radius:18px; color:#fff; font:inherit;
+    cursor:pointer; touch-action:none; -webkit-user-select:none; user-select:none;
+    height:clamp(84px,10.5dvh,98px); min-height:84px; padding:6px 2px;
+    box-shadow:0 6px 0 rgba(0,0,0,.22), var(--shadow);
+    display:flex; flex-direction:column; align-items:center; justify-content:center; gap:2px;
+    transition:transform .06s ease, filter .06s ease, box-shadow .06s ease;
+  }
+  .ctl .icon{ font-size:clamp(30px,8vw,40px); font-weight:900; line-height:1; pointer-events:none; }
+  .ctl .txt{ font-size:clamp(15px,4vw,18px); font-weight:900; letter-spacing:.04em; white-space:nowrap; pointer-events:none; }
+  .ctl:active,.ctl.pressed{ transform:translateY(3px) scale(.96); box-shadow:0 2px 0 rgba(0,0,0,.22); filter:brightness(1.16); }
+  .ctl:focus-visible{ outline:3px solid #ffffff; outline-offset:2px; }
   .ctl.move{ background:linear-gradient(180deg,#4dabf7,#1971c2); }
   .ctl.rotate{ background:linear-gradient(180deg,#b197fc,#7048e8); }
   .ctl.soft{ background:linear-gradient(180deg,#38d9a9,#0ca678); }
@@ -181,60 +193,74 @@
   #menuMusicBtn{ margin:0 0 12px; }
   .keys{ font-size:13px; color:var(--muted); font-weight:600; margin-top:12px; line-height:1.6; }
   @media (max-width:560px){ .keys{ display:none; } }
-  /* ---------- landscape: boards side by side, panels between,
-     thumb buttons down both edges (iPhone + iPad + desktop) ---------- */
+  /* ---------- landscape: boards side by side above two bottom thumb
+     clusters — 向左/向右 side by side bottom-left, 旋轉/加速落/直接落
+     bottom-right. The app reserves the cluster strip at the bottom so
+     the boards shrink slightly and never sit under the buttons. ---------- */
   @media (orientation:landscape){
     :root{
-      --btn-w:clamp(56px,9vw,108px);
+      --ctl-size:clamp(72px,13dvh,112px);
+      --ctl-gap:clamp(10px,1.4vw,14px);
+      --ctl-bottom:calc(8px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));
+      --ctl-reserve:calc(var(--ctl-size) + var(--ctl-bottom) + 10px);
       --panel-w:clamp(108px,14.5vw,190px);
-      --board-w:min(calc((var(--vh100,100dvh) - 22px) / 2), 30vw, 460px);
-      --opp-w:min(calc((var(--vh100,100dvh) - 118px) / 2), 25vw, 400px);
+      --board-w:min(calc((var(--vh100,100dvh) - var(--ctl-reserve) - 14px) / 2), 30vw, 460px);
+      --opp-w:min(calc((var(--vh100,100dvh) - var(--ctl-reserve) - 118px) / 2), 25vw, 400px);
     }
-    body.vs{ --board-w:min(calc((var(--vh100,100dvh) - 22px) / 2), 30vw, 460px); }
+    body.vs{ --board-w:min(calc((var(--vh100,100dvh) - var(--ctl-reserve) - 14px) / 2), 30vw, 460px); }
     #app{
       grid-template-areas:none;
-      grid-template-columns:calc(var(--btn-w) + 16px) auto calc(var(--panel-w) / 2) calc(var(--panel-w) / 2) auto calc(var(--btn-w) + 16px);
+      grid-template-columns:auto calc(var(--panel-w) / 2) calc(var(--panel-w) / 2) auto;
       grid-template-rows:auto auto auto auto auto;
       align-content:center; justify-content:center;
-      column-gap:6px; row-gap:8px;
-      padding:calc(6px + env(safe-area-inset-top,0px)) calc(6px + env(safe-area-inset-right,0px))
-              calc(6px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)))
-              calc(6px + env(safe-area-inset-left,0px));
+      column-gap:clamp(8px,1.2vw,14px); row-gap:8px;
+      padding:calc(6px + env(safe-area-inset-top,0px)) calc(10px + env(safe-area-inset-right,0px))
+              var(--ctl-reserve)
+              calc(10px + env(safe-area-inset-left,0px));
     }
     /* wrappers dissolve so their children place directly on the grid */
-    #topbar,#main,#side,#controls{ display:contents; }
+    #topbar,#main,#side{ display:contents; }
     #hint{ display:none; }
     #oppStat{ display:none; } /* opponent score already sits on the opp card */
-    /* player board: full height, left of the panel column */
-    #boardWrap{ grid-column:2; grid-row:1 / 6; align-self:center; }
-    /* opponent board: full height card right of the panel column */
-    #oppBox{ grid-column:5; grid-row:1 / 6; align-self:center; width:calc(var(--opp-w) + 12px); }
+    /* player board: left of the panel column, above the button strip */
+    #boardWrap{ grid-column:1; grid-row:1 / 6; align-self:center; }
+    /* opponent board: card right of the panel column */
+    #oppBox{ grid-column:4; grid-row:1 / 6; align-self:center; width:calc(var(--opp-w) + 12px); }
     #oppBoard{ width:var(--opp-w); margin:0 auto; }
     #portrait{ width:40px; height:40px; }
     /* centre panel column: score / chain, next, garbage warning, buttons */
     .stat{ align-self:center; width:100%; padding:4px 4px 5px; }
-    .stat.score{ grid-column:3; grid-row:1; }
-    .stat.chain{ grid-column:4; grid-row:1; }
+    .stat.score{ grid-column:2; grid-row:1; }
+    .stat.chain{ grid-column:3; grid-row:1; }
     .stat .label{ font-size:12.5px; }
     .stat .value{ font-size:clamp(20px,5dvh,32px); }
-    #nextBox{ grid-column:3 / 5; grid-row:2; align-self:center; width:100%; padding:6px 4px; }
+    #nextBox{ grid-column:2 / 4; grid-row:2; align-self:center; width:100%; padding:6px 4px; }
     body.vs #nextCanvas{ width:clamp(56px,11dvh,104px); }
-    #incomingBox{ grid-column:3 / 5; grid-row:3; align-self:center; width:100%; padding:6px 4px; }
+    #incomingBox{ grid-column:2 / 4; grid-row:3; align-self:center; width:100%; padding:6px 4px; }
     .top-btn{ align-self:center; width:100%; min-width:0; min-height:48px; font-size:13px; padding:4px 2px; }
-    #pauseBtn{ grid-column:3; grid-row:4; }
-    #soundBtn{ grid-column:4; grid-row:4; }
-    #musicBtn{ grid-column:3 / 5; grid-row:5; }
-    /* touch buttons along the left / right edges, within thumb reach */
-    .ctl{ position:fixed; z-index:5; width:var(--btn-w); min-height:0; }
-    .ctl .icon{ font-size:clamp(30px,8dvh,46px); }
-    .ctl .txt{ font-size:clamp(15px,4dvh,20px); }
-    #btnLeft,#btnRight{ left:calc(8px + env(safe-area-inset-left,0px)); height:calc(var(--vh100,100dvh) / 2 - 14px); }
-    #btnLeft{ top:calc(8px + env(safe-area-inset-top,0px)); }
-    #btnRight{ bottom:calc(8px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px))); }
-    #btnRotate,#btnSoft,#btnHard{ right:calc(8px + env(safe-area-inset-right,0px)); height:calc(var(--vh100,100dvh) / 3 - 14px); }
-    #btnRotate{ top:calc(8px + env(safe-area-inset-top,0px)); }
-    #btnSoft{ top:calc(var(--vh100,100dvh) / 3 + 8px); }
-    #btnHard{ bottom:calc(8px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px))); }
+    #pauseBtn{ grid-column:2; grid-row:4; }
+    #soundBtn{ grid-column:3; grid-row:4; }
+    #musicBtn{ grid-column:2 / 4; grid-row:5; }
+    /* bottom thumb clusters: left/right movement bottom-left with the
+       left button moving left and the right button moving right;
+       rotate / soft drop / hard drop grouped bottom-right. Buttons are
+       large near-squares (72px minimum, bigger on iPad-height screens). */
+    #controls{
+      position:fixed; z-index:5; max-width:none; width:auto; margin:0;
+      left:calc(10px + env(safe-area-inset-left,0px));
+      right:calc(10px + env(safe-area-inset-right,0px));
+      bottom:var(--ctl-bottom);
+      justify-content:space-between; align-items:flex-end;
+      gap:24px; pointer-events:none;
+    }
+    .ctl-cluster{ gap:var(--ctl-gap); pointer-events:auto; }
+    .ctl-cluster.left,.ctl-cluster.right{ flex:0 0 auto; }
+    .ctl{
+      flex:0 0 auto; width:var(--ctl-size); height:var(--ctl-size);
+      min-width:72px; min-height:72px; border-radius:20px;
+    }
+    .ctl .icon{ font-size:clamp(30px,5.5dvh,44px); }
+    .ctl .txt{ font-size:clamp(15px,2.6dvh,20px); }
     /* start screen: two columns so nothing needs scrolling on phones */
     .overlay{ padding:10px; }
     .card{ max-height:calc(var(--vh100,100dvh) - 20px); }
@@ -255,28 +281,37 @@
     #roomCodeDisplay{ font-size:36px; }
     #pauseOverlay .card,#overOverlay .card{ max-width:520px; padding:16px 20px; }
   }
-  /* short landscape (phones): tighten the centre column */
+  /* short landscape (phones): tighten the centre column so it fits in
+     the space above the bottom button strip */
   @media (orientation:landscape) and (max-height:460px){
-    .stat .value{ font-size:21px; }
-    body.vs #nextCanvas{ width:54px; }
-    .side-box{ padding:5px 4px; }
-    .side-box .label{ font-size:13px; }
+    #app{ row-gap:6px; }
+    .stat{ padding:3px 4px; }
+    .stat .label{ font-size:12px; }
+    .stat .value{ font-size:20px; }
+    body.vs #nextCanvas{ width:46px; }
+    .side-box{ padding:4px; }
+    .side-box .label{ font-size:12.5px; }
     #nextName{ font-size:12px; }
-    .pending-line{ font-size:12.5px; min-height:17px; }
-    #reaction{ font-size:12px; min-height:15px; }
-    #portrait{ width:34px; height:34px; }
+    .pending-line{ font-size:12.5px; min-height:16px; }
+    #reaction{ font-size:12px; min-height:14px; }
+    #portrait{ width:32px; height:32px; }
     #oppName{ font-size:14px; } #oppScore{ font-size:13px; }
-    .top-btn{ min-height:44px; font-size:12px; }
+    .top-btn{ min-height:40px; font-size:12px; }
     .howto li{ margin:2px 0; }
     .mode-tab{ min-height:50px; }
     .sub-btn{ min-height:48px; padding:10px; }
   }
   @media (orientation:landscape) and (max-height:360px){
-    body.vs #nextCanvas{ width:44px; }
-    .top-btn{ min-height:40px; }
-    .stat .value{ font-size:19px; }
+    body.vs #nextCanvas{ width:38px; }
+    .top-btn{ min-height:36px; }
+    .stat .value{ font-size:18px; }
+    .pending-line{ min-height:14px; }
+    #reaction{ min-height:12px; }
   }
-  @media (prefers-reduced-motion: reduce){ #chainToast.show,#chainVal.bounce{ animation-duration:.01s; } }
+  @media (prefers-reduced-motion: reduce){
+    #chainToast.show,#chainVal.bounce{ animation-duration:.01s; }
+    .ctl{ transition:none; }
+  }
 </style>
 </head>
 <body>
@@ -322,11 +357,15 @@
   </main>
 
   <nav id="controls" aria-label="遊戲控制">
-    <button class="ctl move" id="btnLeft" type="button"><span class="icon">◀</span><span class="txt">向左</span></button>
-    <button class="ctl move" id="btnRight" type="button"><span class="icon">▶</span><span class="txt">向右</span></button>
-    <button class="ctl rotate" id="btnRotate" type="button"><span class="icon">⟳</span><span class="txt">旋轉</span></button>
-    <button class="ctl soft" id="btnSoft" type="button"><span class="icon">▼</span><span class="txt">加速落</span></button>
-    <button class="ctl hard" id="btnHard" type="button"><span class="icon">⤓</span><span class="txt">直接落</span></button>
+    <div class="ctl-cluster left">
+      <button class="ctl move" id="btnLeft" type="button" aria-label="向左移動"><span class="icon">◀</span><span class="txt">向左</span></button>
+      <button class="ctl move" id="btnRight" type="button" aria-label="向右移動"><span class="icon">▶</span><span class="txt">向右</span></button>
+    </div>
+    <div class="ctl-cluster right">
+      <button class="ctl rotate" id="btnRotate" type="button" aria-label="旋轉"><span class="icon">⟳</span><span class="txt">旋轉</span></button>
+      <button class="ctl soft" id="btnSoft" type="button" aria-label="加速落"><span class="icon">▼</span><span class="txt">加速落</span></button>
+      <button class="ctl hard" id="btnHard" type="button" aria-label="直接落"><span class="icon">⤓</span><span class="txt">直接落</span></button>
+    </div>
   </nav>
 </div>
 
@@ -2172,8 +2211,15 @@ function leaveRoom(silent){
 }
 window.addEventListener("beforeunload", function(){ roomSend({ t:"bye" }); });
 
-/* ---------------- controls ---------------- */
+/* ---------------- controls ----------------
+   Each button tracks its own active pointers, so multi-touch works:
+   hold 向左 with one thumb while tapping 旋轉 with the other, and a
+   button only releases when every finger on it has lifted. Left/right
+   auto-repeat while held; soft drop stays engaged (and re-engages for
+   the next piece) for as long as the button is held. Pointer capture
+   plus touch-action:none keep presses from scrolling or zooming. */
 function bindHold(el, onDown, onUp){
+  var active = {}, activeCount = 0;
   var repeatDelay = null, repeatTimer = null;
   function clearTimers(){
     if (repeatDelay) clearTimeout(repeatDelay);
@@ -2182,32 +2228,46 @@ function bindHold(el, onDown, onUp){
   }
   el.addEventListener("pointerdown", function(e){
     e.preventDefault(); ensureAudio();
+    if (active[e.pointerId]) return;
+    active[e.pointerId] = true; activeCount++;
     el.classList.add("pressed");
     try { el.setPointerCapture(e.pointerId); } catch(err){}
-    onDown();
-    if (onDown.repeat){
-      repeatDelay = setTimeout(function(){ repeatTimer = setInterval(onDown, 110); }, 230);
+    if (activeCount === 1){
+      onDown();
+      if (onDown.repeat){
+        repeatDelay = setTimeout(function(){ repeatTimer = setInterval(onDown, 110); }, 230);
+      }
     }
   });
   function end(e){
-    if (e) e.preventDefault();
+    if (e){
+      e.preventDefault();
+      if (!active[e.pointerId]) return;
+      delete active[e.pointerId]; activeCount--;
+      if (activeCount > 0) return;
+    } else {
+      if (activeCount === 0) return;
+      active = {}; activeCount = 0;
+    }
     el.classList.remove("pressed");
     clearTimers();
     if (onUp) onUp();
   }
   el.addEventListener("pointerup", end);
   el.addEventListener("pointercancel", end);
+  el.addEventListener("lostpointercapture", end);
+  window.addEventListener("blur", function(){ end(null); });
   el.addEventListener("contextmenu", function(e){ e.preventDefault(); });
+  el.addEventListener("dragstart", function(e){ e.preventDefault(); });
   el.addEventListener("click", function(e){ if (e.detail === 0){ ensureAudio(); onDown(); if (onUp) onUp(); } });
 }
 var moveLeft = function(){ movePiece(H, -1); }; moveLeft.repeat = true;
 var moveRight = function(){ movePiece(H, 1); }; moveRight.repeat = true;
+var softDown = function(){ H.softHeld = true; }; softDown.repeat = true;
 bindHold($("btnLeft"), moveLeft);
 bindHold($("btnRight"), moveRight);
 bindHold($("btnRotate"), function(){ rotatePiece(H, 1); });
-bindHold($("btnSoft"),
-  function(){ H.softHeld = true; },
-  function(){ H.softHeld = false; });
+bindHold($("btnSoft"), softDown, function(){ H.softHeld = false; });
 bindHold($("btnHard"), function(){ hardDropPiece(H); });
 
 var gesture = null;
